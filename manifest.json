@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Soft Gray Background",
+  "version": "1.0.0",
+  "description": "Turns bright white page backgrounds a softer light gray. Choose your own color and how white is white enough.",
+  "permissions": ["storage"],
+  "icons": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"},
+  "action": { "default_title": "Soft Gray Background", "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
