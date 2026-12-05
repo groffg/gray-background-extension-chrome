@@ -36,10 +36,13 @@ English
 
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
-| Store Icon [REQUIRED] | 128×128 PNG | 🟡 Needs update (placeholder gray square) | icon128.png |
-| Screenshot 1 [REQUIRED] | 1280×800 or 640×400 | ⬜ Not created | |
-| Screenshot 2 [RECOMMENDED] | 1280×800 or 640×400 | ⬜ Not created | |
-| Small Promo Tile [RECOMMENDED] | 440×280 | ⬜ Not created | |
+| Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | icon128.png (also in store-assets/) |
+| Screenshot 1 [REQUIRED] | 1280×800 | ✅ Ready | store-assets/screenshot-1-before-after.png |
+| Screenshot 2 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-2-settings-popup.png |
+| Screenshot 3 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-3-custom-color.png |
+| Small Promo Tile [RECOMMENDED] | 440×280 | ✅ Ready | store-assets/promo-tile-440x280.png |
+
+Sources (HTML) for regenerating the images are in store-assets/src/.
 
 ### Screenshot Notes
 1. Before/after of the same white page (e.g. an article) side by side.
@@ -119,7 +122,6 @@ https://github.com/groffg/gray-background-extension-chrome/
 ### Known Issues / Limitations
 - Does not change background images/gradients or content in cross-origin iframes it cannot access.
 - Broad `<all_urls>` match will get extra reviewer scrutiny; the justification above explains why it is required.
-- Replace placeholder icons and add screenshots before submitting.
 
 ### Rejection History
 None yet.
