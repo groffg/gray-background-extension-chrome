@@ -19,9 +19,9 @@ Turn it on or off at any time from the toolbar icon. Changes apply instantly to 
 
 How to use: install the extension, click its toolbar icon, and use the checkbox, color picker and slider. Use Reset to return to the defaults.
 
-Privacy: Soft Gray Background does not collect, store or send any information about the pages you visit. Your three settings (on/off, color, threshold) are saved in your Chrome account so they follow you between devices.
+PRIVACY: Soft Gray Background does not collect, record, transmit, sell, share or otherwise process any user data, under any circumstances. It never reads the text, forms, passwords or content of the pages you visit, never tracks your browsing, has no analytics, and makes no network requests. The only thing it does is change the background color of white areas on the page you are viewing, on your device. Your three preferences (on/off, color, threshold) are the only thing it saves, and they are saved in your own Chrome profile so they follow you between your devices.
 
-Questions or feedback: see the support link on this page.
+Questions or feedback: see the support link on this page, or email garrett.m.groff@gmail.com.
 
 **Category** [REQUIRED]
 Accessibility
@@ -61,6 +61,8 @@ English
 
 **Does the extension collect user data?** No
 
+> **Overt statement:** This extension does not collect, transmit, sell, share or otherwise process any user data under any circumstances. It has no servers, no analytics, no telemetry and makes no network requests. It reads only the computed background *color* of page elements (never text, form fields or other content) and applies a background color locally on the user's device.
+
 | Data Type | Collected? | Transmitted Off-Device? | Purpose | Shared with Third Parties? |
 |-----------|-----------|------------------------|---------|---------------------------|
 | Personally identifiable info | No | No | n/a | No |
@@ -73,7 +75,7 @@ English
 | User activity | No | No | n/a | No |
 | Website content | No | No | n/a | No |
 
-Note: settings (on/off, color, threshold) use `chrome.storage.sync`, which Google syncs between the user's devices. These are not user data about the user's browsing; disclose this in the privacy policy.
+Accuracy note for the disclosure form: the extension does visually modify the page (background color) locally, and it stores three user *preferences* (on/off, color, threshold), none of which is user data about the person or their browsing. These preferences use `chrome.storage.sync`, which Google syncs between the user's devices. These are not user data about the user's browsing; disclose this in the privacy policy.
 
 ### Data Use Certification
 - [x] Data is NOT sold to third parties
@@ -83,7 +85,8 @@ Note: settings (on/off, color, threshold) use `chrome.storage.sync`, which Googl
 ## Privacy Policy
 
 **Privacy Policy URL** [REQUIRED]
-TODO: host a policy (e.g. GitHub Pages) — see references/webstore/privacy-policy.md in the chrome-extensions skill.
+https://github.com/groffg/gray-background-extension-chrome/blob/main/PRIVACY.md
+<!-- Source: PRIVACY.md in this repo. Must be live (pushed) before submitting. -->
 
 ## Distribution
 
@@ -93,16 +96,17 @@ TODO: host a policy (e.g. GitHub Pages) — see references/webstore/privacy-poli
 ## Developer Info
 
 **Publisher Name** [REQUIRED]
-TODO
+Garrett M. Groff
 
 **Contact Email** [REQUIRED]
-TODO (shown publicly; must be monitored)
+garrett.m.groff@gmail.com
+<!-- Shown publicly on the listing; must be monitored. -->
 
 **Support URL / Email** [RECOMMENDED]
-TODO (e.g. GitHub Issues page)
+https://github.com/groffg/gray-background-extension-chrome/
 
 **Homepage URL** [RECOMMENDED]
-TODO
+https://github.com/groffg/gray-background-extension-chrome/
 
 ## Version History
 

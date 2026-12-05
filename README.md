@@ -2,12 +2,18 @@
 
 Turns bright white web page backgrounds a softer light gray. Works on page backgrounds, table cells, panels and other elements that are white, and leaves dark pages, images and colored areas alone.
 
+## Privacy: no data is collected or processed
+**This extension does not collect, transmit, sell, share or otherwise process any user data, under any circumstances.**
+- It never reads page text, form fields, passwords or any other page content. It only looks at the background *color* of elements, locally, to decide whether they are white.
+- It has no servers, analytics or telemetry, and makes no network requests.
+- Its only effect is changing the background color of white areas on the page you are viewing, on your device.
+- The only thing it saves is your three preferences (on/off, color, threshold), stored in your own Chrome profile via `chrome.storage.sync`. Chrome may sync these between your devices; they contain nothing about you or your browsing.
+
 ## Features
 - On/off toggle from the toolbar icon (a badge shows when it is on)
 - Choose any replacement color (default light gray `#e5e7eb`)
 - Adjustable whiteness threshold: how white (red, green and blue all at least N) an element must be before it is recolored
 - Updates live on open tabs; settings sync through your Chrome account
-- No data collected, no network requests
 
 ## Install (unpacked)
 1. Clone or download this repo.
@@ -20,6 +26,11 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 - `content.js`: finds white elements and recolors them
 - `popup.html` / `popup.js`: settings panel
 - `background.js`: toolbar badge
+
+Full policy: [PRIVACY.md](PRIVACY.md)
+
+## Support
+Issues and questions: https://github.com/groffg/gray-background-extension-chrome/issues, or email garrett.m.groff@gmail.com
 
 ## License
 MIT
