@@ -7,3 +7,28 @@ async function paintBadge() {
 chrome.runtime.onInstalled.addListener(paintBadge);
 chrome.runtime.onStartup.addListener(paintBadge);
 chrome.storage.onChanged.addListener((ch) => ch.enabled && paintBadge());
+
+// chrome.storage.sync allows 120 writes per minute, and dragging the color picker or
+// slider fires far more events than that. Write at most once per interval, and always
+// finish with the latest values.
+const WRITE_INTERVAL_MS = 1000;
+let pending = {};
+let cooling = false;
+
+function flush() {
+  if (!Object.keys(pending).length) {
+    cooling = false;
+    return;
+  }
+  const patch = pending;
+  pending = {};
+  cooling = true;
+  chrome.storage.sync.set(patch).catch((e) => console.warn("Could not save settings:", e.message));
+  setTimeout(flush, WRITE_INTERVAL_MS);
+}
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (!msg.save) return;
+  Object.assign(pending, msg.save);
+  if (!cooling) flush();
+});

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Soft Gray Background",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turns bright white page backgrounds a softer light gray. Choose your own color and how white is white enough.",
   "permissions": ["storage"],
   "icons": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"},
