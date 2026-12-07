@@ -27,8 +27,14 @@ function flush() {
   setTimeout(flush, WRITE_INTERVAL_MS);
 }
 
-chrome.runtime.onMessage.addListener((msg) => {
-  if (!msg.save) return;
-  Object.assign(pending, msg.save);
+const SETTING_KEYS = ["enabled", "color", "threshold"];
+
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  // Only our own popup may save; content scripts share our id but not this URL.
+  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html")) return;
+  if (!msg?.save) return;
+  for (const key of SETTING_KEYS) {
+    if (Object.hasOwn(msg.save, key)) pending[key] = msg.save[key];
+  }
   if (!cooling) flush();
 });
