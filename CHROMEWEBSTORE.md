@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Soft Gray Background
 
-> Last Updated: 2026-12-06
+> Last Updated: 2026-12-07
 
 ## Store Listing
 
@@ -115,7 +115,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly | Draft |
+| 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others) | Draft |
 | 1.0.0 | 2026-12-04 | Initial release: recolors white backgrounds; configurable color and threshold | Draft |
 
 ## Review Notes
