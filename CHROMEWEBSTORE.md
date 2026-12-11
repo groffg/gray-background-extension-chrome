@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Soft Gray Background
 
-> Last Updated: 2026-12-04
+> Last Updated: 2026-12-07
 
 ## Store Listing
 
@@ -115,12 +115,14 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Draft |
 | 1.0.0 | 2026-12-04 | Initial release: recolors white backgrounds; configurable color and threshold | Draft |
 
 ## Review Notes
 
 ### Known Issues / Limitations
-- Does not change background images/gradients or content in cross-origin iframes it cannot access.
+- Does not change background images or gradients.
+- Runs in all frames, including cross-origin iframes, but not on pages where Chrome blocks content scripts (such as `chrome://` pages and the Chrome Web Store).
 - Broad `<all_urls>` match will get extra reviewer scrutiny; the justification above explains why it is required.
 
 ### Rejection History

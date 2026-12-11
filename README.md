@@ -6,7 +6,7 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 **This extension does not collect, transmit, sell, share or otherwise process any user data, under any circumstances.**
 - It never reads page text, form fields, passwords or any other page content. It only looks at the background *color* of elements, locally, to decide whether they are white.
 - It has no servers, analytics or telemetry, and makes no network requests.
-- Its only effect is changing the background color of white areas on the page you are viewing, on your device.
+- Its only effect on the page you are viewing is changing the background color of white areas, and marking each changed element with a `data-sgb-orig` attribute (holding its original inline background color) so it can be restored. This all happens on your device.
 - The only thing it saves is your three preferences (on/off, color, threshold), stored in your own Chrome profile via `chrome.storage.sync`. Chrome may sync these between your devices; they contain nothing about you or your browsing.
 
 ## Features
@@ -25,7 +25,7 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 - `manifest.json`: Manifest V3 configuration
 - `content.js`: finds white elements and recolors them
 - `popup.html` / `popup.js`: settings panel
-- `background.js`: toolbar badge
+- `background.js`: toolbar badge and saving settings
 
 Full policy: [PRIVACY.md](PRIVACY.md)
 

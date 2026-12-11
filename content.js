@@ -5,20 +5,24 @@
   let enabled = false;
   let timer = null;
 
+  // Computed colors can be rgb(), lab(), oklch(), color() and more. Rather than parse
+  // each format, let the browser convert: draw one pixel and read it back as RGBA.
+  const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 })
+    .getContext("2d", { willReadFrequently: true });
+  const cache = new Map();
+
   function parse(c) {
-    // rgb()/rgba(), including space-separated and percent-free forms
-    let m = c.match(/rgba?\(([^)]+)\)/);
-    if (m) {
-      const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);
-      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    let color = cache.get(c);
+    if (!color) {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      color = { r, g, b, a: a / 255 };
+      if (cache.size > 500) cache.clear();
+      cache.set(c, color);
     }
-    // color(srgb r g b / a) with 0-1 channels (newer Chrome serialization)
-    m = c.match(/color\(srgb ([^)]+)\)/);
-    if (m) {
-      const p = m[1].split(/[ \/]+/).filter(Boolean).map(parseFloat);
-      return { r: p[0] * 255, g: p[1] * 255, b: p[2] * 255, a: p.length > 3 ? p[3] : 1 };
-    }
-    return null;
+    return color;
   }
   const isWhite = (c) => c && c.a > 0.9 && c.r >= WHITE_MIN && c.g >= WHITE_MIN && c.b >= WHITE_MIN;
   const isTransparent = (c) => !c || c.a < 0.05;
