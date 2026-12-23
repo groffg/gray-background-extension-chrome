@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "es"
+  },
+  "extName": {
+    "message": "Fondo gris suave"
+  },
+  "extDescription": {
+    "message": "Cambia los fondos blancos brillantes de las páginas por un gris claro suave. Elige el color y qué cuenta como blanco."
+  },
+  "enabled": {
+    "message": "Activado"
+  },
+  "replacementColor": {
+    "message": "Color de reemplazo"
+  },
+  "thresholdLabel": {
+    "message": "Umbral de blancura:"
+  },
+  "thresholdHelp": {
+    "message": "Un elemento solo cambia de color si su rojo, verde y azul alcanzan al menos este valor. 255 = solo blanco puro; los valores más bajos incluyen también tonos blanquecinos."
+  },
+  "reset": {
+    "message": "Restablecer valores"
+  }
+}

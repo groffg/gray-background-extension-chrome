@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "ja"
+  },
+  "extName": {
+    "message": "やさしいグレー背景"
+  },
+  "extDescription": {
+    "message": "まぶしい白いページ背景を、目にやさしい薄いグレーに変えます。色と、どこまでを白とみなすかを自由に設定できます。"
+  },
+  "enabled": {
+    "message": "有効"
+  },
+  "replacementColor": {
+    "message": "置き換える色"
+  },
+  "thresholdLabel": {
+    "message": "白さのしきい値:"
+  },
+  "thresholdHelp": {
+    "message": "赤・緑・青の値がすべてこの値以上の要素だけ色を変えます。255 は純白のみ、値を下げるとオフホワイトも対象になります。"
+  },
+  "reset": {
+    "message": "初期設定に戻す"
+  }
+}

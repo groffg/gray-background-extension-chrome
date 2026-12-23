@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "fr"
+  },
+  "extName": {
+    "message": "Fond gris doux"
+  },
+  "extDescription": {
+    "message": "Remplace le blanc éclatant des pages par un gris clair plus doux. Choisissez la couleur et le seuil de blancheur."
+  },
+  "enabled": {
+    "message": "Activé"
+  },
+  "replacementColor": {
+    "message": "Couleur de remplacement"
+  },
+  "thresholdLabel": {
+    "message": "Seuil de blancheur :"
+  },
+  "thresholdHelp": {
+    "message": "Un élément n’est recoloré que si son rouge, son vert et son bleu atteignent au moins cette valeur. 255 = blanc pur uniquement ; une valeur plus basse inclut aussi les blancs cassés."
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  }
+}

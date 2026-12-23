@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Soft Gray Background
 
-> Last Updated: 2026-12-07
+> Last Updated: 2026-12-23
 
 ## Store Listing
 
@@ -22,6 +22,44 @@ How to use: install the extension, click its toolbar icon, and use the checkbox,
 PRIVACY: Soft Gray Background does not collect, record, transmit, sell, share or otherwise process any user data, under any circumstances. It never reads the text, forms, passwords or content of the pages you visit, never tracks your browsing, has no analytics, and makes no network requests. The only thing it does is change the background color of white areas on the page you are viewing, on your device. Your three preferences (on/off, color, threshold) are the only thing it saves, and they are saved in your own Chrome profile so they follow you between your devices.
 
 Questions or feedback: see the support link on this page, or email garrett.m.groff@gmail.com.
+
+**Localized descriptions** (in the dashboard, pick each language on the Store Listing tab and paste its text; the name and short description come from `_locales/`, so include that folder in the zip)
+
+*Español*
+> Fondo gris suave hace que las páginas blancas y brillantes cansen menos la vista, convirtiendo los fondos blancos en un gris claro suave.
+>
+> Cambia a gris los fondos de página, celdas de tablas y paneles blancos en cualquier sitio web, sin tocar las páginas oscuras, las fotos, los vídeos ni las zonas de color.
+> Elige el color de reemplazo que quieras y ajusta el umbral de blancura para decidir cuán blanco debe ser un fondo para cambiarlo.
+> Actívala o desactívala cuando quieras desde el icono de la barra de herramientas. Los cambios se aplican al instante en las pestañas abiertas.
+>
+> PRIVACIDAD: no recopila, registra, transmite, vende, comparte ni trata ningún dato del usuario. Nunca lee el texto, los formularios ni las contraseñas de las páginas, no tiene analíticas y no hace solicitudes de red. Solo guarda tus tres preferencias en tu propio perfil de Chrome.
+
+*Français*
+> Fond gris doux rend les pages d’un blanc éclatant plus reposantes pour les yeux en remplaçant les fonds blancs par un gris clair.
+>
+> Grise les fonds de page, cellules de tableau et panneaux blancs sur tous les sites, sans toucher aux pages sombres, aux photos, aux vidéos ni aux zones colorées.
+> Choisissez la couleur de remplacement et réglez le seuil de blancheur à partir duquel un fond est modifié.
+> Activez ou désactivez l’extension à tout moment depuis son icône. Les changements s’appliquent immédiatement aux onglets ouverts.
+>
+> CONFIDENTIALITÉ : aucune donnée utilisateur n’est collectée, enregistrée, transmise, vendue, partagée ni traitée. L’extension ne lit jamais le texte, les formulaires ou les mots de passe des pages, n’a aucun outil d’analyse et n’effectue aucune requête réseau. Seules vos trois préférences sont enregistrées, dans votre profil Chrome.
+
+*한국어*
+> '부드러운 회색 배경'은 눈부신 흰색 배경을 부드러운 연회색으로 바꿔 웹페이지를 더 편안하게 볼 수 있게 해 줍니다.
+>
+> 모든 웹사이트의 흰색 페이지 배경, 표 칸, 패널을 회색으로 바꾸며, 어두운 페이지, 사진, 동영상, 색상 영역은 그대로 둡니다.
+> 원하는 대체 색상을 고르고, 배경이 얼마나 흰색이어야 바꿀지 기준값을 조절하세요.
+> 도구 모음 아이콘에서 언제든지 켜고 끌 수 있으며, 변경 사항은 열려 있는 탭에 바로 적용됩니다.
+>
+> 개인정보 보호: 어떤 사용자 데이터도 수집, 기록, 전송, 판매, 공유 또는 처리하지 않습니다. 페이지의 글, 입력 양식, 비밀번호를 읽지 않고, 분석 도구가 없으며, 네트워크 요청을 하지 않습니다. 세 가지 설정만 사용자의 Chrome 프로필에 저장합니다.
+
+*日本語*
+> 「やさしいグレー背景」は、白い背景を薄いグレーに変えて、まぶしいウェブページを目にやさしくします。
+>
+> どのサイトでも、白いページ背景、表のセル、パネルをグレーにします。暗いページ、写真、動画、色の付いた領域はそのままです。
+> 置き換える色を自由に選べます。どの程度白い背景を変えるかは、しきい値で調整できます。
+> ツールバーのアイコンからいつでもオン・オフを切り替えられ、開いているタブにすぐ反映されます。
+>
+> プライバシー：ユーザーデータの収集、記録、送信、販売、共有、その他の処理は一切行いません。ページの本文、フォーム、パスワードを読み取ることはなく、解析ツールもネットワーク通信もありません。保存するのは 3 つの設定だけで、ご自身の Chrome プロファイルに保存されます。
 
 **Category** [REQUIRED]
 Accessibility
@@ -115,6 +153,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.2 | 2026-12-23 | Spanish, French, Korean and Japanese support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Draft |
 | 1.0.0 | 2026-12-04 | Initial release: recolors white backgrounds; configurable color and threshold | Draft |
 
