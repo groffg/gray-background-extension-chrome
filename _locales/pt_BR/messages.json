@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "pt-BR"
+  },
+  "extName": {
+    "message": "Fundo cinza suave"
+  },
+  "extDescription": {
+    "message": "Troca o branco intenso do fundo das páginas por um cinza-claro suave. Escolha a cor e o que conta como branco."
+  },
+  "enabled": {
+    "message": "Ativado"
+  },
+  "replacementColor": {
+    "message": "Cor de substituição"
+  },
+  "thresholdLabel": {
+    "message": "Limite de branco:"
+  },
+  "thresholdHelp": {
+    "message": "Um elemento só muda de cor se o vermelho, o verde e o azul forem pelo menos este valor. 255 = só branco puro; valores menores incluem tons quase brancos."
+  },
+  "reset": {
+    "message": "Restaurar padrões"
+  }
+}

@@ -16,7 +16,7 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 - Updates live on open tabs; settings sync through your Chrome account
 
 ## Languages
-English, Spanish, French, Korean and Japanese. Chrome picks the one matching your browser's language automatically; other languages get English. To add one, copy `_locales/en/messages.json` to `_locales/<code>/` and translate it.
+English, Spanish, French, German, Portuguese (Brazil and Portugal), Vietnamese, Chinese (Simplified and Traditional), Korean and Japanese. Chrome picks the one matching your browser's language automatically; other languages get English. To add one, copy `_locales/en/messages.json` to `_locales/<code>/` and translate it.
 
 ## Install (unpacked)
 1. Clone or download this repo.

@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "pt-PT"
+  },
+  "extName": {
+    "message": "Fundo cinzento suave"
+  },
+  "extDescription": {
+    "message": "Troca o branco intenso do fundo das páginas por um cinzento-claro suave. Escolha a cor e o que conta como branco."
+  },
+  "enabled": {
+    "message": "Ativado"
+  },
+  "replacementColor": {
+    "message": "Cor de substituição"
+  },
+  "thresholdLabel": {
+    "message": "Limiar de branco:"
+  },
+  "thresholdHelp": {
+    "message": "Um elemento só muda de cor se o vermelho, o verde e o azul forem pelo menos este valor. 255 = apenas branco puro; valores mais baixos incluem tons quase brancos."
+  },
+  "reset": {
+    "message": "Repor predefinições"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "zh-CN"
+  },
+  "extName": {
+    "message": "柔和灰色背景"
+  },
+  "extDescription": {
+    "message": "将刺眼的白色网页背景变为柔和的浅灰色。颜色以及多白才算白，均可自行设定。"
+  },
+  "enabled": {
+    "message": "启用"
+  },
+  "replacementColor": {
+    "message": "替换颜色"
+  },
+  "thresholdLabel": {
+    "message": "白色阈值："
+  },
+  "thresholdHelp": {
+    "message": "只有当元素的红、绿、蓝值都不低于此值时才会改色。255 = 仅纯白色；数值越低，越能包含近似白色。"
+  },
+  "reset": {
+    "message": "恢复默认设置"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "de"
+  },
+  "extName": {
+    "message": "Sanftes Grau"
+  },
+  "extDescription": {
+    "message": "Macht grellweiße Seitenhintergründe zu einem sanften Hellgrau. Wähle die Farbe und was als weiß gilt."
+  },
+  "enabled": {
+    "message": "Aktiviert"
+  },
+  "replacementColor": {
+    "message": "Ersatzfarbe"
+  },
+  "thresholdLabel": {
+    "message": "Weiß-Schwellenwert:"
+  },
+  "thresholdHelp": {
+    "message": "Ein Element wird nur umgefärbt, wenn Rot, Grün und Blau mindestens diesen Wert erreichen. 255 = nur reines Weiß; niedrigere Werte erfassen auch gebrochenes Weiß."
+  },
+  "reset": {
+    "message": "Auf Standard zurücksetzen"
+  }
+}

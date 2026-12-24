@@ -61,6 +61,60 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 >
 > プライバシー：ユーザーデータの収集、記録、送信、販売、共有、その他の処理は一切行いません。ページの本文、フォーム、パスワードを読み取ることはなく、解析ツールもネットワーク通信もありません。保存するのは 3 つの設定だけで、ご自身の Chrome プロファイルに保存されます。
 
+*Deutsch*
+> „Sanftes Grau“ macht grellweiße Webseiten angenehmer für die Augen, indem weiße Hintergründe zu einem sanften Hellgrau werden.
+>
+> Färbt weiße Seitenhintergründe, Tabellenzellen und Flächen auf jeder Website grau und lässt dunkle Seiten, Fotos, Videos und farbige Bereiche unberührt.
+> Wähle eine beliebige Ersatzfarbe und lege mit dem Schwellenwert fest, wie weiß ein Hintergrund sein muss, damit er geändert wird.
+> Du kannst die Erweiterung jederzeit über das Symbol in der Symbolleiste ein- und ausschalten. Änderungen wirken sofort in geöffneten Tabs.
+>
+> DATENSCHUTZ: Es werden keine Nutzerdaten erhoben, aufgezeichnet, übertragen, verkauft, weitergegeben oder verarbeitet. Die Erweiterung liest niemals Seitentexte, Formulare oder Passwörter, nutzt keine Analyse und stellt keine Netzwerkanfragen. Gespeichert werden nur deine drei Einstellungen in deinem eigenen Chrome-Profil.
+
+*Tiếng Việt*
+> Nền xám dịu giúp các trang web trắng chói dễ nhìn hơn bằng cách đổi nền trắng thành màu xám nhạt.
+>
+> Đổi màu nền trang, ô bảng và khung màu trắng trên mọi trang web, giữ nguyên trang tối, ảnh, video và các vùng có màu.
+> Chọn màu thay thế tùy ý và chỉnh ngưỡng để quyết định nền phải trắng đến mức nào thì được đổi.
+> Bật hoặc tắt bất cứ lúc nào từ biểu tượng trên thanh công cụ. Thay đổi áp dụng ngay cho các thẻ đang mở.
+>
+> QUYỀN RIÊNG TƯ: không thu thập, ghi lại, truyền đi, bán, chia sẻ hay xử lý bất kỳ dữ liệu người dùng nào. Tiện ích không bao giờ đọc văn bản, biểu mẫu hay mật khẩu trên trang, không có công cụ phân tích và không gửi yêu cầu mạng. Chỉ ba tùy chọn của bạn được lưu trong hồ sơ Chrome của chính bạn.
+
+*简体中文*
+> “柔和灰色背景”将白色背景变为柔和的浅灰色，让刺眼的网页看起来更舒适。
+>
+> 在任何网站上将白色的页面背景、表格单元格和面板变为灰色，深色页面、照片、视频和彩色区域保持不变。
+> 可自选替换颜色，并通过阈值决定背景要有多白才会被更改。
+> 随时可通过工具栏图标开启或关闭，更改会立即应用到已打开的标签页。
+>
+> 隐私：不收集、记录、传输、出售、分享或处理任何用户数据。本扩展程序从不读取网页文字、表单或密码，没有分析工具，也不发出网络请求。仅将您的三项设置保存在您自己的 Chrome 个人资料中。
+
+*繁體中文*
+> 「柔和灰色背景」將白色背景換成柔和的淺灰色，讓刺眼的網頁看起來更舒適。
+>
+> 在任何網站上將白色的頁面背景、表格儲存格和面板變成灰色，深色頁面、相片、影片和彩色區域維持不變。
+> 可自選替換顏色，並透過門檻值決定背景要多白才會變更。
+> 隨時可透過工具列圖示開啟或關閉，變更會立即套用到已開啟的分頁。
+>
+> 隱私權：不收集、記錄、傳輸、販售、分享或處理任何使用者資料。本擴充功能絕不讀取網頁文字、表單或密碼，沒有分析工具，也不發出網路要求。只有您的三項設定會儲存在您自己的 Chrome 設定檔中。
+
+*Português (Brasil)*
+> O Fundo cinza suave deixa páginas brancas e intensas mais confortáveis para os olhos, trocando fundos brancos por um cinza-claro.
+>
+> Deixa cinza os fundos de página, células de tabela e painéis brancos em qualquer site, sem mexer em páginas escuras, fotos, vídeos ou áreas coloridas.
+> Escolha a cor de substituição e ajuste o limite para decidir quão branco um fundo precisa ser para mudar.
+> Ative ou desative quando quiser pelo ícone na barra de ferramentas. As mudanças valem na hora nas guias abertas.
+>
+> PRIVACIDADE: nenhum dado do usuário é coletado, registrado, transmitido, vendido, compartilhado ou processado. A extensão nunca lê textos, formulários ou senhas das páginas, não tem análise de uso e não faz solicitações de rede. Só as suas três preferências são salvas no seu próprio perfil do Chrome.
+
+*Português (Portugal)*
+> O Fundo cinzento suave torna as páginas brancas e intensas mais confortáveis para os olhos, trocando os fundos brancos por um cinzento-claro.
+>
+> Torna cinzentos os fundos de página, as células de tabela e os painéis brancos em qualquer site, sem alterar páginas escuras, fotografias, vídeos ou zonas coloridas.
+> Escolha a cor de substituição e ajuste o limiar para decidir quão branco tem de ser um fundo para mudar.
+> Ative ou desative quando quiser através do ícone na barra de ferramentas. As alterações aplicam-se de imediato nos separadores abertos.
+>
+> PRIVACIDADE: não são recolhidos, registados, transmitidos, vendidos, partilhados nem tratados dados do utilizador. A extensão nunca lê textos, formulários ou palavras-passe das páginas, não tem análise de utilização e não faz pedidos de rede. Apenas as suas três preferências são guardadas no seu próprio perfil do Chrome.
+
 **Category** [REQUIRED]
 Accessibility
 
@@ -153,7 +207,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.2 | 2026-12-23 | Spanish, French, Korean and Japanese support, chosen automatically from the browser's language | Draft |
+| 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Draft |
 | 1.0.0 | 2026-12-04 | Initial release: recolors white backgrounds; configurable color and threshold | Draft |
 
