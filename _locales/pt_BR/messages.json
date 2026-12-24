@@ -3,10 +3,10 @@
     "message": "pt-BR"
   },
   "extName": {
-    "message": "Fundo cinza suave"
+    "message": "Fundo cinza suave: menos brilho em páginas brancas"
   },
   "extDescription": {
-    "message": "Troca o branco intenso do fundo das páginas por um cinza-claro suave. Escolha a cor e o que conta como branco."
+    "message": "Troca o branco intenso dos sites por um cinza suave. Escolha a cor. Funciona em qualquer site. Não coleta dados."
   },
   "enabled": {
     "message": "Ativado"

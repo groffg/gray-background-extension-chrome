@@ -3,10 +3,10 @@
     "message": "zh-TW"
   },
   "extName": {
-    "message": "柔和灰色背景"
+    "message": "柔和灰色背景：減輕白色網頁刺眼感"
   },
   "extDescription": {
-    "message": "將刺眼的白色網頁背景換成柔和的淺灰色。顏色以及多白才算白，都可自行設定。"
+    "message": "將刺眼的白色網頁背景換成柔和的灰色。顏色自選，適用於任何網站。不收集任何資料。"
   },
   "enabled": {
     "message": "啟用"

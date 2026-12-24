@@ -3,10 +3,10 @@
     "message": "pt-PT"
   },
   "extName": {
-    "message": "Fundo cinzento suave"
+    "message": "Fundo cinzento suave: menos brilho em páginas brancas"
   },
   "extDescription": {
-    "message": "Troca o branco intenso do fundo das páginas por um cinzento-claro suave. Escolha a cor e o que conta como branco."
+    "message": "Troca o branco intenso dos sites por um cinzento suave. Escolha a cor. Funciona em qualquer site. Não recolhe dados."
   },
   "enabled": {
     "message": "Ativado"

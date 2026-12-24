@@ -3,10 +3,10 @@
     "message": "fr"
   },
   "extName": {
-    "message": "Fond gris doux"
+    "message": "Fond gris doux : moins d’éblouissement"
   },
   "extDescription": {
-    "message": "Remplace le blanc éclatant des pages par un gris clair plus doux. Choisissez la couleur et le seuil de blancheur."
+    "message": "Remplace le blanc éclatant des sites par un gris doux. Couleur au choix, sur tous les sites. Aucune donnée collectée."
   },
   "enabled": {
     "message": "Activé"

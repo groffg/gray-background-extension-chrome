@@ -3,10 +3,10 @@
     "message": "es"
   },
   "extName": {
-    "message": "Fondo gris suave"
+    "message": "Fondo gris suave: menos brillo en páginas blancas"
   },
   "extDescription": {
-    "message": "Cambia los fondos blancos brillantes de las páginas por un gris claro suave. Elige el color y qué cuenta como blanco."
+    "message": "Cambia los fondos blancos de las webs por un gris suave. Elige el color. Funciona en cualquier sitio. No recopila datos."
   },
   "enabled": {
     "message": "Activado"

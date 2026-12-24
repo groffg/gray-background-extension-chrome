@@ -3,10 +3,10 @@
     "message": "de"
   },
   "extName": {
-    "message": "Sanftes Grau"
+    "message": "Sanftes Grau: weniger Blendung durch weiße Seiten"
   },
   "extDescription": {
-    "message": "Macht grellweiße Seitenhintergründe zu einem sanften Hellgrau. Wähle die Farbe und was als weiß gilt."
+    "message": "Macht grellweiße Webseiten sanft grau. Farbe frei wählbar, funktioniert auf jeder Website. Keine Datenerhebung."
   },
   "enabled": {
     "message": "Aktiviert"

@@ -1,25 +1,34 @@
 # Chrome Web Store Listing — Soft Gray Background
 
-> Last Updated: 2026-12-23
+> Last Updated: 2026-12-24
 
 ## Store Listing
 
 **Extension Name** [REQUIRED]
-Soft Gray Background
+Soft Gray Background: Reduce White Screen Glare
 
 **Short Description** [REQUIRED]
-Turns bright white page backgrounds a softer light gray. Choose your own color and how white is white enough.
+Turns harsh white web page backgrounds a softer gray. Pick your own color. Works on any website. No data collected.
 
 **Detailed Description** [REQUIRED]
-Soft Gray Background makes bright white web pages easier on your eyes by turning white backgrounds a soft light gray.
+Tired of glaring white web pages? Soft Gray Background turns bright white backgrounds a softer gray, so long reading and working sessions are easier on your eyes. It is not a dark mode: pages keep their normal look, just without the harsh white.
 
-Turns white page backgrounds, table cells and panels gray on any website, while leaving dark pages, photos, videos and colored areas alone.
-Pick any replacement color you like (light gray by default). Set a whiteness threshold to decide how white a background must be before it is changed, so pale theme colors can be kept as they are.
-Turn it on or off at any time from the toolbar icon. Changes apply instantly to open tabs, with no page refresh.
+WHY USE IT
+• Works on any website: page backgrounds, table cells and panels
+• Leaves dark pages, photos, videos and colored areas alone
+• Pick any replacement color you like (light gray by default)
+• Set how white something must be before it changes
+• Turn it on or off from the toolbar icon, with changes applied instantly
+• Free, with no ads and no account
 
-How to use: install the extension, click its toolbar icon, and use the checkbox, color picker and slider. Use Reset to return to the defaults.
+HOW TO USE
+Install it, click the toolbar icon, and use the checkbox, color picker and slider. Reset returns to the defaults.
 
-PRIVACY: Soft Gray Background does not collect, record, transmit, sell, share or otherwise process any user data, under any circumstances. It never reads the text, forms, passwords or content of the pages you visit, never tracks your browsing, has no analytics, and makes no network requests. The only thing it does is change the background color of white areas on the page you are viewing, on your device. Your three preferences (on/off, color, threshold) are the only thing it saves, and they are saved in your own Chrome profile so they follow you between your devices.
+LANGUAGES
+English, Español, Français, Deutsch, Português (Brasil and Portugal), Tiếng Việt, 简体中文, 繁體中文, 한국어, 日本語. Chrome picks yours automatically.
+
+PRIVACY
+No data is collected, sent, sold or shared. No analytics, no network requests. It never reads the text, forms or passwords on your pages. Only your three settings are saved, in your own Chrome profile.
 
 Questions or feedback: see the support link on this page, or email garrett.m.groff@gmail.com.
 
@@ -132,6 +141,7 @@ English
 | Screenshot 1 [REQUIRED] | 1280×800 | ✅ Ready | store-assets/screenshot-1-before-after.png |
 | Screenshot 2 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-2-settings-popup.png |
 | Screenshot 3 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-3-custom-color.png |
+| Screenshot 4 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-4-languages.png |
 | Small Promo Tile [RECOMMENDED] | 440×280 | ✅ Ready | store-assets/promo-tile-440x280.png |
 
 Sources (HTML) for regenerating the images are in store-assets/src/.
@@ -207,8 +217,9 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.3 | 2026-12-24 | New icon; clearer name and summary | Draft |
 | 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
-| 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Draft |
+| 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Published |
 | 1.0.0 | 2026-12-04 | Initial release: recolors white backgrounds; configurable color and threshold | Draft |
 
 ## Review Notes
