@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "zh-TW"
+  },
+  "extName": {
+    "message": "柔和灰色背景：減輕白色網頁刺眼感"
+  },
+  "extDescription": {
+    "message": "將刺眼的白色網頁背景換成柔和的灰色。顏色自選，適用於任何網站。不收集任何資料。"
+  },
+  "enabled": {
+    "message": "啟用"
+  },
+  "replacementColor": {
+    "message": "替換顏色"
+  },
+  "thresholdLabel": {
+    "message": "白色門檻值："
+  },
+  "thresholdHelp": {
+    "message": "只有當元素的紅、綠、藍值都不低於此值時才會換色。255 = 僅純白色；數值越低，越能涵蓋接近白色的顏色。"
+  },
+  "reset": {
+    "message": "還原預設值"
+  }
+}

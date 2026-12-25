@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "es"
+  },
+  "extName": {
+    "message": "Fondo gris suave: menos brillo en páginas blancas"
+  },
+  "extDescription": {
+    "message": "Cambia los fondos blancos de las webs por un gris suave. Elige el color. Funciona en cualquier sitio. No recopila datos."
+  },
+  "enabled": {
+    "message": "Activado"
+  },
+  "replacementColor": {
+    "message": "Color de reemplazo"
+  },
+  "thresholdLabel": {
+    "message": "Umbral de blancura:"
+  },
+  "thresholdHelp": {
+    "message": "Un elemento solo cambia de color si su rojo, verde y azul alcanzan al menos este valor. 255 = solo blanco puro; los valores más bajos incluyen también tonos blanquecinos."
+  },
+  "reset": {
+    "message": "Restablecer valores"
+  }
+}

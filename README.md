@@ -15,6 +15,9 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 - Adjustable whiteness threshold: how white (red, green and blue all at least N) an element must be before it is recolored
 - Updates live on open tabs; settings sync through your Chrome account
 
+## Languages
+English, Spanish, French, German, Portuguese (Brazil and Portugal), Vietnamese, Chinese (Simplified and Traditional), Korean and Japanese. Chrome picks the one matching your browser's language automatically; other languages get English. To add one, copy `_locales/en/messages.json` to `_locales/<code>/` and translate it.
+
 ## Install (unpacked)
 1. Clone or download this repo.
 2. Open `chrome://extensions` and enable **Developer mode**.
@@ -26,6 +29,7 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 - `content.js`: finds white elements and recolors them
 - `popup.html` / `popup.js`: settings panel
 - `background.js`: toolbar badge and saving settings
+- `_locales/`: the name, description and settings panel text in each language
 
 Full policy: [PRIVACY.md](PRIVACY.md)
 

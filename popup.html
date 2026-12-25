@@ -7,12 +7,13 @@
   input[type=range]{flex:1}
   small{color:#666;display:block;margin-top:4px}
   button{margin-top:12px}
+  :lang(ko){word-break:keep-all}
 </style>
-<label class="row"><input type="checkbox" id="enabled"> Enabled</label>
-<label for="color">Replacement color</label>
+<label class="row"><input type="checkbox" id="enabled"> <span data-i18n="enabled">Enabled</span></label>
+<label for="color" data-i18n="replacementColor">Replacement color</label>
 <div class="row"><input type="color" id="color"><code id="hex"></code></div>
-<label for="threshold">Whiteness threshold: <span id="tval"></span></label>
+<label for="threshold"><span data-i18n="thresholdLabel">Whiteness threshold:</span> <span id="tval"></span></label>
 <input type="range" id="threshold" min="180" max="255" step="1">
-<small>An element is recolored only if its red, green and blue are all at least this value. 255 = pure white only; lower values also catch off-whites.</small>
-<button id="reset">Reset to defaults</button>
+<small data-i18n="thresholdHelp">An element is recolored only if its red, green and blue are all at least this value. 255 = pure white only; lower values also catch off-whites.</small>
+<button id="reset" data-i18n="reset">Reset to defaults</button>
 <script src="popup.js"></script>

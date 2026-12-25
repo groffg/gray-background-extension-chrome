@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "en"
+  },
+  "extName": {
+    "message": "Soft Gray Background: Reduce White Screen Glare"
+  },
+  "extDescription": {
+    "message": "Turns harsh white web page backgrounds a softer gray. Pick your own color. Works on any website. No data collected."
+  },
+  "enabled": {
+    "message": "Enabled"
+  },
+  "replacementColor": {
+    "message": "Replacement color"
+  },
+  "thresholdLabel": {
+    "message": "Whiteness threshold:"
+  },
+  "thresholdHelp": {
+    "message": "An element is recolored only if its red, green and blue are all at least this value. 255 = pure white only; lower values also catch off-whites."
+  },
+  "reset": {
+    "message": "Reset to defaults"
+  }
+}

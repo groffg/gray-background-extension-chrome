@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "vi"
+  },
+  "extName": {
+    "message": "Nền xám dịu: giảm chói từ trang web trắng"
+  },
+  "extDescription": {
+    "message": "Đổi nền trắng chói của trang web thành màu xám dịu. Tự chọn màu, dùng trên mọi trang. Không thu thập dữ liệu."
+  },
+  "enabled": {
+    "message": "Bật"
+  },
+  "replacementColor": {
+    "message": "Màu thay thế"
+  },
+  "thresholdLabel": {
+    "message": "Ngưỡng độ trắng:"
+  },
+  "thresholdHelp": {
+    "message": "Một phần tử chỉ được đổi màu khi cả đỏ, lục và lam đều đạt ít nhất giá trị này. 255 = chỉ trắng tinh; giá trị thấp hơn sẽ bao gồm cả màu gần trắng."
+  },
+  "reset": {
+    "message": "Đặt lại mặc định"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "langCode": {
+    "message": "ko"
+  },
+  "extName": {
+    "message": "부드러운 회색 배경: 흰 화면의 눈부심 줄이기"
+  },
+  "extDescription": {
+    "message": "눈부신 흰색 웹페이지 배경을 부드러운 회색으로 바꿉니다. 색상은 자유롭게, 모든 사이트에서. 데이터 수집 없음."
+  },
+  "enabled": {
+    "message": "사용"
+  },
+  "replacementColor": {
+    "message": "대체 색상"
+  },
+  "thresholdLabel": {
+    "message": "흰색 기준값:"
+  },
+  "thresholdHelp": {
+    "message": "빨강, 초록, 파랑 값이 모두 이 값 이상인 요소만 색을 바꿉니다. 255는 순백색만 해당하며, 값을 낮추면 미색도 포함됩니다."
+  },
+  "reset": {
+    "message": "기본값으로 재설정"
+  }
+}
