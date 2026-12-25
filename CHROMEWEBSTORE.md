@@ -142,6 +142,7 @@ English
 | Screenshot 2 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-2-settings-popup.png |
 | Screenshot 3 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-3-custom-color.png |
 | Screenshot 4 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-4-languages.png |
+| Localized screenshot (one per non-English language) [REQUIRED] | 1280×800 | ✅ Ready | store-assets/localized/<locale>/ (source: store-assets/src/localized.js) |
 | Small Promo Tile [RECOMMENDED] | 440×280 | ✅ Ready | store-assets/promo-tile-440x280.png |
 
 Sources (HTML) for regenerating the images are in store-assets/src/.
