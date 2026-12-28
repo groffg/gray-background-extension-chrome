@@ -18,10 +18,10 @@ const L = {
   zh_TW: ['清晨慢讀', '長文 · 閱讀約 6 分鐘', '刺眼的白色螢幕容易讓人不舒服，尤其是在明亮的房間裡或一天將盡的時候。柔和一點的背景能減少眩光，文字依然清晰。', '摘錄：', '對比度的小小改變，就能讓長時間閱讀舒適許多。', '白色的表格、面板和卡片也會一併變色，不會留下刺眼的亮塊。', [['事項', '狀態', '負責人'], ['草稿', '已完成', '小王'], ['審閱', '進行中', '小李'], ['發布', '待處理', '小張']]],
 };
 
-const chromeStub = (messages) => `<script>window.chrome={i18n:{getMessage:(k)=>(${JSON.stringify(messages)}[k]||{}).message||''},storage:{sync:{get:async(d)=>d},onChanged:{addListener(){}}},runtime:{sendMessage(){}}};</script>`;
+const chromeStub = (messages) => `<script>window.chrome={i18n:{getMessage:(k,s)=>((${JSON.stringify(messages)}[k]||{}).message||'').replace('$1',s)},tabs:{query:async()=>[]},storage:{sync:{get:async()=>({})},onChanged:{addListener(){}}},runtime:{sendMessage(){}}};</script>`;
 for (const [locale, [title, meta, p1, label, quote, p2, rows]] of Object.entries(L)) {
   const messages = JSON.parse(read(`_locales/${locale}/messages.json`));
-  const popup = read('popup.html').replace('<script src="popup.js"></script>', () => chromeStub(messages) + '<script>' + read('popup.js') + '</script>');
+  const popup = read('popup.html').replace('<script src="site.js"></script>', '').replace('<script src="popup.js"></script>', () => chromeStub(messages) + '<script>' + read('popup.js') + '</script>');
   const lang = messages.langCode.message;
   const html = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;width:1280px;height:800px;overflow:hidden;position:relative;background:#e5e7eb;color:#1f2328;font-family:-apple-system,system-ui,sans-serif}

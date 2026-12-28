@@ -22,5 +22,38 @@
   },
   "reset": {
     "message": "Repor predefinições"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "Este site"
+  },
+  "globalScope": {
+    "message": "Aplica-se a todos os sites, exceto se um site tiver a sua própria definição."
+  },
+  "siteScope": {
+    "message": "Aplica-se a $1 e a todos os subdomínios. Substitui as definições globais."
+  },
+  "siteUnavailable": {
+    "message": "As definições por site não estão disponíveis nesta página."
+  },
+  "enabledOnSite": {
+    "message": "Ativado neste site"
+  },
+  "usingGlobal": {
+    "message": "A usar a definição global"
+  },
+  "setForSite": {
+    "message": "Definido para este site"
+  },
+  "useGlobal": {
+    "message": "Usar a global"
+  },
+  "clearSite": {
+    "message": "Remover todas as definições deste site"
+  },
+  "siteOverrides": {
+    "message": "$1 tem definições próprias, que substituem algumas destas."
   }
 }

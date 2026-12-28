@@ -2,18 +2,55 @@
 <meta charset="utf-8">
 <style>
   body{font:13px system-ui,sans-serif;width:260px;margin:12px;color:#222}
+  [role=tablist]{display:flex;border-bottom:1px solid #d1d5db}
+  [role=tab]{flex:1;margin:0;padding:6px 4px;font:inherit;background:none;border:0;border-bottom:3px solid transparent;color:#666;cursor:pointer}
+  [role=tab][aria-selected=true]{border-bottom-color:#374151;color:#222;font-weight:600}
+  .scope{background:#f3f4f6;border-radius:6px;padding:8px;margin:10px 0 0;overflow-wrap:anywhere}
+  .scope b{display:block}
   label{display:block;margin:10px 0 4px;font-weight:600}
   .row{display:flex;align-items:center;gap:8px}
-  input[type=range]{flex:1}
+  input[type=range]{flex:1;width:100%}
   small{color:#666;display:block;margin-top:4px}
   button{margin-top:12px}
+  .source{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#666;font-size:11px;min-height:18px}
+  .source.own{color:#1d4ed8;font-weight:600}
+  .source button{margin:0;padding:0;border:0;background:none;font:inherit;font-weight:400;text-decoration:underline;color:inherit;cursor:pointer}
+  [hidden]{display:none!important}
   :lang(ko){word-break:keep-all}
 </style>
-<label class="row"><input type="checkbox" id="enabled"> <span data-i18n="enabled">Enabled</span></label>
-<label for="color" data-i18n="replacementColor">Replacement color</label>
-<div class="row"><input type="color" id="color"><code id="hex"></code></div>
-<label for="threshold"><span data-i18n="thresholdLabel">Whiteness threshold:</span> <span id="tval"></span></label>
-<input type="range" id="threshold" min="180" max="255" step="1">
-<small data-i18n="thresholdHelp">An element is recolored only if its red, green and blue are all at least this value. 255 = pure white only; lower values also catch off-whites.</small>
-<button id="reset" data-i18n="reset">Reset to defaults</button>
+
+<div role="tablist">
+  <button role="tab" id="tab-global" aria-controls="panel-global" data-i18n="tabGlobal">Global</button>
+  <button role="tab" id="tab-site" aria-controls="panel-site" data-i18n="tabSite">This site</button>
+</div>
+
+<section role="tabpanel" id="panel-global" aria-labelledby="tab-global">
+  <p class="scope" data-i18n="globalScope">Applies to every website, unless a site has its own setting.</p>
+  <small id="overridden" hidden></small>
+  <label class="row"><input type="checkbox" id="enabled"> <span data-i18n="enabled">Enabled</span></label>
+  <label for="color" data-i18n="replacementColor">Replacement color</label>
+  <div class="row"><input type="color" id="color"><code id="hex"></code></div>
+  <label for="threshold"><span data-i18n="thresholdLabel">Whiteness threshold:</span> <span id="tval"></span></label>
+  <input type="range" id="threshold" min="180" max="255" step="1">
+  <small data-i18n="thresholdHelp">An element is recolored only if its red, green and blue are all at least this value. 255 = pure white only; lower values also catch off-whites.</small>
+  <button id="reset" data-i18n="reset">Reset to defaults</button>
+</section>
+
+<section role="tabpanel" id="panel-site" aria-labelledby="tab-site" hidden>
+  <p class="scope" id="unavailable" data-i18n="siteUnavailable">Site settings are not available on this page.</p>
+  <div id="site-form" hidden>
+    <p class="scope"><b id="domain"></b><span id="site-scope"></span></p>
+    <label class="row"><input type="checkbox" id="site-enabled"> <span data-i18n="enabledOnSite">Enabled on this site</span></label>
+    <div class="source" data-for="enabled"><span></span><button data-i18n="useGlobal">Use global</button></div>
+    <label for="site-color" data-i18n="replacementColor">Replacement color</label>
+    <div class="row"><input type="color" id="site-color"><code id="site-hex"></code></div>
+    <div class="source" data-for="color"><span></span><button data-i18n="useGlobal">Use global</button></div>
+    <label for="site-threshold"><span data-i18n="thresholdLabel">Whiteness threshold:</span> <span id="site-tval"></span></label>
+    <input type="range" id="site-threshold" min="180" max="255" step="1">
+    <div class="source" data-for="threshold"><span></span><button data-i18n="useGlobal">Use global</button></div>
+    <button id="clear" data-i18n="clearSite">Remove all settings for this site</button>
+  </div>
+</section>
+
+<script src="site.js"></script>
 <script src="popup.js"></script>

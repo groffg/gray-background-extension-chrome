@@ -1,4 +1,5 @@
-// Badge shows ON/off; settings live in chrome.storage.sync (edited via popup.html).
+// Badge shows ON/off for each tab; settings live in chrome.storage.sync (edited via popup.html).
+// The badge set here without a tab id is the global default, used where no page has reported.
 async function paintBadge() {
   const { enabled = true } = await chrome.storage.sync.get("enabled");
   chrome.action.setBadgeText({ text: enabled ? "ON" : "" });
@@ -23,18 +24,30 @@ function flush() {
   const patch = pending;
   pending = {};
   cooling = true;
-  chrome.storage.sync.set(patch).catch((e) => console.warn("Could not save settings:", e.message));
+  const set = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== null));
+  const remove = Object.keys(patch).filter((k) => patch[k] === null);
+  const failed = (e) => console.warn("Could not save settings:", e.message);
+  if (Object.keys(set).length) chrome.storage.sync.set(set).catch(failed);
+  if (remove.length) chrome.storage.sync.remove(remove).catch(failed);
   setTimeout(flush, WRITE_INTERVAL_MS);
 }
 
-const SETTING_KEYS = ["enabled", "color", "threshold"];
+// Global keys, or a per-site override such as "site/example.com/color".
+const SETTING_KEY = /^(site\/[^/]+\/)?(enabled|color|threshold)$/;
 
 chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (sender.id !== chrome.runtime.id) return;
+
+  // The top frame of each page reports whether graying is on there, for its tab's badge.
+  if (typeof msg?.badge === "boolean" && sender.tab && sender.frameId === 0 && sender.documentLifecycle !== "prerender") {
+    chrome.action.setBadgeText({ tabId: sender.tab.id, text: msg.badge ? "ON" : "" });
+    return;
+  }
+
   // Only our own popup may save; content scripts share our id but not this URL.
-  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("popup.html")) return;
-  if (!msg?.save) return;
-  for (const key of SETTING_KEYS) {
-    if (Object.hasOwn(msg.save, key)) pending[key] = msg.save[key];
+  if (sender.url !== chrome.runtime.getURL("popup.html") || !msg?.save) return;
+  for (const [key, value] of Object.entries(msg.save)) {
+    if (SETTING_KEY.test(key)) pending[key] = value; // null removes an override
   }
   if (!cooling) flush();
 });

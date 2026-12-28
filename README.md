@@ -7,10 +7,11 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 - It never reads page text, form fields, passwords or any other page content. It only looks at the background *color* of elements, locally, to decide whether they are white.
 - It has no servers, analytics or telemetry, and makes no network requests.
 - Its only effect on the page you are viewing is changing the background color of white areas, and marking each changed element with a `data-sgb-orig` attribute (holding its original inline background color) so it can be restored. This all happens on your device.
-- The only thing it saves is your three preferences (on/off, color, threshold), stored in your own Chrome profile via `chrome.storage.sync`. Chrome may sync these between your devices; they contain nothing about you or your browsing.
+- The only thing it saves is your settings: on/off, color and threshold, plus, for sites you give their own settings, that site's domain name (for example `example.com`). They are stored in your own Chrome profile via `chrome.storage.sync`, and Chrome may sync them between your devices. No history of the pages you visit is kept.
 
 ## Features
-- On/off toggle from the toolbar icon (a badge shows when it is on)
+- On/off toggle from the toolbar icon (a badge shows when it is on for the current tab)
+- **Global** and **This site** tabs: a site's settings override the global ones and cover all its subdomains
 - Choose any replacement color (default light gray `#e5e7eb`)
 - Adjustable whiteness threshold: how white (red, green and blue all at least N) an element must be before it is recolored
 - Updates live on open tabs; settings sync through your Chrome account
@@ -24,10 +25,16 @@ English, Spanish, French, German, Portuguese (Brazil and Portugal), Vietnamese, 
 3. Click **Load unpacked** and select this folder.
 4. Pin the extension and click its icon to open the settings.
 
+## Site settings
+The **This site** tab saves settings for the current site's domain, so settings made on `docs.example.com` apply to `example.com` and every subdomain. Each of the three settings follows the global value until you change it here; **Use global** undoes one, and **Remove all settings for this site** undoes them all. Embedded frames follow the site of the page they are in.
+
+The domain is the last two parts of the address (`yahoo.com`), or three for country addresses such as `yahoo.co.uk`. This is a rule of thumb, so on some shared hosting domains, such as `github.io`, one setting covers every site hosted there.
+
 ## Files
 - `manifest.json`: Manifest V3 configuration
 - `content.js`: finds white elements and recolors them
 - `popup.html` / `popup.js`: settings panel
+- `site.js`: finds the current site's domain
 - `background.js`: toolbar badge and saving settings
 - `_locales/`: the name, description and settings panel text in each language
 

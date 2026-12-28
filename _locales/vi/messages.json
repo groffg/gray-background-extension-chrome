@@ -22,5 +22,38 @@
   },
   "reset": {
     "message": "Đặt lại mặc định"
+  },
+  "tabGlobal": {
+    "message": "Chung"
+  },
+  "tabSite": {
+    "message": "Trang này"
+  },
+  "globalScope": {
+    "message": "Áp dụng cho mọi trang web, trừ khi một trang có cài đặt riêng."
+  },
+  "siteScope": {
+    "message": "Áp dụng cho $1 và mọi tên miền phụ. Được ưu tiên hơn cài đặt chung."
+  },
+  "siteUnavailable": {
+    "message": "Không thể cài đặt riêng cho trang này."
+  },
+  "enabledOnSite": {
+    "message": "Bật trên trang này"
+  },
+  "usingGlobal": {
+    "message": "Đang dùng cài đặt chung"
+  },
+  "setForSite": {
+    "message": "Đã đặt riêng cho trang này"
+  },
+  "useGlobal": {
+    "message": "Dùng cài đặt chung"
+  },
+  "clearSite": {
+    "message": "Xóa mọi cài đặt của trang này"
+  },
+  "siteOverrides": {
+    "message": "$1 có cài đặt riêng, thay thế một số cài đặt ở đây."
   }
 }

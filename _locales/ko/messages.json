@@ -22,5 +22,38 @@
   },
   "reset": {
     "message": "기본값으로 재설정"
+  },
+  "tabGlobal": {
+    "message": "전체"
+  },
+  "tabSite": {
+    "message": "이 사이트"
+  },
+  "globalScope": {
+    "message": "사이트별 설정이 없는 모든 웹사이트에 적용됩니다."
+  },
+  "siteScope": {
+    "message": "$1 및 모든 하위 도메인에 적용됩니다. 전체 설정보다 우선합니다."
+  },
+  "siteUnavailable": {
+    "message": "이 페이지에서는 사이트 설정을 사용할 수 없습니다."
+  },
+  "enabledOnSite": {
+    "message": "이 사이트에서 사용"
+  },
+  "usingGlobal": {
+    "message": "전체 설정 사용 중"
+  },
+  "setForSite": {
+    "message": "이 사이트에 따로 설정됨"
+  },
+  "useGlobal": {
+    "message": "전체 설정 사용"
+  },
+  "clearSite": {
+    "message": "이 사이트의 설정 모두 삭제"
+  },
+  "siteOverrides": {
+    "message": "$1에는 자체 설정이 있어 일부 항목을 대신합니다."
   }
 }

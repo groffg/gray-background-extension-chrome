@@ -22,5 +22,38 @@
   },
   "reset": {
     "message": "初期設定に戻す"
+  },
+  "tabGlobal": {
+    "message": "全体"
+  },
+  "tabSite": {
+    "message": "このサイト"
+  },
+  "globalScope": {
+    "message": "サイトごとの設定がないすべてのウェブサイトに適用されます。"
+  },
+  "siteScope": {
+    "message": "$1 とそのすべてのサブドメインに適用されます。全体の設定より優先されます。"
+  },
+  "siteUnavailable": {
+    "message": "このページではサイトごとの設定を利用できません。"
+  },
+  "enabledOnSite": {
+    "message": "このサイトで有効にする"
+  },
+  "usingGlobal": {
+    "message": "全体の設定を使用中"
+  },
+  "setForSite": {
+    "message": "このサイト用に設定済み"
+  },
+  "useGlobal": {
+    "message": "全体の設定を使う"
+  },
+  "clearSite": {
+    "message": "このサイトの設定をすべて削除"
+  },
+  "siteOverrides": {
+    "message": "$1 には独自の設定があり、一部はそちらが優先されます。"
   }
 }

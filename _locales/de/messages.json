@@ -22,5 +22,38 @@
   },
   "reset": {
     "message": "Auf Standard zurücksetzen"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "Diese Website"
+  },
+  "globalScope": {
+    "message": "Gilt für alle Websites, sofern eine Website keine eigene Einstellung hat."
+  },
+  "siteScope": {
+    "message": "Gilt für $1 und alle Subdomains. Hat Vorrang vor den globalen Einstellungen."
+  },
+  "siteUnavailable": {
+    "message": "Für diese Seite sind keine Website-Einstellungen verfügbar."
+  },
+  "enabledOnSite": {
+    "message": "Auf dieser Website aktiviert"
+  },
+  "usingGlobal": {
+    "message": "Globale Einstellung"
+  },
+  "setForSite": {
+    "message": "Für diese Website festgelegt"
+  },
+  "useGlobal": {
+    "message": "Global verwenden"
+  },
+  "clearSite": {
+    "message": "Alle Einstellungen dieser Website entfernen"
+  },
+  "siteOverrides": {
+    "message": "$1 hat eigene Einstellungen, die einige von diesen ersetzen."
   }
 }

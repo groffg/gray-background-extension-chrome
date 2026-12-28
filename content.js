@@ -90,17 +90,56 @@
     document.querySelectorAll("[" + MARK + "]").forEach(restore);
   }
 
-  const load = (s) => {
-    if (typeof s.color === "string") GRAY = s.color;
-    if (typeof s.threshold === "number") WHITE_MIN = s.threshold;
-  };
-  chrome.storage.sync.get(["enabled", "color", "threshold"]).then((s) => {
-    load(s);
-    if (s.enabled !== false) start();
+  // Site settings follow the page in the tab, so frames use the top page's host.
+  function siteHost() {
+    let origin = self.origin;
+    if (window !== top) origin = location.ancestorOrigins[location.ancestorOrigins.length - 1];
+    else if (location.hostname) origin = location.href;
+    try { return new URL(origin).hostname.replace(/\.$/, ""); } catch { return ""; }
+  }
+
+  // An override saved for example.com also covers a.b.example.com: look up the host
+  // and each parent domain, most specific first.
+  const labels = siteHost().split(".").filter(Boolean);
+  const hosts = labels.map((_, i) => labels.slice(i).join("."));
+  const DEFAULTS = { enabled: true, color: GRAY, threshold: WHITE_MIN };
+  const NAMES = Object.keys(DEFAULTS);
+  const KEYS = [...NAMES, ...hosts.flatMap((h) => NAMES.map((n) => `site/${h}/${n}`))];
+  let stored = {};
+
+  function effective(name) {
+    const host = hosts.find((h) => stored[`site/${h}/${name}`] !== undefined);
+    return (host ? stored[`site/${host}/${name}`] : stored[name]) ?? DEFAULTS[name];
+  }
+
+  function reportBadge() {
+    if (window !== top) return;
+    // Throws if the extension was reloaded or removed while this page stayed open.
+    try { chrome.runtime.sendMessage({ badge: effective("enabled") }).catch(() => {}); } catch {}
+  }
+
+  function update() {
+    const color = effective("color"), threshold = effective("threshold");
+    const changed = color !== GRAY || threshold !== WHITE_MIN;
+    GRAY = color;
+    WHITE_MIN = threshold;
+    if (effective("enabled") === false) stop();
+    else if (!enabled) start();
+    else if (changed) apply();
+    reportBadge();
+  }
+
+  chrome.storage.sync.get(KEYS).then((s) => {
+    stored = s;
+    update();
   });
-  chrome.storage.onChanged.addListener((ch) => {
-    load(Object.fromEntries(Object.entries(ch).map(([k, v]) => [k, v.newValue])));
-    if (ch.enabled) ch.enabled.newValue === false ? stop() : start();
-    else if (enabled && (ch.color || ch.threshold)) apply();
+  chrome.storage.onChanged.addListener((changes, area) => {
+    const ours = KEYS.filter((k) => area === "sync" && changes[k]);
+    if (!ours.length) return; // another site's settings
+    for (const k of ours) stored[k] = changes[k].newValue;
+    update();
   });
+  // Chrome clears a tab's badge on navigation; restore it for pages shown from cache.
+  addEventListener("pageshow", (e) => e.persisted && reportBadge());
+  document.addEventListener("prerenderingchange", reportBadge);
 })();

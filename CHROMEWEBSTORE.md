@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Soft Gray Background
 
-> Last Updated: 2026-12-24
+> Last Updated: 2026-12-28
 
 ## Store Listing
 
@@ -19,16 +19,17 @@ WHY USE IT
 • Pick any replacement color you like (light gray by default)
 • Set how white something must be before it changes
 • Turn it on or off from the toolbar icon, with changes applied instantly
+• Give any site its own settings, which override your global ones and cover its subdomains
 • Free, with no ads and no account
 
 HOW TO USE
-Install it, click the toolbar icon, and use the checkbox, color picker and slider. Reset returns to the defaults.
+Install it, click the toolbar icon, and use the checkbox, color picker and slider. The Global tab applies everywhere; the This site tab applies only to the site you are on. Reset returns the global settings to the defaults.
 
 LANGUAGES
 English, Español, Français, Deutsch, Português (Brasil and Portugal), Tiếng Việt, 简体中文, 繁體中文, 한국어, 日本語. Chrome picks yours automatically.
 
 PRIVACY
-No data is collected, sent, sold or shared. No analytics, no network requests. It never reads the text, forms or passwords on your pages. Only your three settings are saved, in your own Chrome profile.
+No data is collected, sent, sold or shared. No analytics, no network requests. It never reads the text, forms or passwords on your pages. Only your settings are saved, in your own Chrome profile, including the domain names of sites you give their own settings.
 
 Questions or feedback: see the support link on this page, or email garrett.m.groff@gmail.com.
 
@@ -40,8 +41,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > Cambia a gris los fondos de página, celdas de tablas y paneles blancos en cualquier sitio web, sin tocar las páginas oscuras, las fotos, los vídeos ni las zonas de color.
 > Elige el color de reemplazo que quieras y ajusta el umbral de blancura para decidir cuán blanco debe ser un fondo para cambiarlo.
 > Actívala o desactívala cuando quieras desde el icono de la barra de herramientas. Los cambios se aplican al instante en las pestañas abiertas.
+> Cada sitio puede tener sus propios ajustes, que sustituyen a los globales e incluyen sus subdominios.
 >
-> PRIVACIDAD: no recopila, registra, transmite, vende, comparte ni trata ningún dato del usuario. Nunca lee el texto, los formularios ni las contraseñas de las páginas, no tiene analíticas y no hace solicitudes de red. Solo guarda tus tres preferencias en tu propio perfil de Chrome.
+> PRIVACIDAD: no recopila, registra, transmite, vende, comparte ni trata ningún dato del usuario. Nunca lee el texto, los formularios ni las contraseñas de las páginas, no tiene analíticas y no hace solicitudes de red. Solo guarda tus preferencias en tu propio perfil de Chrome, incluidos los dominios de los sitios que personalizas.
 
 *Français*
 > Fond gris doux rend les pages d’un blanc éclatant plus reposantes pour les yeux en remplaçant les fonds blancs par un gris clair.
@@ -49,8 +51,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > Grise les fonds de page, cellules de tableau et panneaux blancs sur tous les sites, sans toucher aux pages sombres, aux photos, aux vidéos ni aux zones colorées.
 > Choisissez la couleur de remplacement et réglez le seuil de blancheur à partir duquel un fond est modifié.
 > Activez ou désactivez l’extension à tout moment depuis son icône. Les changements s’appliquent immédiatement aux onglets ouverts.
+> Chaque site peut avoir ses propres réglages, qui remplacent les réglages globaux et couvrent ses sous-domaines.
 >
-> CONFIDENTIALITÉ : aucune donnée utilisateur n’est collectée, enregistrée, transmise, vendue, partagée ni traitée. L’extension ne lit jamais le texte, les formulaires ou les mots de passe des pages, n’a aucun outil d’analyse et n’effectue aucune requête réseau. Seules vos trois préférences sont enregistrées, dans votre profil Chrome.
+> CONFIDENTIALITÉ : aucune donnée utilisateur n’est collectée, enregistrée, transmise, vendue, partagée ni traitée. L’extension ne lit jamais le texte, les formulaires ou les mots de passe des pages, n’a aucun outil d’analyse et n’effectue aucune requête réseau. Seules vos préférences sont enregistrées dans votre profil Chrome, y compris les domaines des sites que vous personnalisez.
 
 *한국어*
 > '부드러운 회색 배경'은 눈부신 흰색 배경을 부드러운 연회색으로 바꿔 웹페이지를 더 편안하게 볼 수 있게 해 줍니다.
@@ -58,8 +61,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > 모든 웹사이트의 흰색 페이지 배경, 표 칸, 패널을 회색으로 바꾸며, 어두운 페이지, 사진, 동영상, 색상 영역은 그대로 둡니다.
 > 원하는 대체 색상을 고르고, 배경이 얼마나 흰색이어야 바꿀지 기준값을 조절하세요.
 > 도구 모음 아이콘에서 언제든지 켜고 끌 수 있으며, 변경 사항은 열려 있는 탭에 바로 적용됩니다.
+> 사이트마다 따로 설정할 수 있으며, 이 설정은 전체 설정보다 우선하고 하위 도메인에도 적용됩니다.
 >
-> 개인정보 보호: 어떤 사용자 데이터도 수집, 기록, 전송, 판매, 공유 또는 처리하지 않습니다. 페이지의 글, 입력 양식, 비밀번호를 읽지 않고, 분석 도구가 없으며, 네트워크 요청을 하지 않습니다. 세 가지 설정만 사용자의 Chrome 프로필에 저장합니다.
+> 개인정보 보호: 어떤 사용자 데이터도 수집, 기록, 전송, 판매, 공유 또는 처리하지 않습니다. 페이지의 글, 입력 양식, 비밀번호를 읽지 않고, 분석 도구가 없으며, 네트워크 요청을 하지 않습니다. 사용자의 설정(따로 설정한 사이트의 도메인 이름 포함)만 사용자의 Chrome 프로필에 저장합니다.
 
 *日本語*
 > 「やさしいグレー背景」は、白い背景を薄いグレーに変えて、まぶしいウェブページを目にやさしくします。
@@ -67,8 +71,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > どのサイトでも、白いページ背景、表のセル、パネルをグレーにします。暗いページ、写真、動画、色の付いた領域はそのままです。
 > 置き換える色を自由に選べます。どの程度白い背景を変えるかは、しきい値で調整できます。
 > ツールバーのアイコンからいつでもオン・オフを切り替えられ、開いているタブにすぐ反映されます。
+> サイトごとの設定もできます。全体の設定より優先され、サブドメインにも適用されます。
 >
-> プライバシー：ユーザーデータの収集、記録、送信、販売、共有、その他の処理は一切行いません。ページの本文、フォーム、パスワードを読み取ることはなく、解析ツールもネットワーク通信もありません。保存するのは 3 つの設定だけで、ご自身の Chrome プロファイルに保存されます。
+> プライバシー：ユーザーデータの収集、記録、送信、販売、共有、その他の処理は一切行いません。ページの本文、フォーム、パスワードを読み取ることはなく、解析ツールもネットワーク通信もありません。保存するのは設定（個別に設定したサイトのドメイン名を含む）だけで、ご自身の Chrome プロファイルに保存されます。
 
 *Deutsch*
 > „Sanftes Grau“ macht grellweiße Webseiten angenehmer für die Augen, indem weiße Hintergründe zu einem sanften Hellgrau werden.
@@ -76,8 +81,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > Färbt weiße Seitenhintergründe, Tabellenzellen und Flächen auf jeder Website grau und lässt dunkle Seiten, Fotos, Videos und farbige Bereiche unberührt.
 > Wähle eine beliebige Ersatzfarbe und lege mit dem Schwellenwert fest, wie weiß ein Hintergrund sein muss, damit er geändert wird.
 > Du kannst die Erweiterung jederzeit über das Symbol in der Symbolleiste ein- und ausschalten. Änderungen wirken sofort in geöffneten Tabs.
+> Jede Website kann eigene Einstellungen haben, die Vorrang vor den globalen haben und auch für Subdomains gelten.
 >
-> DATENSCHUTZ: Es werden keine Nutzerdaten erhoben, aufgezeichnet, übertragen, verkauft, weitergegeben oder verarbeitet. Die Erweiterung liest niemals Seitentexte, Formulare oder Passwörter, nutzt keine Analyse und stellt keine Netzwerkanfragen. Gespeichert werden nur deine drei Einstellungen in deinem eigenen Chrome-Profil.
+> DATENSCHUTZ: Es werden keine Nutzerdaten erhoben, aufgezeichnet, übertragen, verkauft, weitergegeben oder verarbeitet. Die Erweiterung liest niemals Seitentexte, Formulare oder Passwörter, nutzt keine Analyse und stellt keine Netzwerkanfragen. Gespeichert werden nur deine Einstellungen in deinem eigenen Chrome-Profil, einschließlich der Domains der Websites, die du anpasst.
 
 *Tiếng Việt*
 > Nền xám dịu giúp các trang web trắng chói dễ nhìn hơn bằng cách đổi nền trắng thành màu xám nhạt.
@@ -85,8 +91,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > Đổi màu nền trang, ô bảng và khung màu trắng trên mọi trang web, giữ nguyên trang tối, ảnh, video và các vùng có màu.
 > Chọn màu thay thế tùy ý và chỉnh ngưỡng để quyết định nền phải trắng đến mức nào thì được đổi.
 > Bật hoặc tắt bất cứ lúc nào từ biểu tượng trên thanh công cụ. Thay đổi áp dụng ngay cho các thẻ đang mở.
+> Mỗi trang web có thể có cài đặt riêng, được ưu tiên hơn cài đặt chung và áp dụng cho cả tên miền phụ.
 >
-> QUYỀN RIÊNG TƯ: không thu thập, ghi lại, truyền đi, bán, chia sẻ hay xử lý bất kỳ dữ liệu người dùng nào. Tiện ích không bao giờ đọc văn bản, biểu mẫu hay mật khẩu trên trang, không có công cụ phân tích và không gửi yêu cầu mạng. Chỉ ba tùy chọn của bạn được lưu trong hồ sơ Chrome của chính bạn.
+> QUYỀN RIÊNG TƯ: không thu thập, ghi lại, truyền đi, bán, chia sẻ hay xử lý bất kỳ dữ liệu người dùng nào. Tiện ích không bao giờ đọc văn bản, biểu mẫu hay mật khẩu trên trang, không có công cụ phân tích và không gửi yêu cầu mạng. Chỉ các tùy chọn của bạn, gồm cả tên miền của những trang bạn cài đặt riêng, được lưu trong hồ sơ Chrome của chính bạn.
 
 *简体中文*
 > “柔和灰色背景”将白色背景变为柔和的浅灰色，让刺眼的网页看起来更舒适。
@@ -94,8 +101,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > 在任何网站上将白色的页面背景、表格单元格和面板变为灰色，深色页面、照片、视频和彩色区域保持不变。
 > 可自选替换颜色，并通过阈值决定背景要有多白才会被更改。
 > 随时可通过工具栏图标开启或关闭，更改会立即应用到已打开的标签页。
+> 可为单个网站单独设置，优先于全局设置，并适用于其子域名。
 >
-> 隐私：不收集、记录、传输、出售、分享或处理任何用户数据。本扩展程序从不读取网页文字、表单或密码，没有分析工具，也不发出网络请求。仅将您的三项设置保存在您自己的 Chrome 个人资料中。
+> 隐私：不收集、记录、传输、出售、分享或处理任何用户数据。本扩展程序从不读取网页文字、表单或密码，没有分析工具，也不发出网络请求。仅将您的设置（包括您单独设置过的网站的域名）保存在您自己的 Chrome 个人资料中。
 
 *繁體中文*
 > 「柔和灰色背景」將白色背景換成柔和的淺灰色，讓刺眼的網頁看起來更舒適。
@@ -103,8 +111,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > 在任何網站上將白色的頁面背景、表格儲存格和面板變成灰色，深色頁面、相片、影片和彩色區域維持不變。
 > 可自選替換顏色，並透過門檻值決定背景要多白才會變更。
 > 隨時可透過工具列圖示開啟或關閉，變更會立即套用到已開啟的分頁。
+> 可為個別網站單獨設定，優先於全域設定，並適用於其子網域。
 >
-> 隱私權：不收集、記錄、傳輸、販售、分享或處理任何使用者資料。本擴充功能絕不讀取網頁文字、表單或密碼，沒有分析工具，也不發出網路要求。只有您的三項設定會儲存在您自己的 Chrome 設定檔中。
+> 隱私權：不收集、記錄、傳輸、販售、分享或處理任何使用者資料。本擴充功能絕不讀取網頁文字、表單或密碼，沒有分析工具，也不發出網路要求。只有您的設定（包括您個別設定過的網站網域）會儲存在您自己的 Chrome 設定檔中。
 
 *Português (Brasil)*
 > O Fundo cinza suave deixa páginas brancas e intensas mais confortáveis para os olhos, trocando fundos brancos por um cinza-claro.
@@ -112,8 +121,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > Deixa cinza os fundos de página, células de tabela e painéis brancos em qualquer site, sem mexer em páginas escuras, fotos, vídeos ou áreas coloridas.
 > Escolha a cor de substituição e ajuste o limite para decidir quão branco um fundo precisa ser para mudar.
 > Ative ou desative quando quiser pelo ícone na barra de ferramentas. As mudanças valem na hora nas guias abertas.
+> Cada site pode ter configurações próprias, que substituem as globais e valem para os subdomínios.
 >
-> PRIVACIDADE: nenhum dado do usuário é coletado, registrado, transmitido, vendido, compartilhado ou processado. A extensão nunca lê textos, formulários ou senhas das páginas, não tem análise de uso e não faz solicitações de rede. Só as suas três preferências são salvas no seu próprio perfil do Chrome.
+> PRIVACIDADE: nenhum dado do usuário é coletado, registrado, transmitido, vendido, compartilhado ou processado. A extensão nunca lê textos, formulários ou senhas das páginas, não tem análise de uso e não faz solicitações de rede. Só as suas preferências são salvas no seu próprio perfil do Chrome, incluindo os domínios dos sites que você personaliza.
 
 *Português (Portugal)*
 > O Fundo cinzento suave torna as páginas brancas e intensas mais confortáveis para os olhos, trocando os fundos brancos por um cinzento-claro.
@@ -121,8 +131,9 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > Torna cinzentos os fundos de página, as células de tabela e os painéis brancos em qualquer site, sem alterar páginas escuras, fotografias, vídeos ou zonas coloridas.
 > Escolha a cor de substituição e ajuste o limiar para decidir quão branco tem de ser um fundo para mudar.
 > Ative ou desative quando quiser através do ícone na barra de ferramentas. As alterações aplicam-se de imediato nos separadores abertos.
+> Cada site pode ter definições próprias, que substituem as globais e abrangem os subdomínios.
 >
-> PRIVACIDADE: não são recolhidos, registados, transmitidos, vendidos, partilhados nem tratados dados do utilizador. A extensão nunca lê textos, formulários ou palavras-passe das páginas, não tem análise de utilização e não faz pedidos de rede. Apenas as suas três preferências são guardadas no seu próprio perfil do Chrome.
+> PRIVACIDADE: não são recolhidos, registados, transmitidos, vendidos, partilhados nem tratados dados do utilizador. A extensão nunca lê textos, formulários ou palavras-passe das páginas, não tem análise de utilização e não faz pedidos de rede. Apenas as suas preferências são guardadas no seu próprio perfil do Chrome, incluindo os domínios dos sites que personalizar.
 
 **Category** [REQUIRED]
 Accessibility
@@ -156,7 +167,8 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 
 | Permission | Type | Justification |
 |------------|------|---------------|
-| storage | permissions | Saves the user's three settings (on/off, replacement color, whiteness threshold) so they persist and sync across the user's Chrome devices. No browsing data is stored. |
+| storage | permissions | Saves the user's settings (on/off, replacement color, whiteness threshold), globally and for sites the user chooses to customize (keyed by domain name), so they persist and sync across the user's Chrome devices. |
+| activeTab | permissions | When the user opens the popup, reads the current tab's address to show and save settings for that site. Grants no access until the user clicks the icon. |
 | `<all_urls>` (content script match) | content_scripts matches | The extension's single purpose is to recolor white backgrounds on whatever site the user visits, so the content script must run on all pages and frames. It only reads the computed background color of elements and sets a background color; it reads no page text, forms or other content and sends nothing off the page. |
 
 <!-- Note: no host_permissions are requested; the all-sites access comes only from the content script match. -->
@@ -181,7 +193,7 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 | User activity | No | No | n/a | No |
 | Website content | No | No | n/a | No |
 
-Accuracy note for the disclosure form: the extension does visually modify the page (background color) locally, and it stores three user *preferences* (on/off, color, threshold), none of which is user data about the person or their browsing. These preferences use `chrome.storage.sync`, which Google syncs between the user's devices. These are not user data about the user's browsing; disclose this in the privacy policy.
+Accuracy note for the disclosure form: the extension does visually modify the page (background color) locally, and it stores user *preferences* (on/off, color, threshold), plus the domain names of sites the user chooses to customize. These are kept in `chrome.storage.sync`, which Google syncs between the user's devices; the publisher never receives them. This is disclosed in the privacy policy. Before submitting, re-check the "Web history" answer in the dashboard against Google's current definitions, since saved domain names show which sites the user customized.
 
 ### Data Use Certification
 - [x] Data is NOT sold to third parties
@@ -218,6 +230,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel; badge reflects the current tab; adds the activeTab permission | Draft |
 | 1.0.3 | 2026-12-24 | New icon; clearer name and summary | Draft |
 | 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Published |

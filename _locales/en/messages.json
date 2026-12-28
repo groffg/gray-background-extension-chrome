@@ -22,5 +22,38 @@
   },
   "reset": {
     "message": "Reset to defaults"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "This site"
+  },
+  "globalScope": {
+    "message": "Applies to every website, unless a site has its own setting."
+  },
+  "siteScope": {
+    "message": "Applies to $1 and all its subdomains. Overrides the global settings."
+  },
+  "siteUnavailable": {
+    "message": "Site settings are not available on this page."
+  },
+  "enabledOnSite": {
+    "message": "Enabled on this site"
+  },
+  "usingGlobal": {
+    "message": "Using global setting"
+  },
+  "setForSite": {
+    "message": "Set for this site"
+  },
+  "useGlobal": {
+    "message": "Use global"
+  },
+  "clearSite": {
+    "message": "Remove all settings for this site"
+  },
+  "siteOverrides": {
+    "message": "$1 has its own settings, which override some of these."
   }
 }
