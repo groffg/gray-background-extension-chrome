@@ -55,5 +55,17 @@
   },
   "siteOverrides": {
     "message": "$1 có cài đặt riêng, thay thế một số cài đặt ở đây."
+  },
+  "tabAbout": {
+    "message": "Giới thiệu"
+  },
+  "homepage": {
+    "message": "Trang dự án"
+  },
+  "privacyPolicy": {
+    "message": "Chính sách quyền riêng tư"
+  },
+  "support": {
+    "message": "Hỗ trợ và báo lỗi"
   }
 }

@@ -55,5 +55,17 @@
   },
   "siteOverrides": {
     "message": "$1 有单独设置，会覆盖此处的部分设置。"
+  },
+  "tabAbout": {
+    "message": "关于"
+  },
+  "homepage": {
+    "message": "项目主页"
+  },
+  "privacyPolicy": {
+    "message": "隐私权政策"
+  },
+  "support": {
+    "message": "支持与问题反馈"
   }
 }

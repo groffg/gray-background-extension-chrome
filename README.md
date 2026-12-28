@@ -12,6 +12,7 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 ## Features
 - On/off toggle from the toolbar icon (a badge shows when it is on for the current tab)
 - **Global** and **This site** tabs: a site's settings override the global ones and cover all its subdomains
+- An **About** tab with links to the project page, privacy policy and support
 - Choose any replacement color (default light gray `#e5e7eb`)
 - Adjustable whiteness threshold: how white (red, green and blue all at least N) an element must be before it is recolored
 - Updates live on open tabs; settings sync through your Chrome account

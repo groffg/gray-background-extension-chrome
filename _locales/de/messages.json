@@ -55,5 +55,17 @@
   },
   "siteOverrides": {
     "message": "$1 hat eigene Einstellungen, die einige von diesen ersetzen."
+  },
+  "tabAbout": {
+    "message": "Info"
+  },
+  "homepage": {
+    "message": "Projektseite"
+  },
+  "privacyPolicy": {
+    "message": "Datenschutzerklärung"
+  },
+  "support": {
+    "message": "Hilfe und Fehlermeldungen"
   }
 }

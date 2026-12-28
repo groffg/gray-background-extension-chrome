@@ -55,5 +55,17 @@
   },
   "siteOverrides": {
     "message": "$1 には独自の設定があり、一部はそちらが優先されます。"
+  },
+  "tabAbout": {
+    "message": "概要"
+  },
+  "homepage": {
+    "message": "プロジェクトのホームページ"
+  },
+  "privacyPolicy": {
+    "message": "プライバシーポリシー"
+  },
+  "support": {
+    "message": "サポートと不具合の報告"
   }
 }

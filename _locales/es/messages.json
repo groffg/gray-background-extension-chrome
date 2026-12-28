@@ -55,5 +55,17 @@
   },
   "siteOverrides": {
     "message": "$1 tiene ajustes propios que sustituyen a algunos de estos."
+  },
+  "tabAbout": {
+    "message": "Acerca de"
+  },
+  "homepage": {
+    "message": "Página del proyecto"
+  },
+  "privacyPolicy": {
+    "message": "Política de privacidad"
+  },
+  "support": {
+    "message": "Ayuda e incidencias"
   }
 }

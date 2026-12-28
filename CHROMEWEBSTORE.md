@@ -230,7 +230,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel; badge reflects the current tab; adds the activeTab permission | Draft |
+| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission | Draft |
 | 1.0.3 | 2026-12-24 | New icon; clearer name and summary | Draft |
 | 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Published |

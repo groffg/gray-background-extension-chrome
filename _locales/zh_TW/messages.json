@@ -55,5 +55,17 @@
   },
   "siteOverrides": {
     "message": "$1 有個別設定，會覆寫此處的部分設定。"
+  },
+  "tabAbout": {
+    "message": "關於"
+  },
+  "homepage": {
+    "message": "專案首頁"
+  },
+  "privacyPolicy": {
+    "message": "隱私權政策"
+  },
+  "support": {
+    "message": "支援與問題回報"
   }
 }

@@ -55,5 +55,17 @@
   },
   "siteOverrides": {
     "message": "$1에는 자체 설정이 있어 일부 항목을 대신합니다."
+  },
+  "tabAbout": {
+    "message": "정보"
+  },
+  "homepage": {
+    "message": "프로젝트 홈페이지"
+  },
+  "privacyPolicy": {
+    "message": "개인정보처리방침"
+  },
+  "support": {
+    "message": "지원 및 문제 신고"
   }
 }

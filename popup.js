@@ -81,12 +81,14 @@ for (const tab of tabs) {
   tab.onclick = () => select(tab);
   tab.onkeydown = (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const next = tabs.find((other) => other !== tab);
+    const step = e.key === "ArrowRight" ? 1 : -1;
+    const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
     select(next);
     next.focus();
   };
 }
 select($("tab-global"));
+$("version").textContent = "v" + chrome.runtime.getManifest().version;
 
 async function currentDomain() {
   // activeTab gives us the URL of the tab the popup was opened on.
