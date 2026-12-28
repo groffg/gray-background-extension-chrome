@@ -9,7 +9,7 @@
     "message": "Turns harsh white web page backgrounds a softer gray. Pick your own color. Works on any website. No data collected."
   },
   "enabled": {
-    "message": "Enabled"
+    "message": "Gray white backgrounds"
   },
   "replacementColor": {
     "message": "Replacement color"
@@ -39,7 +39,7 @@
     "message": "Site settings are not available on this page."
   },
   "enabledOnSite": {
-    "message": "Enabled on this site"
+    "message": "Gray white backgrounds on this site"
   },
   "usingGlobal": {
     "message": "Using global setting"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "Support and issues"
+  },
+  "freeze": {
+    "message": "Freeze animations"
+  },
+  "freezeOnSite": {
+    "message": "Freeze animations on this site"
+  },
+  "freezeHelp": {
+    "message": "Pauses GIFs, animations and silent videos. Click a grayed image or video to play it."
   }
 }

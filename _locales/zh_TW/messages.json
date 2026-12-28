@@ -9,7 +9,7 @@
     "message": "將刺眼的白色網頁背景換成柔和的灰色。顏色自選，適用於任何網站。不收集任何資料。"
   },
   "enabled": {
-    "message": "啟用"
+    "message": "將白色背景變灰"
   },
   "replacementColor": {
     "message": "替換顏色"
@@ -39,7 +39,7 @@
     "message": "此頁面無法使用網站設定。"
   },
   "enabledOnSite": {
-    "message": "在此網站上啟用"
+    "message": "在此網站上將白色背景變灰"
   },
   "usingGlobal": {
     "message": "使用全域設定"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "支援與問題回報"
+  },
+  "freeze": {
+    "message": "凍結動畫"
+  },
+  "freezeOnSite": {
+    "message": "在此網站上凍結動畫"
+  },
+  "freezeHelp": {
+    "message": "暫停 GIF、動畫和靜音影片。點按變灰的圖片或影片即可播放。"
   }
 }

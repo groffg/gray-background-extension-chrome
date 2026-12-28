@@ -9,7 +9,7 @@
     "message": "Đổi nền trắng chói của trang web thành màu xám dịu. Tự chọn màu, dùng trên mọi trang. Không thu thập dữ liệu."
   },
   "enabled": {
-    "message": "Bật"
+    "message": "Làm xám nền trắng"
   },
   "replacementColor": {
     "message": "Màu thay thế"
@@ -39,7 +39,7 @@
     "message": "Không thể cài đặt riêng cho trang này."
   },
   "enabledOnSite": {
-    "message": "Bật trên trang này"
+    "message": "Làm xám nền trắng trên trang này"
   },
   "usingGlobal": {
     "message": "Đang dùng cài đặt chung"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "Hỗ trợ và báo lỗi"
+  },
+  "freeze": {
+    "message": "Đóng băng hoạt ảnh"
+  },
+  "freezeOnSite": {
+    "message": "Đóng băng hoạt ảnh trên trang này"
+  },
+  "freezeHelp": {
+    "message": "Tạm dừng ảnh GIF, hoạt ảnh và video không tiếng. Nhấp vào ảnh hoặc video đã chuyển xám để phát."
   }
 }

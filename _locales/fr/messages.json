@@ -9,7 +9,7 @@
     "message": "Remplace le blanc éclatant des sites par un gris doux. Couleur au choix, sur tous les sites. Aucune donnée collectée."
   },
   "enabled": {
-    "message": "Activé"
+    "message": "Griser les fonds blancs"
   },
   "replacementColor": {
     "message": "Couleur de remplacement"
@@ -39,7 +39,7 @@
     "message": "Les réglages par site ne sont pas disponibles sur cette page."
   },
   "enabledOnSite": {
-    "message": "Activé sur ce site"
+    "message": "Griser les fonds blancs sur ce site"
   },
   "usingGlobal": {
     "message": "Réglage global utilisé"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "Assistance et problèmes"
+  },
+  "freeze": {
+    "message": "Figer les animations"
+  },
+  "freezeOnSite": {
+    "message": "Figer les animations sur ce site"
+  },
+  "freezeHelp": {
+    "message": "Met en pause les GIF, les animations et les vidéos muettes. Cliquez sur une image ou une vidéo grisée pour la lire."
   }
 }

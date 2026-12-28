@@ -9,7 +9,7 @@
     "message": "Cambia los fondos blancos de las webs por un gris suave. Elige el color. Funciona en cualquier sitio. No recopila datos."
   },
   "enabled": {
-    "message": "Activado"
+    "message": "Poner en gris los fondos blancos"
   },
   "replacementColor": {
     "message": "Color de reemplazo"
@@ -39,7 +39,7 @@
     "message": "Los ajustes por sitio no están disponibles en esta página."
   },
   "enabledOnSite": {
-    "message": "Activado en este sitio"
+    "message": "Fondos en gris en este sitio"
   },
   "usingGlobal": {
     "message": "Usa el ajuste global"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "Ayuda e incidencias"
+  },
+  "freeze": {
+    "message": "Congelar animaciones"
+  },
+  "freezeOnSite": {
+    "message": "Congelar animaciones en este sitio"
+  },
+  "freezeHelp": {
+    "message": "Pausa los GIF, las animaciones y los vídeos sin sonido. Haz clic en una imagen o vídeo en gris para reproducirlo."
   }
 }

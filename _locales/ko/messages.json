@@ -9,7 +9,7 @@
     "message": "눈부신 흰색 웹페이지 배경을 부드러운 회색으로 바꿉니다. 색상은 자유롭게, 모든 사이트에서. 데이터 수집 없음."
   },
   "enabled": {
-    "message": "사용"
+    "message": "흰색 배경을 회색으로"
   },
   "replacementColor": {
     "message": "대체 색상"
@@ -39,7 +39,7 @@
     "message": "이 페이지에서는 사이트 설정을 사용할 수 없습니다."
   },
   "enabledOnSite": {
-    "message": "이 사이트에서 사용"
+    "message": "이 사이트의 흰색 배경을 회색으로"
   },
   "usingGlobal": {
     "message": "전체 설정 사용 중"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "지원 및 문제 신고"
+  },
+  "freeze": {
+    "message": "애니메이션 정지"
+  },
+  "freezeOnSite": {
+    "message": "이 사이트에서 애니메이션 정지"
+  },
+  "freezeHelp": {
+    "message": "GIF, 애니메이션, 무음 동영상을 일시 정지합니다. 회색으로 표시된 이미지나 동영상을 클릭하면 재생됩니다."
   }
 }

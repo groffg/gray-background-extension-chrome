@@ -19,6 +19,7 @@ WHY USE IT
 • Pick any replacement color you like (light gray by default)
 • Set how white something must be before it changes
 • Turn it on or off from the toolbar icon, with changes applied instantly
+• Optionally freeze GIFs, animations and silent videos until you click them (off by default)
 • Give any site its own settings, which override your global ones and cover its subdomains
 • Free, with no ads and no account
 
@@ -139,7 +140,7 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 Accessibility
 
 **Single Purpose** [REQUIRED]
-Changes bright white web page backgrounds to a user-selected softer color.
+Makes web pages easier on the eyes: softens bright white backgrounds and, if the user turns it on, freezes moving content until clicked.
 
 **Primary Language** [REQUIRED]
 English
@@ -167,9 +168,9 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 
 | Permission | Type | Justification |
 |------------|------|---------------|
-| storage | permissions | Saves the user's settings (on/off, replacement color, whiteness threshold), globally and for sites the user chooses to customize (keyed by domain name), so they persist and sync across the user's Chrome devices. |
+| storage | permissions | Saves the user's settings (on/off, replacement color, whiteness threshold, freeze animations), globally and for sites the user chooses to customize (keyed by domain name), so they persist and sync across the user's Chrome devices. |
 | activeTab | permissions | When the user opens the popup, reads the current tab's address to show and save settings for that site. Grants no access until the user clicks the icon. |
-| `<all_urls>` (content script match) | content_scripts matches | The extension's single purpose is to recolor white backgrounds on whatever site the user visits, so the content script must run on all pages and frames. It only reads the computed background color of elements and sets a background color; it reads no page text, forms or other content and sends nothing off the page. |
+| `<all_urls>` (content script match) | content_scripts matches | The extension makes whatever site the user visits easier on the eyes, so the content scripts must run on all pages and frames. They read the computed background color of elements and set a background color; if the user turns on Freeze animations, they also inspect image addresses, videos and animations to pause them. They read no page text or forms and send nothing off the device. |
 
 <!-- Note: no host_permissions are requested; the all-sites access comes only from the content script match. -->
 
@@ -179,7 +180,7 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 
 **Does the extension collect user data?** No
 
-> **Overt statement:** This extension does not collect, transmit, sell, share or otherwise process any user data under any circumstances. It has no servers, no analytics, no telemetry and makes no network requests. It reads only the computed background *color* of page elements (never text, form fields or other content) and applies a background color locally on the user's device.
+> **Overt statement:** This extension does not collect, transmit, sell, share or otherwise process any user data under any circumstances. It has no servers, no analytics, no telemetry and makes no network requests. It reads the computed background *color* of page elements and, only if Freeze animations is on, image addresses, videos and animations (never text or form fields), and changes how the page looks locally on the user's device.
 
 | Data Type | Collected? | Transmitted Off-Device? | Purpose | Shared with Third Parties? |
 |-----------|-----------|------------------------|---------|---------------------------|
@@ -193,7 +194,7 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 | User activity | No | No | n/a | No |
 | Website content | No | No | n/a | No |
 
-Accuracy note for the disclosure form: the extension does visually modify the page (background color) locally, and it stores user *preferences* (on/off, color, threshold), plus the domain names of sites the user chooses to customize. These are kept in `chrome.storage.sync`, which Google syncs between the user's devices; the publisher never receives them. This is disclosed in the privacy policy. Before submitting, re-check the "Web history" answer in the dashboard against Google's current definitions, since saved domain names show which sites the user customized.
+Accuracy note for the disclosure form: the extension does visually modify the page (background color, and paused or grayed media when Freeze animations is on) locally, and it stores user *preferences* (on/off, color, threshold), plus the domain names of sites the user chooses to customize. These are kept in `chrome.storage.sync`, which Google syncs between the user's devices; the publisher never receives them. This is disclosed in the privacy policy. Before submitting, re-check the "Web history" answer in the dashboard against Google's current definitions, since saved domain names show which sites the user customized.
 
 ### Data Use Certification
 - [x] Data is NOT sold to third parties
@@ -230,7 +231,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission | Draft |
+| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission; optional Freeze animations setting (global and per site), off by default | Draft |
 | 1.0.3 | 2026-12-24 | New icon; clearer name and summary | Draft |
 | 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Published |

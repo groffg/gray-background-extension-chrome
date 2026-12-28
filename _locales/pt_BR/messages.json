@@ -9,7 +9,7 @@
     "message": "Troca o branco intenso dos sites por um cinza suave. Escolha a cor. Funciona em qualquer site. Não coleta dados."
   },
   "enabled": {
-    "message": "Ativado"
+    "message": "Deixar fundos brancos cinza"
   },
   "replacementColor": {
     "message": "Cor de substituição"
@@ -39,7 +39,7 @@
     "message": "As configurações por site não estão disponíveis nesta página."
   },
   "enabledOnSite": {
-    "message": "Ativado neste site"
+    "message": "Fundos cinza neste site"
   },
   "usingGlobal": {
     "message": "Usando a configuração global"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "Suporte e problemas"
+  },
+  "freeze": {
+    "message": "Congelar animações"
+  },
+  "freezeOnSite": {
+    "message": "Congelar animações neste site"
+  },
+  "freezeHelp": {
+    "message": "Pausa GIFs, animações e vídeos sem som. Clique em uma imagem ou um vídeo acinzentado para reproduzir."
   }
 }

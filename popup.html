@@ -17,6 +17,7 @@
   .source button{margin:0;padding:0;border:0;background:none;font:inherit;font-weight:400;text-decoration:underline;color:inherit;cursor:pointer}
   ul{padding-left:18px;line-height:1.9}
   a{color:#1d4ed8}
+  hr{border:0;border-top:1px solid #d1d5db;margin:12px 0 0}
   [hidden]{display:none!important}
   :lang(ko){word-break:keep-all}
 </style>
@@ -30,12 +31,15 @@
 <section role="tabpanel" id="panel-global" aria-labelledby="tab-global">
   <p class="scope" data-i18n="globalScope">Applies to every website, unless a site has its own setting.</p>
   <small id="overridden" hidden></small>
-  <label class="row"><input type="checkbox" id="enabled"> <span data-i18n="enabled">Enabled</span></label>
+  <label class="row"><input type="checkbox" id="enabled"> <span data-i18n="enabled">Gray white backgrounds</span></label>
   <label for="color" data-i18n="replacementColor">Replacement color</label>
   <div class="row"><input type="color" id="color"><code id="hex"></code></div>
   <label for="threshold"><span data-i18n="thresholdLabel">Whiteness threshold:</span> <span id="tval"></span></label>
   <input type="range" id="threshold" min="180" max="255" step="1">
   <small data-i18n="thresholdHelp">An element is recolored only if its red, green and blue are all at least this value. 255 = pure white only; lower values also catch off-whites.</small>
+  <hr>
+  <label class="row"><input type="checkbox" id="freeze"> <span data-i18n="freeze">Freeze animations</span></label>
+  <small data-i18n="freezeHelp">Pauses GIFs, animations and silent videos. Click a grayed image or video to play it.</small>
   <button id="reset" data-i18n="reset">Reset to defaults</button>
 </section>
 
@@ -43,7 +47,7 @@
   <p class="scope" id="unavailable" data-i18n="siteUnavailable">Site settings are not available on this page.</p>
   <div id="site-form" hidden>
     <p class="scope"><b id="domain"></b><span id="site-scope"></span></p>
-    <label class="row"><input type="checkbox" id="site-enabled"> <span data-i18n="enabledOnSite">Enabled on this site</span></label>
+    <label class="row"><input type="checkbox" id="site-enabled"> <span data-i18n="enabledOnSite">Gray white backgrounds on this site</span></label>
     <div class="source" data-for="enabled"><span></span><button data-i18n="useGlobal">Use global</button></div>
     <label for="site-color" data-i18n="replacementColor">Replacement color</label>
     <div class="row"><input type="color" id="site-color"><code id="site-hex"></code></div>
@@ -51,6 +55,10 @@
     <label for="site-threshold"><span data-i18n="thresholdLabel">Whiteness threshold:</span> <span id="site-tval"></span></label>
     <input type="range" id="site-threshold" min="180" max="255" step="1">
     <div class="source" data-for="threshold"><span></span><button data-i18n="useGlobal">Use global</button></div>
+    <hr>
+    <label class="row"><input type="checkbox" id="site-freeze"> <span data-i18n="freezeOnSite">Freeze animations on this site</span></label>
+    <small data-i18n="freezeHelp">Pauses GIFs, animations and silent videos. Click a grayed image or video to play it.</small>
+    <div class="source" data-for="freeze"><span></span><button data-i18n="useGlobal">Use global</button></div>
     <button id="clear" data-i18n="clearSite">Remove all settings for this site</button>
   </div>
 </section>

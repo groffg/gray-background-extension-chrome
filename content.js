@@ -102,7 +102,7 @@
   // and each parent domain, most specific first.
   const labels = siteHost().split(".").filter(Boolean);
   const hosts = labels.map((_, i) => labels.slice(i).join("."));
-  const DEFAULTS = { enabled: true, color: GRAY, threshold: WHITE_MIN };
+  const DEFAULTS = { enabled: true, color: GRAY, threshold: WHITE_MIN, freeze: false };
   const NAMES = Object.keys(DEFAULTS);
   const KEYS = [...NAMES, ...hosts.flatMap((h) => NAMES.map((n) => `site/${h}/${n}`))];
   let stored = {};
@@ -115,7 +115,7 @@
   function reportBadge() {
     if (window !== top) return;
     // Throws if the extension was reloaded or removed while this page stayed open.
-    try { chrome.runtime.sendMessage({ badge: effective("enabled") }).catch(() => {}); } catch {}
+    try { chrome.runtime.sendMessage({ badge: effective("enabled") || effective("freeze") }).catch(() => {}); } catch {}
   }
 
   function update() {
@@ -126,6 +126,7 @@
     if (effective("enabled") === false) stop();
     else if (!enabled) start();
     else if (changed) apply();
+    SoftGrayFreeze.set(effective("freeze"));
     reportBadge();
   }
 

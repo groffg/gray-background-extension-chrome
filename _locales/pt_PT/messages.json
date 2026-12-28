@@ -9,7 +9,7 @@
     "message": "Troca o branco intenso dos sites por um cinzento suave. Escolha a cor. Funciona em qualquer site. Não recolhe dados."
   },
   "enabled": {
-    "message": "Ativado"
+    "message": "Tornar cinzentos os fundos brancos"
   },
   "replacementColor": {
     "message": "Cor de substituição"
@@ -39,7 +39,7 @@
     "message": "As definições por site não estão disponíveis nesta página."
   },
   "enabledOnSite": {
-    "message": "Ativado neste site"
+    "message": "Fundos cinzentos neste site"
   },
   "usingGlobal": {
     "message": "A usar a definição global"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "Apoio e problemas"
+  },
+  "freeze": {
+    "message": "Congelar animações"
+  },
+  "freezeOnSite": {
+    "message": "Congelar animações neste site"
+  },
+  "freezeHelp": {
+    "message": "Coloca em pausa GIF, animações e vídeos sem som. Clique numa imagem ou num vídeo acinzentado para o reproduzir."
   }
 }

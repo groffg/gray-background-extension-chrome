@@ -9,7 +9,7 @@
     "message": "Macht grellweiße Webseiten sanft grau. Farbe frei wählbar, funktioniert auf jeder Website. Keine Datenerhebung."
   },
   "enabled": {
-    "message": "Aktiviert"
+    "message": "Weiße Hintergründe grau färben"
   },
   "replacementColor": {
     "message": "Ersatzfarbe"
@@ -39,7 +39,7 @@
     "message": "Für diese Seite sind keine Website-Einstellungen verfügbar."
   },
   "enabledOnSite": {
-    "message": "Auf dieser Website aktiviert"
+    "message": "Graue Hintergründe auf dieser Website"
   },
   "usingGlobal": {
     "message": "Globale Einstellung"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "Hilfe und Fehlermeldungen"
+  },
+  "freeze": {
+    "message": "Animationen anhalten"
+  },
+  "freezeOnSite": {
+    "message": "Animationen auf dieser Website anhalten"
+  },
+  "freezeHelp": {
+    "message": "Hält GIFs, Animationen und stumme Videos an. Klicke auf ein ausgegrautes Bild oder Video, um es abzuspielen."
   }
 }

@@ -1,4 +1,4 @@
-const DEFAULTS = { enabled: true, color: "#e5e7eb", threshold: 245 };
+const DEFAULTS = { enabled: true, color: "#e5e7eb", threshold: 245, freeze: false };
 const NAMES = Object.keys(DEFAULTS);
 const $ = (id) => document.getElementById(id);
 const t = (key, sub) => chrome.i18n.getMessage(key, sub);
@@ -19,6 +19,7 @@ const save = (patch) => chrome.runtime.sendMessage({ save: patch });
 
 function fill(prefix, s) {
   $(prefix + "enabled").checked = s.enabled;
+  $(prefix + "freeze").checked = s.freeze;
   $(prefix + "color").value = s.color;
   $(prefix + "hex").textContent = s.color;
   $(prefix + "threshold").value = s.threshold;
@@ -59,6 +60,7 @@ function setSite(patch) {
 
 for (const [prefix, set] of [["", setGlobal], ["site-", setSite]]) {
   $(prefix + "enabled").onchange = (e) => set({ enabled: e.target.checked });
+  $(prefix + "freeze").onchange = (e) => set({ freeze: e.target.checked });
   $(prefix + "color").oninput = (e) => set({ color: e.target.value });
   $(prefix + "threshold").oninput = (e) => set({ threshold: +e.target.value });
 }

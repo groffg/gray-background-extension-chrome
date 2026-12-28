@@ -1,13 +1,13 @@
 // Badge shows ON/off for each tab; settings live in chrome.storage.sync (edited via popup.html).
 // The badge set here without a tab id is the global default, used where no page has reported.
 async function paintBadge() {
-  const { enabled = true } = await chrome.storage.sync.get("enabled");
-  chrome.action.setBadgeText({ text: enabled ? "ON" : "" });
+  const { enabled = true, freeze = false } = await chrome.storage.sync.get(["enabled", "freeze"]);
+  chrome.action.setBadgeText({ text: enabled || freeze ? "ON" : "" });
   chrome.action.setBadgeBackgroundColor({ color: "#6b7280" });
 }
 chrome.runtime.onInstalled.addListener(paintBadge);
 chrome.runtime.onStartup.addListener(paintBadge);
-chrome.storage.onChanged.addListener((ch) => ch.enabled && paintBadge());
+chrome.storage.onChanged.addListener((ch) => (ch.enabled || ch.freeze) && paintBadge());
 
 // chrome.storage.sync allows 120 writes per minute, and dragging the color picker or
 // slider fires far more events than that. Write at most once per interval, and always
@@ -33,7 +33,7 @@ function flush() {
 }
 
 // Global keys, or a per-site override such as "site/example.com/color".
-const SETTING_KEY = /^(site\/[^/]+\/)?(enabled|color|threshold)$/;
+const SETTING_KEY = /^(site\/[^/]+\/)?(enabled|color|threshold|freeze)$/;
 
 chrome.runtime.onMessage.addListener((msg, sender) => {
   if (sender.id !== chrome.runtime.id) return;

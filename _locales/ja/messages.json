@@ -9,7 +9,7 @@
     "message": "まぶしい白いウェブページの背景を、目にやさしいグレーに。色は自由に選べて、どのサイトでも使えます。データ収集なし。"
   },
   "enabled": {
-    "message": "有効"
+    "message": "白い背景をグレーにする"
   },
   "replacementColor": {
     "message": "置き換える色"
@@ -39,7 +39,7 @@
     "message": "このページではサイトごとの設定を利用できません。"
   },
   "enabledOnSite": {
-    "message": "このサイトで有効にする"
+    "message": "このサイトの白い背景をグレーにする"
   },
   "usingGlobal": {
     "message": "全体の設定を使用中"
@@ -67,5 +67,14 @@
   },
   "support": {
     "message": "サポートと不具合の報告"
+  },
+  "freeze": {
+    "message": "アニメーションを停止"
+  },
+  "freezeOnSite": {
+    "message": "このサイトのアニメーションを停止"
+  },
+  "freezeHelp": {
+    "message": "GIF、アニメーション、無音の動画を一時停止します。グレーになった画像や動画をクリックすると再生します。"
   }
 }
