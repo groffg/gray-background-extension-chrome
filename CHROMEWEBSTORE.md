@@ -1,17 +1,17 @@
-# Chrome Web Store Listing — Soft Gray Background
+# Chrome Web Store Listing — Soft Gray
 
-> Last Updated: 2026-12-28
+> Last Updated: 2026-12-29
 
 ## Store Listing
 
 **Extension Name** [REQUIRED]
-Soft Gray Background: Reduce White Screen Glare
+Soft Gray: Reduce Glare and Animations
 
 **Short Description** [REQUIRED]
 Turns harsh white web page backgrounds a softer gray. Pick your own color. Works on any website. No data collected.
 
 **Detailed Description** [REQUIRED]
-Tired of glaring white web pages? Soft Gray Background turns bright white backgrounds a softer gray, so long reading and working sessions are easier on your eyes. It is not a dark mode: pages keep their normal look, just without the harsh white.
+Tired of glaring white web pages? Soft Gray turns bright white backgrounds a softer gray, so long reading and working sessions are easier on your eyes. It is not a dark mode: pages keep their normal look, just without the harsh white.
 
 WHY USE IT
 • Works on any website: page backgrounds, table cells and panels
@@ -37,44 +37,48 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 **Localized descriptions** (in the dashboard, pick each language on the Store Listing tab and paste its text; the name and short description come from `_locales/`, so include that folder in the zip)
 
 *Español*
-> Fondo gris suave hace que las páginas blancas y brillantes cansen menos la vista, convirtiendo los fondos blancos en un gris claro suave.
+> Gris suave hace que las páginas blancas y brillantes cansen menos la vista, convirtiendo los fondos blancos en un gris claro suave.
 >
 > Cambia a gris los fondos de página, celdas de tablas y paneles blancos en cualquier sitio web, sin tocar las páginas oscuras, las fotos, los vídeos ni las zonas de color.
 > Elige el color de reemplazo que quieras y ajusta el umbral de blancura para decidir cuán blanco debe ser un fondo para cambiarlo.
 > Actívala o desactívala cuando quieras desde el icono de la barra de herramientas. Los cambios se aplican al instante en las pestañas abiertas.
 > Cada sitio puede tener sus propios ajustes, que sustituyen a los globales e incluyen sus subdominios.
+> Opcionalmente, congela y muestra en gris las animaciones, los vídeos sin sonido y los anuncios hasta que hagas clic (desactivado por defecto).
 >
-> PRIVACIDAD: no recopila, registra, transmite, vende, comparte ni trata ningún dato del usuario. Nunca lee el texto, los formularios ni las contraseñas de las páginas, no tiene analíticas y no hace solicitudes de red. Solo guarda tus preferencias en tu propio perfil de Chrome, incluidos los dominios de los sitios que personalizas.
+> PRIVACIDAD: no recopila, registra, transmite, vende, comparte ni trata ningún dato del usuario. Nunca lee el texto, los formularios ni las contraseñas de las páginas, no tiene analíticas y con la congelación activada, puede volver a pedir una imagen WebP de la página para saber si es animada. Solo guarda tus preferencias en tu propio perfil de Chrome, incluidos los dominios de los sitios que personalizas.
 
 *Français*
-> Fond gris doux rend les pages d’un blanc éclatant plus reposantes pour les yeux en remplaçant les fonds blancs par un gris clair.
+> Gris doux rend les pages d’un blanc éclatant plus reposantes pour les yeux en remplaçant les fonds blancs par un gris clair.
 >
 > Grise les fonds de page, cellules de tableau et panneaux blancs sur tous les sites, sans toucher aux pages sombres, aux photos, aux vidéos ni aux zones colorées.
 > Choisissez la couleur de remplacement et réglez le seuil de blancheur à partir duquel un fond est modifié.
 > Activez ou désactivez l’extension à tout moment depuis son icône. Les changements s’appliquent immédiatement aux onglets ouverts.
 > Chaque site peut avoir ses propres réglages, qui remplacent les réglages globaux et couvrent ses sous-domaines.
+> En option, fige et grise les animations, les vidéos sans son et les publicités jusqu’à ce que vous cliquiez (désactivé par défaut).
 >
-> CONFIDENTIALITÉ : aucune donnée utilisateur n’est collectée, enregistrée, transmise, vendue, partagée ni traitée. L’extension ne lit jamais le texte, les formulaires ou les mots de passe des pages, n’a aucun outil d’analyse et n’effectue aucune requête réseau. Seules vos préférences sont enregistrées dans votre profil Chrome, y compris les domaines des sites que vous personnalisez.
+> CONFIDENTIALITÉ : aucune donnée utilisateur n’est collectée, enregistrée, transmise, vendue, partagée ni traitée. L’extension ne lit jamais le texte, les formulaires ou les mots de passe des pages, n’a aucun outil d’analyse et lorsque le gel est activé, peut redemander une image WebP de la page pour savoir si elle est animée. Seules vos préférences sont enregistrées dans votre profil Chrome, y compris les domaines des sites que vous personnalisez.
 
 *한국어*
-> '부드러운 회색 배경'은 눈부신 흰색 배경을 부드러운 연회색으로 바꿔 웹페이지를 더 편안하게 볼 수 있게 해 줍니다.
+> '부드러운 회색'은 눈부신 흰색 배경을 부드러운 연회색으로 바꿔 웹페이지를 더 편안하게 볼 수 있게 해 줍니다.
 >
 > 모든 웹사이트의 흰색 페이지 배경, 표 칸, 패널을 회색으로 바꾸며, 어두운 페이지, 사진, 동영상, 색상 영역은 그대로 둡니다.
 > 원하는 대체 색상을 고르고, 배경이 얼마나 흰색이어야 바꿀지 기준값을 조절하세요.
 > 도구 모음 아이콘에서 언제든지 켜고 끌 수 있으며, 변경 사항은 열려 있는 탭에 바로 적용됩니다.
 > 사이트마다 따로 설정할 수 있으며, 이 설정은 전체 설정보다 우선하고 하위 도메인에도 적용됩니다.
+> 선택 기능: 애니메이션, 소리 없는 동영상, 광고를 클릭할 때까지 멈추고 회색으로 표시합니다(기본값은 꺼짐).
 >
-> 개인정보 보호: 어떤 사용자 데이터도 수집, 기록, 전송, 판매, 공유 또는 처리하지 않습니다. 페이지의 글, 입력 양식, 비밀번호를 읽지 않고, 분석 도구가 없으며, 네트워크 요청을 하지 않습니다. 사용자의 설정(따로 설정한 사이트의 도메인 이름 포함)만 사용자의 Chrome 프로필에 저장합니다.
+> 개인정보 보호: 어떤 사용자 데이터도 수집, 기록, 전송, 판매, 공유 또는 처리하지 않습니다. 페이지의 글, 입력 양식, 비밀번호를 읽지 않고, 분석 도구가 없으며, 멈춤 기능을 켜면 페이지의 WebP 이미지가 움직이는지 확인하려고 다시 요청할 수 있습니다. 사용자의 설정(따로 설정한 사이트의 도메인 이름 포함)만 사용자의 Chrome 프로필에 저장합니다.
 
 *日本語*
-> 「やさしいグレー背景」は、白い背景を薄いグレーに変えて、まぶしいウェブページを目にやさしくします。
+> 「やさしいグレー」は、白い背景を薄いグレーに変えて、まぶしいウェブページを目にやさしくします。
 >
 > どのサイトでも、白いページ背景、表のセル、パネルをグレーにします。暗いページ、写真、動画、色の付いた領域はそのままです。
 > 置き換える色を自由に選べます。どの程度白い背景を変えるかは、しきい値で調整できます。
 > ツールバーのアイコンからいつでもオン・オフを切り替えられ、開いているタブにすぐ反映されます。
 > サイトごとの設定もできます。全体の設定より優先され、サブドメインにも適用されます。
+> オプションで、アニメーション、音の出ない動画、広告をクリックするまで停止してグレー表示にします（初期設定はオフ）。
 >
-> プライバシー：ユーザーデータの収集、記録、送信、販売、共有、その他の処理は一切行いません。ページの本文、フォーム、パスワードを読み取ることはなく、解析ツールもネットワーク通信もありません。保存するのは設定（個別に設定したサイトのドメイン名を含む）だけで、ご自身の Chrome プロファイルに保存されます。
+> プライバシー：ユーザーデータの収集、記録、送信、販売、共有、その他の処理は一切行いません。ページの本文、フォーム、パスワードを読み取ることはなく、解析ツールはありません。停止機能がオンのときは、アニメーションかどうかを調べるためにページの WebP 画像を再度取得することがあります。保存するのは設定（個別に設定したサイトのドメイン名を含む）だけで、ご自身の Chrome プロファイルに保存されます。
 
 *Deutsch*
 > „Sanftes Grau“ macht grellweiße Webseiten angenehmer für die Augen, indem weiße Hintergründe zu einem sanften Hellgrau werden.
@@ -83,58 +87,64 @@ Questions or feedback: see the support link on this page, or email garrett.m.gro
 > Wähle eine beliebige Ersatzfarbe und lege mit dem Schwellenwert fest, wie weiß ein Hintergrund sein muss, damit er geändert wird.
 > Du kannst die Erweiterung jederzeit über das Symbol in der Symbolleiste ein- und ausschalten. Änderungen wirken sofort in geöffneten Tabs.
 > Jede Website kann eigene Einstellungen haben, die Vorrang vor den globalen haben und auch für Subdomains gelten.
+> Optional werden Animationen, stumme Videos und Werbung angehalten und ausgegraut, bis du darauf klickst (standardmäßig aus).
 >
-> DATENSCHUTZ: Es werden keine Nutzerdaten erhoben, aufgezeichnet, übertragen, verkauft, weitergegeben oder verarbeitet. Die Erweiterung liest niemals Seitentexte, Formulare oder Passwörter, nutzt keine Analyse und stellt keine Netzwerkanfragen. Gespeichert werden nur deine Einstellungen in deinem eigenen Chrome-Profil, einschließlich der Domains der Websites, die du anpasst.
+> DATENSCHUTZ: Es werden keine Nutzerdaten erhoben, aufgezeichnet, übertragen, verkauft, weitergegeben oder verarbeitet. Die Erweiterung liest niemals Seitentexte, Formulare oder Passwörter, nutzt keine Analyse und kann bei aktiviertem Anhalten ein WebP-Bild der Seite erneut anfordern, um zu prüfen, ob es animiert ist. Gespeichert werden nur deine Einstellungen in deinem eigenen Chrome-Profil, einschließlich der Domains der Websites, die du anpasst.
 
 *Tiếng Việt*
-> Nền xám dịu giúp các trang web trắng chói dễ nhìn hơn bằng cách đổi nền trắng thành màu xám nhạt.
+> Xám dịu giúp các trang web trắng chói dễ nhìn hơn bằng cách đổi nền trắng thành màu xám nhạt.
 >
 > Đổi màu nền trang, ô bảng và khung màu trắng trên mọi trang web, giữ nguyên trang tối, ảnh, video và các vùng có màu.
 > Chọn màu thay thế tùy ý và chỉnh ngưỡng để quyết định nền phải trắng đến mức nào thì được đổi.
 > Bật hoặc tắt bất cứ lúc nào từ biểu tượng trên thanh công cụ. Thay đổi áp dụng ngay cho các thẻ đang mở.
 > Mỗi trang web có thể có cài đặt riêng, được ưu tiên hơn cài đặt chung và áp dụng cho cả tên miền phụ.
+> Tùy chọn: đóng băng và làm xám hoạt ảnh, video tắt tiếng và quảng cáo cho đến khi bạn nhấp vào (mặc định tắt).
 >
-> QUYỀN RIÊNG TƯ: không thu thập, ghi lại, truyền đi, bán, chia sẻ hay xử lý bất kỳ dữ liệu người dùng nào. Tiện ích không bao giờ đọc văn bản, biểu mẫu hay mật khẩu trên trang, không có công cụ phân tích và không gửi yêu cầu mạng. Chỉ các tùy chọn của bạn, gồm cả tên miền của những trang bạn cài đặt riêng, được lưu trong hồ sơ Chrome của chính bạn.
+> QUYỀN RIÊNG TƯ: không thu thập, ghi lại, truyền đi, bán, chia sẻ hay xử lý bất kỳ dữ liệu người dùng nào. Tiện ích không bao giờ đọc văn bản, biểu mẫu hay mật khẩu trên trang, không có công cụ phân tích và khi bật đóng băng, có thể tải lại một ảnh WebP trên trang để kiểm tra ảnh có chuyển động không. Chỉ các tùy chọn của bạn, gồm cả tên miền của những trang bạn cài đặt riêng, được lưu trong hồ sơ Chrome của chính bạn.
 
 *简体中文*
-> “柔和灰色背景”将白色背景变为柔和的浅灰色，让刺眼的网页看起来更舒适。
+> “柔和灰色”将白色背景变为柔和的浅灰色，让刺眼的网页看起来更舒适。
 >
 > 在任何网站上将白色的页面背景、表格单元格和面板变为灰色，深色页面、照片、视频和彩色区域保持不变。
 > 可自选替换颜色，并通过阈值决定背景要有多白才会被更改。
 > 随时可通过工具栏图标开启或关闭，更改会立即应用到已打开的标签页。
 > 可为单个网站单独设置，优先于全局设置，并适用于其子域名。
+> 可选功能：冻结动画、静音视频和广告并以灰色显示，直到点击为止（默认关闭）。
 >
-> 隐私：不收集、记录、传输、出售、分享或处理任何用户数据。本扩展程序从不读取网页文字、表单或密码，没有分析工具，也不发出网络请求。仅将您的设置（包括您单独设置过的网站的域名）保存在您自己的 Chrome 个人资料中。
+> 隐私：不收集、记录、传输、出售、分享或处理任何用户数据。本扩展程序从不读取网页文字、表单或密码，没有分析工具，开启冻结功能时，可能会再次请求页面上的 WebP 图片，以判断它是否为动画。仅将您的设置（包括您单独设置过的网站的域名）保存在您自己的 Chrome 个人资料中。
 
 *繁體中文*
-> 「柔和灰色背景」將白色背景換成柔和的淺灰色，讓刺眼的網頁看起來更舒適。
+> 「柔和灰色」將白色背景換成柔和的淺灰色，讓刺眼的網頁看起來更舒適。
 >
 > 在任何網站上將白色的頁面背景、表格儲存格和面板變成灰色，深色頁面、相片、影片和彩色區域維持不變。
 > 可自選替換顏色，並透過門檻值決定背景要多白才會變更。
 > 隨時可透過工具列圖示開啟或關閉，變更會立即套用到已開啟的分頁。
 > 可為個別網站單獨設定，優先於全域設定，並適用於其子網域。
+> 選用功能：凍結動畫、靜音影片和廣告並以灰色顯示，直到點按為止（預設關閉）。
 >
-> 隱私權：不收集、記錄、傳輸、販售、分享或處理任何使用者資料。本擴充功能絕不讀取網頁文字、表單或密碼，沒有分析工具，也不發出網路要求。只有您的設定（包括您個別設定過的網站網域）會儲存在您自己的 Chrome 設定檔中。
+> 隱私權：不收集、記錄、傳輸、販售、分享或處理任何使用者資料。本擴充功能絕不讀取網頁文字、表單或密碼，沒有分析工具，開啟凍結功能時，可能會再次要求頁面上的 WebP 圖片，以判斷它是否為動畫。只有您的設定（包括您個別設定過的網站網域）會儲存在您自己的 Chrome 設定檔中。
 
 *Português (Brasil)*
-> O Fundo cinza suave deixa páginas brancas e intensas mais confortáveis para os olhos, trocando fundos brancos por um cinza-claro.
+> O Cinza suave deixa páginas brancas e intensas mais confortáveis para os olhos, trocando fundos brancos por um cinza-claro.
 >
 > Deixa cinza os fundos de página, células de tabela e painéis brancos em qualquer site, sem mexer em páginas escuras, fotos, vídeos ou áreas coloridas.
 > Escolha a cor de substituição e ajuste o limite para decidir quão branco um fundo precisa ser para mudar.
 > Ative ou desative quando quiser pelo ícone na barra de ferramentas. As mudanças valem na hora nas guias abertas.
 > Cada site pode ter configurações próprias, que substituem as globais e valem para os subdomínios.
+> Opcionalmente, congela e deixa em cinza animações, vídeos sem som e anúncios até você clicar (desativado por padrão).
 >
-> PRIVACIDADE: nenhum dado do usuário é coletado, registrado, transmitido, vendido, compartilhado ou processado. A extensão nunca lê textos, formulários ou senhas das páginas, não tem análise de uso e não faz solicitações de rede. Só as suas preferências são salvas no seu próprio perfil do Chrome, incluindo os domínios dos sites que você personaliza.
+> PRIVACIDADE: nenhum dado do usuário é coletado, registrado, transmitido, vendido, compartilhado ou processado. A extensão nunca lê textos, formulários ou senhas das páginas, não tem análise de uso e com o congelamento ativado, pode pedir de novo uma imagem WebP da página para saber se é animada. Só as suas preferências são salvas no seu próprio perfil do Chrome, incluindo os domínios dos sites que você personaliza.
 
 *Português (Portugal)*
-> O Fundo cinzento suave torna as páginas brancas e intensas mais confortáveis para os olhos, trocando os fundos brancos por um cinzento-claro.
+> O Cinzento suave torna as páginas brancas e intensas mais confortáveis para os olhos, trocando os fundos brancos por um cinzento-claro.
 >
 > Torna cinzentos os fundos de página, as células de tabela e os painéis brancos em qualquer site, sem alterar páginas escuras, fotografias, vídeos ou zonas coloridas.
 > Escolha a cor de substituição e ajuste o limiar para decidir quão branco tem de ser um fundo para mudar.
 > Ative ou desative quando quiser através do ícone na barra de ferramentas. As alterações aplicam-se de imediato nos separadores abertos.
 > Cada site pode ter definições próprias, que substituem as globais e abrangem os subdomínios.
+> Opcionalmente, congela e mostra a cinzento animações, vídeos sem som e anúncios até clicar (desativado por predefinição).
 >
-> PRIVACIDADE: não são recolhidos, registados, transmitidos, vendidos, partilhados nem tratados dados do utilizador. A extensão nunca lê textos, formulários ou palavras-passe das páginas, não tem análise de utilização e não faz pedidos de rede. Apenas as suas preferências são guardadas no seu próprio perfil do Chrome, incluindo os domínios dos sites que personalizar.
+> PRIVACIDADE: não são recolhidos, registados, transmitidos, vendidos, partilhados nem tratados dados do utilizador. A extensão nunca lê textos, formulários ou palavras-passe das páginas, não tem análise de utilização e com o congelamento ativado, pode pedir novamente uma imagem WebP da página para saber se é animada. Apenas as suas preferências são guardadas no seu próprio perfil do Chrome, incluindo os domínios dos sites que personalizar.
 
 **Category** [REQUIRED]
 Accessibility
@@ -231,7 +241,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission; optional Freeze animations setting (global and per site), off by default, which also grays banner ads and offers a click menu to unfreeze one item, the page or the site | Draft |
+| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission; optional Freeze animations setting (global and per site), off by default, which also grays banner ads and offers a click menu to unfreeze one item, the page or the site; renamed to Soft Gray: Reduce Glare and Animations | Draft |
 | 1.0.3 | 2026-12-24 | New icon; clearer name and summary | Draft |
 | 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Published |

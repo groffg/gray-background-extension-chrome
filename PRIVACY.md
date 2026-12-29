@@ -1,8 +1,8 @@
-# Privacy Policy for Soft Gray Background
+# Privacy Policy for Soft Gray
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
-Soft Gray Background ("the extension") is published by Garrett M. Groff.
+Soft Gray ("the extension") is published by Garrett M. Groff.
 
 ## Summary
 **The extension does not collect, transmit, sell, share or otherwise process any user data, under any circumstances.** It has no servers, no analytics, no telemetry, no advertising and no third-party services, and it sends nothing anywhere. The one request it can make is described below.

@@ -1,4 +1,4 @@
-# Soft Gray Background (Chrome extension)
+# Soft Gray (Chrome extension)
 
 Turns bright white web page backgrounds a softer light gray. Works on page backgrounds, table cells, panels and other elements that are white, and leaves dark pages, images and colored areas alone.
 
