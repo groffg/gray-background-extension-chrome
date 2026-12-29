@@ -37,11 +37,23 @@ function flush() {
 // Global keys, or a per-site override such as "site/example.com/color".
 const SETTING_KEY = /^(site\/[^/]+\/)?(enabled|color|threshold|freeze)$/;
 
+// What one frame asks of the frame around it, waiting to be claimed. Only the extension's own
+// scripts can add one, so a page cannot forge a request.
+const offers = new Map();
+
 // Messages from the click menu and from frames (see freeze.js).
 function pageMessage(msg, sender, reply) {
   const tabId = sender.tab.id;
   const toAllFrames = (message) => chrome.tabs.sendMessage(tabId, message).catch(() => {});
-  if (msg.type === "pageAllowed") {
+  if (msg.type === "offer") {
+    if (offers.size > 100) offers.clear();
+    const link = /^https?:/i.test(msg.link) ? String(msg.link) : "";
+    offers.set(`${tabId}/${msg.id}`, { link, token: msg.token });
+    reply(true);
+  } else if (msg.type === "claim") {
+    reply(offers.get(`${tabId}/${msg.id}`) || null);
+    offers.delete(`${tabId}/${msg.id}`);
+  } else if (msg.type === "pageAllowed") {
     // "Unfreeze this page until reload" is remembered by the top page itself.
     chrome.tabs.sendMessage(tabId, { type: "isPageAllowed" }, { frameId: 0 }).then(reply, () => reply(false));
     return true; // the reply comes later

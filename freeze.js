@@ -24,7 +24,8 @@ const SoftGrayFreeze = (() => {
   let asked = false;
   let bannerTimer = null;
   let menu = null;
-  const token = [...crypto.getRandomValues(new Uint32Array(3))].join("-"); // names this frame
+  const newId = () => [...crypto.getRandomValues(new Uint32Array(3))].join("-");
+  const token = newId(); // names this frame
   let chosen = null; // the element a menu drawn by another frame is about
   let observer = null;
   const listeners = [];
@@ -37,6 +38,8 @@ const SoftGrayFreeze = (() => {
   let gesture = { at: -Infinity }; // the user's last click or play key
 
   const skip = (el) => !on || allowed.has(el) || frozen.has(el);
+  // Like skip(), but a picture or video held only for its CSS animation still needs freezing.
+  const skipMedia = (el) => !on || allowed.has(el) || (frozen.has(el) && frozen.get(el).kind !== "css");
 
   function setStyle(el, name, value) {
     const previous = [el.style.getPropertyValue(name), el.style.getPropertyPriority(name)];
@@ -48,6 +51,7 @@ const SoftGrayFreeze = (() => {
     const entry = frozen.get(el);
     frozen.delete(el);
     entry?.release(byUser);
+    resume(el);
   }
 
   // Grays an element, keeping any filter of its own, and returns a function that undoes it.
@@ -60,13 +64,17 @@ const SoftGrayFreeze = (() => {
   const otherSite = (host) => siteDomain(host) !== siteDomain(topHost);
 
   // A frame this site's scripts wrote into, as ad servers do: it has no web address of its own.
-  // Editors are built the same way, so editable frames don't count.
-  const scriptWritten = () => !!frameElement && !/^https?:/i.test(frameElement.getAttribute("src") || "") &&
-    document.designMode !== "on" && !document.body?.isContentEditable;
+  // A relative src such as "signup.html" is a real page.
+  const scriptWritten = () => !!frameElement &&
+    /^(|about:.*|javascript:.*)$/i.test(frameElement.getAttribute("src") || "");
+
+  // Editors, sign-in boxes and payment fields come in ad sizes too.
+  const FIELDS = "textarea, input[type=password], input[type=email], input[type=tel], input[autocomplete^=cc-], input[inputmode=numeric]";
+  const isWorkspace = () => document.designMode === "on" || !!document.body?.isContentEditable || !!document.querySelector(FIELDS);
 
   // A frame the size of a banner ad, from another site or written by script.
   const isBannerFrame = () => window !== top && isAdSize(innerWidth, innerHeight) &&
-    (!/^https?:$/.test(location.protocol) || otherSite(location.hostname) || scriptWritten());
+    (!/^https?:$/.test(location.protocol) || otherSite(location.hostname) || scriptWritten()) && !isWorkspace();
 
   // A banner-sized picture linking to another site is treated as an ad, animated or not.
   function isAdImage(img) {
@@ -109,10 +117,11 @@ const SoftGrayFreeze = (() => {
   // Drawing an animated image to a canvas yields its first frame.
   function freezeImage(img) {
     const src = img.currentSrc || img.src;
-    if (skip(img) || !img.complete || img.naturalWidth <= 2) return;
+    if (skipMedia(img) || !img.complete || img.naturalWidth <= 2) return;
     // Ad servers often send GIFs from addresses with no extension, so inside a banner frame
     // every picture is held still.
     if (!ANIMATED.test(src) && !movingWebp(src) && !isBannerFrame() && !isAdImage(img)) return;
+    release(img);
     const still = document.createElement("canvas");
     still.width = img.naturalWidth;
     still.height = img.naturalHeight;
@@ -121,7 +130,7 @@ const SoftGrayFreeze = (() => {
     let show = setStyle(img, "visibility", "hidden");
     let applied = "";
 
-    function sync() {
+    function sync(corrected) {
       if ((img.currentSrc || img.src) !== src) {
         // The page swapped the picture: start over.
         release(img);
@@ -133,23 +142,25 @@ const SoftGrayFreeze = (() => {
       const style = getComputedStyle(img);
       const css = ["border-radius", "object-fit", "object-position", "z-index", "transform", "opacity"]
         .map((p) => `${p}:${style.getPropertyValue(p)}!important;`).join("") +
-        "position:absolute!important;visibility:visible!important;filter:grayscale(1)!important;" +
+        "position:absolute!important;filter:grayscale(1)!important;" +
         "margin:0!important;padding:0!important;box-sizing:border-box!important;" +
         "min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;" +
         `width:${img.offsetWidth}px!important;height:${img.offsetHeight}px!important;`;
       const want = img.getBoundingClientRect();
       const got = still.getBoundingClientRect();
-      const left = (parseFloat(still.style.left) || 0) + want.left - got.left;
-      const top = (parseFloat(still.style.top) || 0) + want.top - got.top;
+      // Screen distances are larger than CSS ones inside a scaled container.
+      const scale = got.width / still.offsetWidth || 1;
+      const left = (parseFloat(still.style.left) || 0) + (want.left - got.left) / scale;
+      const top = (parseFloat(still.style.top) || 0) + (want.top - got.top) / scale;
       const next = `${css}left:${left}px;top:${top}px;`;
       if (next !== applied) {
         still.style.cssText = applied = next;
-        // The first write can move the canvas, so measure once more.
-        sync();
+        // The first write can move the canvas, so measure once more, and only once.
+        if (!corrected) sync(true);
       }
     }
 
-    const resize = new ResizeObserver(() => frozen.has(img) && sync());
+    const resize = new ResizeObserver(() => frozen.get(img)?.sync?.());
     frozen.set(img, {
       kind: "image",
       sync,
@@ -170,7 +181,8 @@ const SoftGrayFreeze = (() => {
     if (!on || allowed.has(video) || video.paused || !video.muted) return;
     if (video.srcObject instanceof MediaStream && !video.loop) return;
     video.pause();
-    if (frozen.has(video)) return;
+    if (skipMedia(video)) return;
+    release(video);
     const restore = gray(video);
     frozen.set(video, {
       kind: "video",
@@ -264,7 +276,7 @@ const SoftGrayFreeze = (() => {
     // Adding a listener that is still there does nothing.
     for (const args of listeners) addEventListener(...args);
     for (const [el, entry] of frozen) {
-      if (!el.isConnected) release(el);
+      if (!el.isConnected || (entry.kind === "css" && ![...(paused.get(el) || [])].some((a) => a.playState !== "idle"))) release(el);
       else entry.sync?.();
     }
     if (!bannerTimer && !skip(document.documentElement) && isBannerFrame() && document.readyState !== "loading") {
@@ -332,7 +344,10 @@ const SoftGrayFreeze = (() => {
   function unfreeze(el) {
     if (frozen.get(el)?.kind === "banner") {
       // Ads nest frames of the same size, and a grayed outer frame would hide the change.
-      if (window !== top) parent.postMessage({ softGrayUnfreeze: true }, "*");
+      if (window !== top) {
+        const id = newId();
+        tell({ type: "offer", id }).then(() => parent.postMessage({ softGrayUnfreeze: id }, "*"));
+      }
       return allowPage();
     }
     allowed.add(el);
@@ -465,7 +480,9 @@ const SoftGrayFreeze = (() => {
     const link = node && /^https?:/i.test(node.href) ? node.href : "";
     if (!cramped()) return drawMenu(x, y, link, () => unfreeze(el));
     chosen = el;
-    parent.postMessage({ softGrayMenu: { x, y, link, token } }, "*");
+    const id = newId();
+    // Only the position goes through the page; the link goes through background.js.
+    tell({ type: "offer", id, link, token }).then(() => parent.postMessage({ softGrayMenu: { x, y, id } }, "*"));
   }
 
   // The <iframe> in this document that a message came from.
@@ -480,20 +497,24 @@ const SoftGrayFreeze = (() => {
 
   listen("message", (event) => {
     const data = event.data;
-    if (!data || typeof data !== "object" || (!data.softGrayMenu && !data.softGrayUnfreeze)) return;
+    if (!on || !data || typeof data !== "object" || (!data.softGrayMenu && !data.softGrayUnfreeze)) return;
     const frame = frameOf(event.source);
     if (!frame) return;
     if (data.softGrayUnfreeze) {
-      if (frozen.get(document.documentElement)?.kind === "banner") unfreeze(document.documentElement);
+      tell({ type: "claim", id: String(data.softGrayUnfreeze) }).then((offer) => {
+        if (offer && frozen.get(document.documentElement)?.kind === "banner") unfreeze(document.documentElement);
+      });
       return;
     }
-    const { x, y, link, token: from } = data.softGrayMenu;
+    const { x, y, id } = data.softGrayMenu;
     const box = frame.getBoundingClientRect();
     const at = { x: box.left + frame.clientLeft + Number(x), y: box.top + frame.clientTop + Number(y) };
     if (!Number.isFinite(at.x + at.y)) return;
-    const url = /^https?:/i.test(link) ? String(link) : "";
-    if (cramped()) return parent.postMessage({ softGrayMenu: { ...at, link: url, token: from } }, "*");
-    drawMenu(at.x, at.y, url, () => tell({ type: "unfreezeOne", token: String(from) }));
+    if (cramped()) return parent.postMessage({ softGrayMenu: { ...at, id } }, "*");
+    tell({ type: "claim", id: String(id) }).then((offer) => {
+      if (!offer?.token) return;
+      drawMenu(at.x, at.y, offer.link, () => tell({ type: "unfreezeOne", token: offer.token }));
+    });
   });
 
   for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "contextmenu"]) {

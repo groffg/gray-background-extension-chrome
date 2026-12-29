@@ -22,7 +22,7 @@ Off by default. Turn it on for every site on the **Global** tab, or for one site
 - GIFs, endless CSS animations, inline SVG animations, `<marquee>` and muted videos that play by themselves are paused and shown in gray.
 - Banner ads (frames in a standard ad size from another site or written by script) are grayed and stopped, including their script-driven animation, about 1.5 seconds after loading. Banner-sized pictures linking to another site are held still too.
 - Click (or right-click) anything grayed for a menu: **Unfreeze this**, **Unfreeze this page until reload**, **Always allow animations on** the site, or **Open link**. Shift + right-click gives the browser's own menu.
-- Not caught outside banner ads: animated PNG files named `.png`, WebP images that their server does not share with the page (no CORS header), animated CSS background images, and `<canvas>` or script-driven animation. A banner ad in a non-standard size is treated like the rest of the page.
+- Not caught outside banner ads: animated PNG files named `.png`, WebP images that their server does not share with the page (no CORS header), animated CSS background images, and `<canvas>` or script-driven animation. A banner ad in a non-standard size is treated like the rest of the page. Frames holding sign-in or payment fields or a text editor are never treated as ads, but another site's video player or widget in an ad size will be.
 - Videos with sound, live calls, and videos you start yourself are left alone.
 
 ## Languages
