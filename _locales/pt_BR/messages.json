@@ -6,7 +6,7 @@
     "message": "Cinza suave: menos brilho e animações"
   },
   "extDescription": {
-    "message": "Troca o branco intenso dos sites por um cinza suave. Escolha a cor. Funciona em qualquer site. Não coleta dados."
+    "message": "Suaviza páginas brancas para cinza e congela animações que distraem até você clicar. Não coleta dados."
   },
   "enabled": {
     "message": "Deixar fundos brancos cinza"

@@ -6,7 +6,7 @@
     "message": "Cinzento suave: menos brilho e animações"
   },
   "extDescription": {
-    "message": "Troca o branco intenso dos sites por um cinzento suave. Escolha a cor. Funciona em qualquer site. Não recolhe dados."
+    "message": "Suaviza páginas brancas para cinzento e congela animações que distraem até clicar. Não recolhe dados."
   },
   "enabled": {
     "message": "Tornar cinzentos os fundos brancos"

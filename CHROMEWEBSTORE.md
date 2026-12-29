@@ -8,7 +8,7 @@
 Soft Gray: Reduce Glare and Animations
 
 **Short Description** [REQUIRED]
-Turns harsh white web page backgrounds a softer gray. Pick your own color. Works on any website. No data collected.
+Softens harsh white pages to gray and freezes distracting animations until you click. No data collected.
 
 **Detailed Description** [REQUIRED]
 Tired of glaring white web pages? Soft Gray turns bright white backgrounds a softer gray, so long reading and working sessions are easier on your eyes. It is not a dark mode: pages keep their normal look, just without the harsh white.
@@ -164,6 +164,7 @@ English
 | Screenshot 2 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-2-settings-popup.png |
 | Screenshot 3 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-3-custom-color.png |
 | Screenshot 4 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-4-languages.png |
+| Screenshot 5 [RECOMMENDED] | 1280×800 | ✅ Ready | store-assets/screenshot-5-click-menu.png (source: store-assets/src/menu.mjs) |
 | Localized screenshot (one per non-English language) [REQUIRED] | 1280×800 | ✅ Ready | store-assets/localized/<locale>/ (source: store-assets/src/localized.js) |
 | Small Promo Tile [RECOMMENDED] | 440×280 | ✅ Ready | store-assets/promo-tile-440x280.png |
 
@@ -173,6 +174,8 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 1. Before/after of the same white page (e.g. an article) side by side.
 2. The settings popup open over a page, showing the color picker and threshold slider.
 3. A page with table cells/panels that were white, now gray.
+4. The supported languages.
+5. The menu on a frozen, grayed animation.
 
 ## Permissions Justification
 

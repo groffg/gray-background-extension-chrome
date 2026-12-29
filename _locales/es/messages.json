@@ -6,7 +6,7 @@
     "message": "Gris suave: menos brillo y animaciones"
   },
   "extDescription": {
-    "message": "Cambia los fondos blancos de las webs por un gris suave. Elige el color. Funciona en cualquier sitio. No recopila datos."
+    "message": "Suaviza las páginas blancas a gris y congela las animaciones molestas hasta que hagas clic. No recopila datos."
   },
   "enabled": {
     "message": "Poner en gris los fondos blancos"

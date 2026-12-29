@@ -6,7 +6,7 @@
     "message": "Soft Gray: Reduce Glare and Animations"
   },
   "extDescription": {
-    "message": "Turns harsh white web page backgrounds a softer gray. Pick your own color. Works on any website. No data collected."
+    "message": "Softens harsh white pages to gray and freezes distracting animations until you click. No data collected."
   },
   "enabled": {
     "message": "Gray white backgrounds"

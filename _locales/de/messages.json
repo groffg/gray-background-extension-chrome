@@ -6,7 +6,7 @@
     "message": "Sanftes Grau: weniger Blendung und Animationen"
   },
   "extDescription": {
-    "message": "Macht grellweiße Webseiten sanft grau. Farbe frei wählbar, funktioniert auf jeder Website. Keine Datenerhebung."
+    "message": "Macht grellweiße Seiten sanft grau und friert störende Animationen ein, bis du klickst. Keine Datenerhebung."
   },
   "enabled": {
     "message": "Weiße Hintergründe grau färben"
