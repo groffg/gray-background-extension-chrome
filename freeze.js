@@ -180,17 +180,32 @@ const SoftGrayFreeze = (() => {
   function freezeVideo(video) {
     if (!on || allowed.has(video) || video.paused || !video.muted) return;
     if (video.srcObject instanceof MediaStream && !video.loop) return;
-    video.pause();
-    if (skipMedia(video)) return;
+    // Some players resume as soon as they are paused. Pausing again would go round forever,
+    // so a video that is already frozen only has its speed held at zero.
+    if (frozen.get(video)?.kind === "video") return holdStill(video);
     release(video);
+    const rate = video.playbackRate || 1;
     const restore = gray(video);
+    video.pause();
+    holdStill(video);
     frozen.set(video, {
       kind: "video",
       release() {
         restore();
+        video.playbackRate = rate;
         video.play().catch(() => {});
       },
     });
+  }
+
+  // At speed zero the picture stays put even while the video counts as playing.
+  function holdStill(video) {
+    if (video.playbackRate !== 0) video.playbackRate = 0;
+  }
+
+  // The page changed a frozen video's speed.
+  function onRate(event) {
+    if (frozen.get(event.target)?.kind === "video") holdStill(event.target);
   }
 
   // Grays a frozen element, unless it is so big that the whole page would turn gray.
@@ -255,6 +270,7 @@ const SoftGrayFreeze = (() => {
           watched.add(el.shadowRoot);
           el.shadowRoot.addEventListener("play", onPlay, true);
           el.shadowRoot.addEventListener("playing", (e) => freezeVideo(e.target), true);
+          el.shadowRoot.addEventListener("ratechange", onRate, true);
         }
         scan(el.shadowRoot);
       }
@@ -551,6 +567,7 @@ const SoftGrayFreeze = (() => {
   }, true);
   listen("play", onPlay, true);
   listen("playing", (e) => freezeVideo(e.target), true);
+  listen("ratechange", onRate, true);
   listen("load", (e) => e.target.localName === "img" && freezeImage(e.target), true);
   listen("animationstart", () => on && pauseAnimations(document), true);
   listen("resize", queueScan);
