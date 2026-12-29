@@ -183,9 +183,10 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 |------------|------|---------------|
 | storage | permissions | Saves the user's settings (on/off, replacement color, whiteness threshold, freeze animations), globally and for sites the user chooses to customize (keyed by domain name), so they persist and sync across the user's Chrome devices. |
 | activeTab | permissions | When the user opens the popup, reads the current tab's address to show and save settings for that site. Grants no access until the user clicks the icon. |
+| scripting | permissions | Registers the bundled script that holds banner-ad timers only while the user has Freeze animations on, so pages are not altered otherwise. No remote code. |
+| `<all_urls>` (host permission) | host_permissions | Required to register that bundled script at run time for all sites, matching the access the content scripts already have. |
 | `<all_urls>` (content script match) | content_scripts matches | The extension makes whatever site the user visits easier on the eyes, so the content scripts must run on all pages and frames. They read the computed background color of elements and set a background color; if the user turns on Freeze animations, they also inspect image addresses, videos, animations, frame sizes and links around pictures to pause them, and a small script in frames holds the timers of banner ads. They read no page text or forms and send nothing off the device; a WebP image may be requested again from its own address to check whether it is animated. |
 
-<!-- Note: no host_permissions are requested; the all-sites access comes only from the content script match. -->
 
 ## Privacy & Data Use
 
@@ -244,7 +245,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission; optional Freeze animations setting (global and per site), off by default, which also grays banner ads and offers a click menu to unfreeze one item, the page or the site; renamed to Soft Gray: Reduce Glare and Animations | Draft |
+| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab, scripting and all-sites host permissions; optional Freeze animations setting (global and per site), off by default, which also grays banner ads and offers a click menu to unfreeze one item, the page or the site; renamed to Soft Gray: Reduce Glare and Animations | Draft |
 | 1.0.3 | 2026-12-24 | New icon; clearer name and summary | Draft |
 | 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Published |

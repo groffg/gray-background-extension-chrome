@@ -22,6 +22,7 @@ Off by default. Turn it on for every site on the **Global** tab, or for one site
 - GIFs, endless CSS animations, inline SVG animations, `<marquee>` and muted videos that play by themselves are paused and shown in gray.
 - Banner ads (frames in a standard ad size from another site or written by script) are grayed and stopped, including their script-driven animation, about 1.5 seconds after loading. Banner-sized pictures linking to another site are held still too.
 - Click (or right-click) anything grayed for a menu: **Unfreeze this**, **Unfreeze this page until reload**, **Always allow animations on** the site, or **Open link**. Shift + right-click gives the browser's own menu.
+- Reload pages that were already open after turning it on, so that script-driven banner ads are stopped too.
 - Not caught outside banner ads: animated PNG files named `.png`, WebP images that their server does not share with the page (no CORS header), animated CSS background images, and `<canvas>` or script-driven animation. A banner ad in a non-standard size is treated like the rest of the page. Frames holding sign-in or payment fields or a text editor are never treated as ads, but another site's video player or widget in an ad size will be.
 - Videos with sound, live calls, and videos you start yourself are left alone.
 
@@ -43,7 +44,7 @@ The domain is the last two parts of the address (`yahoo.com`), or three for coun
 - `manifest.json`: Manifest V3 configuration
 - `content.js`: finds white elements and recolors them
 - `freeze.js`: freezes animations and shows the click menu
-- `hold.js`: holds a banner ad's timers (runs in the page's own world, in frames only)
+- `hold.js`: holds a banner ad's timers (runs in the page's own world, in frames only, and is loaded only while Freeze animations is on somewhere)
 - `popup.html` / `popup.js`: settings panel
 - `site.js`: finds the current site's domain
 - `background.js`: toolbar badge and saving settings

@@ -11,6 +11,40 @@ chrome.runtime.onInstalled.addListener(paintBadge);
 chrome.runtime.onStartup.addListener(paintBadge);
 chrome.storage.onChanged.addListener((ch) => (ch.enabled || ch.freeze) && paintBadge());
 
+// hold.js changes the timer functions of the frames it runs in, so it is only registered while
+// Freeze animations is on somewhere, globally or for any site. Pages that were already open
+// pick it up when reloaded.
+const HOLD_SCRIPT = {
+  id: "hold",
+  js: ["hold.js"],
+  matches: ["<all_urls>"],
+  world: "MAIN",
+  runAt: "document_start",
+  allFrames: true,
+  matchOriginAsFallback: true,
+};
+
+async function syncHoldScript() {
+  const stored = await chrome.storage.sync.get(null);
+  const wanted = Object.entries(stored).some(([k, v]) => v === true && /^(site\/[^/]+\/)?freeze$/.test(k));
+  const registered = (await chrome.scripting.getRegisteredContentScripts({ ids: [HOLD_SCRIPT.id] })).length > 0;
+  if (wanted && !registered) await chrome.scripting.registerContentScripts([HOLD_SCRIPT]);
+  if (!wanted && registered) await chrome.scripting.unregisterContentScripts({ ids: [HOLD_SCRIPT.id] });
+}
+
+// One at a time, so two quick changes cannot both try to register it.
+let holdQueue = Promise.resolve();
+function queueHoldSync() {
+  holdQueue = holdQueue.then(syncHoldScript).catch((e) => console.warn("Could not update hold.js:", e.message));
+}
+// Updating the extension drops registered scripts; onInstalled puts this one back.
+chrome.runtime.onInstalled.addListener(queueHoldSync);
+chrome.runtime.onStartup.addListener(queueHoldSync);
+chrome.storage.onChanged.addListener((ch, area) => {
+  if (area === "sync" && Object.keys(ch).some((k) => k.endsWith("freeze"))) queueHoldSync();
+});
+queueHoldSync();
+
 // chrome.storage.sync allows 120 writes per minute, and dragging the color picker or
 // slider fires far more events than that. Write at most once per interval, and always
 // finish with the latest values.
