@@ -5,11 +5,11 @@ Last updated: 2026-12-28
 Soft Gray Background ("the extension") is published by Garrett M. Groff.
 
 ## Summary
-**The extension does not collect, transmit, sell, share or otherwise process any user data, under any circumstances.** It has no servers, no analytics, no telemetry, no advertising and no third-party services, and it makes no network requests.
+**The extension does not collect, transmit, sell, share or otherwise process any user data, under any circumstances.** It has no servers, no analytics, no telemetry, no advertising and no third-party services, and it sends nothing anywhere. The one request it can make is described below.
 
 ## What the extension does on your device
 - On the pages you visit, it checks the computed background *color* of page elements to find ones that are bright white, and changes their background color to the color you chose. This happens entirely on your device.
-- If you turn on Freeze animations (off by default), it looks at the page's images (including their addresses, to recognize GIFs), videos and animations in order to pause them, and at frame sizes, frame addresses and links around banner-sized pictures to recognize ads. It draws a still frame of each picture it holds. In banner-ad frames it delays the ad's own scripts' timers. It makes no requests of its own for this.
+- If you turn on Freeze animations (off by default), it looks at the page's images (including their addresses, to recognize GIFs), videos and animations in order to pause them, and at frame sizes, frame addresses and links around banner-sized pictures to recognize ads. It draws a still frame of each picture it holds. In banner-ad frames it delays the ad's own scripts' timers. It makes one kind of request: to tell whether a WebP picture moves, it asks for the start of that picture again from the address the page already loaded it from, usually answered by the browser's cache.
 - It never reads, copies, stores or sends page text, form fields, passwords, cookies, browsing history or any other page content.
 - To apply site settings, it looks at the domain name of the page you are on. When you open the settings panel, it reads the current tab's address to show which site you are changing. It stores a domain name only if you save a setting for that site.
 - It does not identify you and does not track you across sites.

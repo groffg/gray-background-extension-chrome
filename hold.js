@@ -3,10 +3,9 @@
 // while the mark is there callbacks wait, and they run when it is removed.
 (() => {
   if (window === top) return;
-  const root = document.documentElement;
-  if (!root) return;
   const MARK = "data-sgb-hold";
-  const held = () => root.hasAttribute(MARK);
+  // Read afresh each time: document.open() replaces the root element.
+  const held = () => !!document.documentElement?.hasAttribute(MARK);
   const { requestAnimationFrame: raf, cancelAnimationFrame: caf, setTimeout: later,
     setInterval: every, clearTimeout: stopTimeout, clearInterval: stopInterval } = window;
   const frames = new Map(); // animation frame id -> callback waiting to run
@@ -51,5 +50,5 @@
       timers.delete(id);
       later.call(window, run, 0);
     }
-  }).observe(root, { attributes: true, attributeFilter: [MARK] });
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: [MARK] });
 })();

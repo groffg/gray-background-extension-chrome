@@ -30,7 +30,7 @@ LANGUAGES
 English, Español, Français, Deutsch, Português (Brasil and Portugal), Tiếng Việt, 简体中文, 繁體中文, 한국어, 日本語. Chrome picks yours automatically.
 
 PRIVACY
-No data is collected, sent, sold or shared. No analytics, no network requests. It never reads the text, forms or passwords on your pages. Only your settings are saved, in your own Chrome profile, including the domain names of sites you give their own settings.
+No data is collected, sent, sold or shared. No analytics. With freezing on, a WebP picture on the page may be requested again to see whether it moves. It never reads the text, forms or passwords on your pages. Only your settings are saved, in your own Chrome profile, including the domain names of sites you give their own settings.
 
 Questions or feedback: see the support link on this page, or email garrett.m.groff@gmail.com.
 
@@ -170,7 +170,7 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 |------------|------|---------------|
 | storage | permissions | Saves the user's settings (on/off, replacement color, whiteness threshold, freeze animations), globally and for sites the user chooses to customize (keyed by domain name), so they persist and sync across the user's Chrome devices. |
 | activeTab | permissions | When the user opens the popup, reads the current tab's address to show and save settings for that site. Grants no access until the user clicks the icon. |
-| `<all_urls>` (content script match) | content_scripts matches | The extension makes whatever site the user visits easier on the eyes, so the content scripts must run on all pages and frames. They read the computed background color of elements and set a background color; if the user turns on Freeze animations, they also inspect image addresses, videos, animations, frame sizes and links around pictures to pause them, and a small script in frames holds the timers of banner ads. They read no page text or forms and send nothing off the device. |
+| `<all_urls>` (content script match) | content_scripts matches | The extension makes whatever site the user visits easier on the eyes, so the content scripts must run on all pages and frames. They read the computed background color of elements and set a background color; if the user turns on Freeze animations, they also inspect image addresses, videos, animations, frame sizes and links around pictures to pause them, and a small script in frames holds the timers of banner ads. They read no page text or forms and send nothing off the device; a WebP image may be requested again from its own address to check whether it is animated. |
 
 <!-- Note: no host_permissions are requested; the all-sites access comes only from the content script match. -->
 
@@ -180,7 +180,7 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 
 **Does the extension collect user data?** No
 
-> **Overt statement:** This extension does not collect, transmit, sell, share or otherwise process any user data under any circumstances. It has no servers, no analytics, no telemetry and makes no network requests. It reads the computed background *color* of page elements and, only if Freeze animations is on, image addresses, videos, animations, frame sizes and picture links (never text or form fields), and changes how the page looks locally on the user's device.
+> **Overt statement:** This extension does not collect, transmit, sell, share or otherwise process any user data under any circumstances. It has no servers, no analytics and no telemetry. Its only request is for a WebP image the page already loaded, to check whether it is animated. It reads the computed background *color* of page elements and, only if Freeze animations is on, image addresses, videos, animations, frame sizes and picture links (never text or form fields), and changes how the page looks locally on the user's device.
 
 | Data Type | Collected? | Transmitted Off-Device? | Purpose | Shared with Third Parties? |
 |-----------|-----------|------------------------|---------|---------------------------|

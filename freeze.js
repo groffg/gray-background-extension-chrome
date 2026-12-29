@@ -1,8 +1,9 @@
 // Freezes animations and grays them out until the user chooses otherwise from a click menu.
-// content.js switches it on and off with SoftGrayFreeze.set(). It only uses what the page has
-// already loaded, so it makes no network requests.
+// content.js switches it on and off with SoftGrayFreeze.set(). The only thing it requests is a
+// WebP picture the page already shows, to see whether it moves (usually answered from cache).
 const SoftGrayFreeze = (() => {
-  // Animated images are recognized by address, so animated WebP and PNG files are not caught.
+  // GIF and APNG are recognized by address. A WebP may or may not move, so its header is read.
+  // Animated PNG files named .png are not caught.
   const ANIMATED = /\.(gif|apng)([?#]|$)|^data:image\/(gif|apng)/i;
   const CONTROLS = "a[href], button, input, select, textarea, label, summary, [role=button], [contenteditable]";
   // The standard banner ad sizes (width x height).
@@ -26,6 +27,11 @@ const SoftGrayFreeze = (() => {
   const token = [...crypto.getRandomValues(new Uint32Array(3))].join("-"); // names this frame
   let chosen = null; // the element a menu drawn by another frame is about
   let observer = null;
+  const listeners = [];
+  const listen = (...args) => {
+    listeners.push(args);
+    addEventListener(...args);
+  };
   let timer = null;
   let queued = false;
   let gesture = { at: -Infinity }; // the user's last click or play key
@@ -53,15 +59,50 @@ const SoftGrayFreeze = (() => {
   const isAdSize = (width, height) => AD_SIZES.some(([w, h]) => Math.abs(width - w) <= 4 && Math.abs(height - h) <= 4);
   const otherSite = (host) => siteDomain(host) !== siteDomain(topHost);
 
+  // A frame this site's scripts wrote into, as ad servers do: it has no web address of its own.
+  // Editors are built the same way, so editable frames don't count.
+  const scriptWritten = () => !!frameElement && !/^https?:/i.test(frameElement.getAttribute("src") || "") &&
+    document.designMode !== "on" && !document.body?.isContentEditable;
+
   // A frame the size of a banner ad, from another site or written by script.
   const isBannerFrame = () => window !== top && isAdSize(innerWidth, innerHeight) &&
-    (!/^https?:$/.test(location.protocol) || otherSite(location.hostname));
+    (!/^https?:$/.test(location.protocol) || otherSite(location.hostname) || scriptWritten());
 
   // A banner-sized picture linking to another site is treated as an ad, animated or not.
   function isAdImage(img) {
     const link = img.closest("a[href]");
     return !!link && /^https?:$/.test(link.protocol) && otherSite(link.hostname) &&
       isAdSize(img.offsetWidth, img.offsetHeight);
+  }
+
+  const webp = new Map(); // address -> whether it moves (false until known)
+
+  // Reads just the start of the file. Fails quietly for images another site does not share
+  // with this page, which are then left alone.
+  async function readsAsAnimated(src) {
+    const reader = (await fetch(src, { cache: "force-cache" })).body.getReader();
+    const head = [];
+    while (head.length < 21) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      head.push(...value.subarray(0, 21));
+    }
+    reader.cancel().catch(() => {});
+    const text = String.fromCharCode(...head.slice(0, 16));
+    return text.startsWith("RIFF") && text.slice(8) === "WEBPVP8X" && (head[20] & 2) !== 0;
+  }
+
+  function movingWebp(src) {
+    if (!/\.webp([?#]|$)|^data:image\/webp/i.test(src)) return false;
+    if (!webp.has(src)) {
+      if (webp.size > 2000) webp.clear();
+      webp.set(src, false);
+      readsAsAnimated(src).then((moves) => {
+        webp.set(src, moves);
+        if (moves) queueScan();
+      }, () => {});
+    }
+    return webp.get(src);
   }
 
   // A still canvas is laid over the hidden <img>, so page layout is untouched.
@@ -71,7 +112,7 @@ const SoftGrayFreeze = (() => {
     if (skip(img) || !img.complete || img.naturalWidth <= 2) return;
     // Ad servers often send GIFs from addresses with no extension, so inside a banner frame
     // every picture is held still.
-    if (!ANIMATED.test(src) && !isBannerFrame() && !isAdImage(img)) return;
+    if (!ANIMATED.test(src) && !movingWebp(src) && !isBannerFrame() && !isAdImage(img)) return;
     const still = document.createElement("canvas");
     still.width = img.naturalWidth;
     still.height = img.naturalHeight;
@@ -220,6 +261,8 @@ const SoftGrayFreeze = (() => {
   function tick() {
     queued = false;
     if (!on) return;
+    // Adding a listener that is still there does nothing.
+    for (const args of listeners) addEventListener(...args);
     for (const [el, entry] of frozen) {
       if (!el.isConnected) release(el);
       else entry.sync?.();
@@ -435,7 +478,7 @@ const SoftGrayFreeze = (() => {
     return null;
   }
 
-  addEventListener("message", (event) => {
+  listen("message", (event) => {
     const data = event.data;
     if (!data || typeof data !== "object" || (!data.softGrayMenu && !data.softGrayUnfreeze)) return;
     const frame = frameOf(event.source);
@@ -454,7 +497,7 @@ const SoftGrayFreeze = (() => {
   });
 
   for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "contextmenu"]) {
-    addEventListener(type, (event) => {
+    listen(type, (event) => {
       if (!event.isTrusted || (menu && event.target === menu)) return;
       if (type === "pointerdown" || type === "contextmenu") closeMenu();
       if (!on) return;
@@ -470,8 +513,8 @@ const SoftGrayFreeze = (() => {
       if (type === "click" || type === "contextmenu") openMenu(el, event.clientX, event.clientY);
     }, true);
   }
-  addEventListener("keydown", (e) => e.key === "Escape" && closeMenu(), true);
-  addEventListener("scroll", closeMenu, { capture: true, passive: true });
+  listen("keydown", (e) => e.key === "Escape" && closeMenu(), true);
+  listen("scroll", closeMenu, { capture: true, passive: true });
 
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (message?.type === "allowPage") allowPage();
@@ -479,17 +522,17 @@ const SoftGrayFreeze = (() => {
     if (message?.type === "isPageAllowed") reply(pageAllowed);
     if (message?.type === "unfreezeOne" && message.token === token && chosen) unfreeze(chosen);
   });
-  addEventListener("keydown", (e) => {
+  listen("keydown", (e) => {
     const focused = e.composedPath()[0];
     if (!e.isTrusted || ![" ", "Enter", "k"].includes(e.key) || !(focused instanceof Element) || focused === document.body) return;
     const box = focused.getBoundingClientRect();
     gesture = { at: performance.now(), x: box.left + box.width / 2, y: box.top + box.height / 2 };
   }, true);
-  addEventListener("play", onPlay, true);
-  addEventListener("playing", (e) => freezeVideo(e.target), true);
-  addEventListener("load", (e) => e.target.localName === "img" && freezeImage(e.target), true);
-  addEventListener("animationstart", () => on && pauseAnimations(document), true);
-  addEventListener("resize", queueScan);
+  listen("play", onPlay, true);
+  listen("playing", (e) => freezeVideo(e.target), true);
+  listen("load", (e) => e.target.localName === "img" && freezeImage(e.target), true);
+  listen("animationstart", () => on && pauseAnimations(document), true);
+  listen("resize", queueScan);
 
   return { set };
 })();
