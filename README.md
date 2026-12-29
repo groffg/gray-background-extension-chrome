@@ -4,9 +4,9 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 
 ## Privacy: no data is collected or processed
 **This extension does not collect, transmit, sell, share or otherwise process any user data, under any circumstances.**
-- It never reads page text, form fields or passwords. Locally, it looks at the background *color* of elements to decide whether they are white and, if you turn on **Freeze animations**, at images, videos and animations to decide what to pause.
+- It never reads page text, form fields or passwords. Locally, it looks at the background *color* of elements to decide whether they are white and, if you turn on **Freeze animations**, at images, videos, animations, links around pictures and frame sizes to decide what to pause.
 - It has no servers, analytics or telemetry, and makes no network requests.
-- On the page you are viewing, it changes the background color of white areas, marking each changed element with a `data-sgb-orig` attribute (holding its original inline background color) so it can be restored. With **Freeze animations** on, it also pauses animations and videos, grays frozen images and videos, and lays a still frame over GIFs. This all happens on your device.
+- On the page you are viewing, it changes the background color of white areas, marking each changed element with a `data-sgb-orig` attribute (holding its original inline background color) so it can be restored. With **Freeze animations** on, it also pauses animations and videos, holds the timers of banner-ad frames, grays what it froze, lays a still frame over pictures, and shows a menu when you click something frozen. This all happens on your device.
 - The only thing it saves is your settings: gray on/off, color, threshold and freeze on/off, plus, for sites you give their own settings, that site's domain name (for example `example.com`). They are stored in your own Chrome profile via `chrome.storage.sync`, and Chrome may sync them between your devices. No history of the pages you visit is kept.
 
 ## Features
@@ -19,8 +19,10 @@ Turns bright white web page backgrounds a softer light gray. Works on page backg
 
 ## Freeze animations
 Off by default. Turn it on for every site on the **Global** tab, or for one site on **This site**.
-- GIFs, endless CSS animations, inline SVG animations, `<marquee>` and muted videos that play by themselves are paused. Frozen images and videos are shown in gray; click one to play it.
-- Not caught: animated WebP or PNG (only `.gif` and `.apng` addresses are recognized), animated CSS background images, and `<canvas>` or script-driven animation.
+- GIFs, endless CSS animations, inline SVG animations, `<marquee>` and muted videos that play by themselves are paused and shown in gray.
+- Banner ads (frames in a standard ad size from another site or written by script) are grayed and stopped, including their script-driven animation, about 1.5 seconds after loading. Banner-sized pictures linking to another site are held still too.
+- Click (or right-click) anything grayed for a menu: **Unfreeze this**, **Unfreeze this page until reload**, **Always allow animations on** the site, or **Open link**. Shift + right-click gives the browser's own menu.
+- Not caught outside banner ads: animated WebP or PNG (only `.gif` and `.apng` addresses are recognized), animated CSS background images, and `<canvas>` or script-driven animation. A banner ad in a non-standard size is treated like the rest of the page.
 - Videos with sound, live calls, and videos you start yourself are left alone.
 
 ## Languages
@@ -40,7 +42,8 @@ The domain is the last two parts of the address (`yahoo.com`), or three for coun
 ## Files
 - `manifest.json`: Manifest V3 configuration
 - `content.js`: finds white elements and recolors them
-- `freeze.js`: pauses animations until clicked
+- `freeze.js`: freezes animations and shows the click menu
+- `hold.js`: holds a banner ad's timers (runs in the page's own world, in frames only)
 - `popup.html` / `popup.js`: settings panel
 - `site.js`: finds the current site's domain
 - `background.js`: toolbar badge and saving settings

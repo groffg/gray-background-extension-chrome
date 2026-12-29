@@ -75,6 +75,21 @@
     "message": "Animationen auf dieser Website anhalten"
   },
   "freezeHelp": {
-    "message": "Hält GIFs, Animationen und stumme Videos an. Klicke auf ein ausgegrautes Bild oder Video, um es abzuspielen."
+    "message": "Hält GIFs, Animationen, stumme Videos und Werbebanner an und graut sie aus. Klicke auf ein ausgegrautes Element, um Optionen zu sehen."
+  },
+  "menuUnfreeze": {
+    "message": "Dieses Element nicht mehr anhalten"
+  },
+  "menuPage": {
+    "message": "Diese Seite bis zum Neuladen nicht anhalten"
+  },
+  "menuSite": {
+    "message": "Animationen auf $1 immer zulassen"
+  },
+  "menuLink": {
+    "message": "Link öffnen"
+  },
+  "menuHint": {
+    "message": "Umschalt + Rechtsklick für das Browsermenü"
   }
 }

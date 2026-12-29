@@ -75,6 +75,21 @@
     "message": "Figer les animations sur ce site"
   },
   "freezeHelp": {
-    "message": "Met en pause les GIF, les animations et les vidéos muettes. Cliquez sur une image ou une vidéo grisée pour la lire."
+    "message": "Met en pause les GIF, les animations, les vidéos muettes et les bannières publicitaires, et les grise. Cliquez sur un élément grisé pour afficher les options."
+  },
+  "menuUnfreeze": {
+    "message": "Défiger cet élément"
+  },
+  "menuPage": {
+    "message": "Défiger cette page jusqu’au rechargement"
+  },
+  "menuSite": {
+    "message": "Toujours autoriser les animations sur $1"
+  },
+  "menuLink": {
+    "message": "Ouvrir le lien"
+  },
+  "menuHint": {
+    "message": "Maj + clic droit pour le menu du navigateur"
   }
 }

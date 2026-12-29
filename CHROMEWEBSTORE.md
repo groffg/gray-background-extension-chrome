@@ -19,7 +19,7 @@ WHY USE IT
 • Pick any replacement color you like (light gray by default)
 • Set how white something must be before it changes
 • Turn it on or off from the toolbar icon, with changes applied instantly
-• Optionally freeze GIFs, animations and silent videos until you click them (off by default)
+• Optionally freeze GIFs, animations, silent videos and banner ads, shown in gray. Click one to unfreeze it, the page, or the whole site (off by default)
 • Give any site its own settings, which override your global ones and cover its subdomains
 • Free, with no ads and no account
 
@@ -170,7 +170,7 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 |------------|------|---------------|
 | storage | permissions | Saves the user's settings (on/off, replacement color, whiteness threshold, freeze animations), globally and for sites the user chooses to customize (keyed by domain name), so they persist and sync across the user's Chrome devices. |
 | activeTab | permissions | When the user opens the popup, reads the current tab's address to show and save settings for that site. Grants no access until the user clicks the icon. |
-| `<all_urls>` (content script match) | content_scripts matches | The extension makes whatever site the user visits easier on the eyes, so the content scripts must run on all pages and frames. They read the computed background color of elements and set a background color; if the user turns on Freeze animations, they also inspect image addresses, videos and animations to pause them. They read no page text or forms and send nothing off the device. |
+| `<all_urls>` (content script match) | content_scripts matches | The extension makes whatever site the user visits easier on the eyes, so the content scripts must run on all pages and frames. They read the computed background color of elements and set a background color; if the user turns on Freeze animations, they also inspect image addresses, videos, animations, frame sizes and links around pictures to pause them, and a small script in frames holds the timers of banner ads. They read no page text or forms and send nothing off the device. |
 
 <!-- Note: no host_permissions are requested; the all-sites access comes only from the content script match. -->
 
@@ -180,7 +180,7 @@ Sources (HTML) for regenerating the images are in store-assets/src/.
 
 **Does the extension collect user data?** No
 
-> **Overt statement:** This extension does not collect, transmit, sell, share or otherwise process any user data under any circumstances. It has no servers, no analytics, no telemetry and makes no network requests. It reads the computed background *color* of page elements and, only if Freeze animations is on, image addresses, videos and animations (never text or form fields), and changes how the page looks locally on the user's device.
+> **Overt statement:** This extension does not collect, transmit, sell, share or otherwise process any user data under any circumstances. It has no servers, no analytics, no telemetry and makes no network requests. It reads the computed background *color* of page elements and, only if Freeze animations is on, image addresses, videos, animations, frame sizes and picture links (never text or form fields), and changes how the page looks locally on the user's device.
 
 | Data Type | Collected? | Transmitted Off-Device? | Purpose | Shared with Third Parties? |
 |-----------|-----------|------------------------|---------|---------------------------|
@@ -231,7 +231,7 @@ https://github.com/groffg/gray-background-extension-chrome/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission; optional Freeze animations setting (global and per site), off by default | Draft |
+| 1.0.4 | 2026-12-28 | Per-site settings that override the global ones and cover subdomains; tabbed settings panel with an About tab; badge reflects the current tab; adds the activeTab permission; optional Freeze animations setting (global and per site), off by default, which also grays banner ads and offers a click menu to unfreeze one item, the page or the site | Draft |
 | 1.0.3 | 2026-12-24 | New icon; clearer name and summary | Draft |
 | 1.0.2 | 2026-12-23 | Spanish, French, Korean, Japanese, German, Vietnamese, Chinese (Simplified and Traditional) and Portuguese (Brazil and Portugal) support, chosen automatically from the browser's language | Draft |
 | 1.0.1 | 2026-12-06 | Fix settings save error when dragging the color picker or threshold slider quickly; recolor white backgrounds defined in newer CSS color formats (lab, oklch and others); accept setting changes only from the extension's popup | Published |

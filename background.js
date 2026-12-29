@@ -1,3 +1,5 @@
+importScripts("site.js");
+
 // Badge shows ON/off for each tab; settings live in chrome.storage.sync (edited via popup.html).
 // The badge set here without a tab id is the global default, used where no page has reported.
 async function paintBadge() {
@@ -35,8 +37,31 @@ function flush() {
 // Global keys, or a per-site override such as "site/example.com/color".
 const SETTING_KEY = /^(site\/[^/]+\/)?(enabled|color|threshold|freeze)$/;
 
-chrome.runtime.onMessage.addListener((msg, sender) => {
+// Messages from the click menu and from frames (see freeze.js).
+function pageMessage(msg, sender, reply) {
+  const tabId = sender.tab.id;
+  const toAllFrames = (message) => chrome.tabs.sendMessage(tabId, message).catch(() => {});
+  if (msg.type === "pageAllowed") {
+    // "Unfreeze this page until reload" is remembered by the top page itself.
+    chrome.tabs.sendMessage(tabId, { type: "isPageAllowed" }, { frameId: 0 }).then(reply, () => reply(false));
+    return true; // the reply comes later
+  } else if (msg.type === "allowPage") {
+    toAllFrames(msg);
+  } else if (msg.type === "unfreezeOne") {
+    toAllFrames(msg);
+  } else if (msg.type === "allowSite") {
+    // The site comes from the tab's own address, not from anything the page sends.
+    let host = "";
+    try { host = new URL(sender.tab.url).hostname.replace(/\.$/, ""); } catch {}
+    if (!host) return;
+    pending[`site/${siteDomain(host)}/freeze`] = false;
+    if (!cooling) flush();
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return;
+  if (typeof msg?.type === "string" && sender.tab) return pageMessage(msg, sender, reply);
 
   // The top frame of each page reports whether graying is on there, for its tab's badge.
   if (typeof msg?.badge === "boolean" && sender.tab && sender.frameId === 0 && sender.documentLifecycle !== "prerender") {

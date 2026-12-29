@@ -1,15 +1,30 @@
-// Freezes animations until clicked. content.js switches it on and off with SoftGrayFreeze.set().
-// It only uses what the page has already loaded, so it makes no network requests.
+// Freezes animations and grays them out until the user chooses otherwise from a click menu.
+// content.js switches it on and off with SoftGrayFreeze.set(). It only uses what the page has
+// already loaded, so it makes no network requests.
 const SoftGrayFreeze = (() => {
   // Animated images are recognized by address, so animated WebP and PNG files are not caught.
   const ANIMATED = /\.(gif|apng)([?#]|$)|^data:image\/(gif|apng)/i;
-  const CONTROLS = "a[href], button, input, select, textarea, label, summary, [role=button]";
+  const CONTROLS = "a[href], button, input, select, textarea, label, summary, [role=button], [contenteditable]";
+  // The standard banner ad sizes (width x height).
+  const AD_SIZES = [[300, 250], [336, 280], [250, 250], [728, 90], [970, 90], [970, 250], [468, 60],
+    [160, 600], [120, 600], [300, 600], [320, 50], [320, 100], [300, 50]];
+  const BANNER_DELAY_MS = 1500; // lets an ad draw itself before it is stopped
+  const HOLD = "data-sgb-hold"; // tells hold.js to stop this frame's timers
 
-  const frozen = new Map(); // element -> {clickable, sync(), release()}
+  const frozen = new Map(); // element -> {kind, sync(), release(byUser)}
   const overlays = new WeakMap(); // still-frame canvas -> img
   const allowed = new WeakSet(); // elements the user unfroze
   const watched = new WeakSet(); // shadow roots already listened to
+  const paused = new WeakMap(); // element -> Set of its paused animations
   let on = false;
+  let wanted; // the freeze setting for this site
+  let pageAllowed = false; // "unfreeze this page until reload"
+  let topHost = "";
+  let asked = false;
+  let bannerTimer = null;
+  let menu = null;
+  const token = [...crypto.getRandomValues(new Uint32Array(3))].join("-"); // names this frame
+  let chosen = null; // the element a menu drawn by another frame is about
   let observer = null;
   let timer = null;
   let queued = false;
@@ -23,17 +38,40 @@ const SoftGrayFreeze = (() => {
     return () => (previous[0] ? el.style.setProperty(name, ...previous) : el.style.removeProperty(name));
   }
 
-  function release(el) {
+  function release(el, byUser) {
     const entry = frozen.get(el);
     frozen.delete(el);
-    entry?.release();
+    entry?.release(byUser);
+  }
+
+  // Grays an element, keeping any filter of its own, and returns a function that undoes it.
+  function gray(el) {
+    const own = getComputedStyle(el).filter;
+    return setStyle(el, "filter", own === "none" ? "grayscale(1)" : `${own} grayscale(1)`);
+  }
+
+  const isAdSize = (width, height) => AD_SIZES.some(([w, h]) => Math.abs(width - w) <= 4 && Math.abs(height - h) <= 4);
+  const otherSite = (host) => siteDomain(host) !== siteDomain(topHost);
+
+  // A frame the size of a banner ad, from another site or written by script.
+  const isBannerFrame = () => window !== top && isAdSize(innerWidth, innerHeight) &&
+    (!/^https?:$/.test(location.protocol) || otherSite(location.hostname));
+
+  // A banner-sized picture linking to another site is treated as an ad, animated or not.
+  function isAdImage(img) {
+    const link = img.closest("a[href]");
+    return !!link && /^https?:$/.test(link.protocol) && otherSite(link.hostname) &&
+      isAdSize(img.offsetWidth, img.offsetHeight);
   }
 
   // A still canvas is laid over the hidden <img>, so page layout is untouched.
   // Drawing an animated image to a canvas yields its first frame.
   function freezeImage(img) {
     const src = img.currentSrc || img.src;
-    if (skip(img) || !ANIMATED.test(src) || !img.complete || img.naturalWidth <= 2) return;
+    if (skip(img) || !img.complete || img.naturalWidth <= 2) return;
+    // Ad servers often send GIFs from addresses with no extension, so inside a banner frame
+    // every picture is held still.
+    if (!ANIMATED.test(src) && !isBannerFrame() && !isAdImage(img)) return;
     const still = document.createElement("canvas");
     still.width = img.naturalWidth;
     still.height = img.naturalHeight;
@@ -72,7 +110,7 @@ const SoftGrayFreeze = (() => {
 
     const resize = new ResizeObserver(() => frozen.has(img) && sync());
     frozen.set(img, {
-      clickable: true,
+      kind: "image",
       sync,
       release() {
         resize.disconnect();
@@ -92,9 +130,9 @@ const SoftGrayFreeze = (() => {
     if (video.srcObject instanceof MediaStream && !video.loop) return;
     video.pause();
     if (frozen.has(video)) return;
-    const restore = setStyle(video, "filter", "grayscale(1)");
+    const restore = gray(video);
     frozen.set(video, {
-      clickable: true,
+      kind: "video",
       release() {
         restore();
         video.play().catch(() => {});
@@ -102,16 +140,57 @@ const SoftGrayFreeze = (() => {
     });
   }
 
-  // Only endless animations: pausing one-off transitions would leave content half shown.
+  // Grays a frozen element, unless it is so big that the whole page would turn gray.
+  function hold(el, kind, release) {
+    const box = el.getBoundingClientRect();
+    const small = box.width * box.height <= innerWidth * innerHeight * 0.6;
+    const restore = small && el !== document.body && el !== document.documentElement ? gray(el) : null;
+    frozen.set(el, {
+      kind,
+      release() {
+        restore?.();
+        release();
+      },
+    });
+  }
+
+  // Outside banner frames only endless animations are paused: stopping one-off transitions
+  // would leave content half shown. A banner's one-off animations jump to their last frame.
   function pauseAnimations(scope) {
+    const banner = frozen.has(document.documentElement) && frozen.get(document.documentElement).kind === "banner";
     for (const animation of scope.getAnimations()) {
       const el = animation.effect?.target;
       if (!el || animation.playState !== "running" || allowed.has(el)) continue;
-      if (animation.effect.getComputedTiming().endTime !== Infinity) continue;
+      if (animation.effect.getComputedTiming().endTime !== Infinity) {
+        if (banner) animation.finish();
+        continue;
+      }
       animation.pause();
-      // Keyed by the animation, so one element can have several.
-      frozen.set(animation, { release: () => animation.playState === "paused" && animation.play() });
+      if (!paused.has(el)) paused.set(el, new Set());
+      paused.get(el).add(animation);
+      if (!frozen.has(el)) hold(el, "css", () => resume(el));
     }
+  }
+
+  function resume(el) {
+    paused.get(el)?.forEach((a) => a.playState === "paused" && a.play());
+    paused.delete(el);
+  }
+
+  function freezeBanner() {
+    bannerTimer = null;
+    const root = document.documentElement;
+    if (!on || skip(root) || !isBannerFrame()) return;
+    root.setAttribute(HOLD, "");
+    const restore = gray(root);
+    frozen.set(root, {
+      kind: "banner",
+      release() {
+        root.removeAttribute(HOLD);
+        restore();
+      },
+    });
+    scan();
   }
 
   function scan(scope = document) {
@@ -130,10 +209,10 @@ const SoftGrayFreeze = (() => {
       else if (el.localName === "video") freezeVideo(el);
       else if (el.localName === "svg" && !skip(el) && el.querySelector("animate, animateTransform, animateMotion, set")) {
         el.pauseAnimations();
-        frozen.set(el, { release: () => el.unpauseAnimations() });
+        hold(el, "svg", () => el.unpauseAnimations());
       } else if (el.localName === "marquee" && !skip(el)) {
         el.stop();
-        frozen.set(el, { release: () => el.start() });
+        hold(el, "marquee", () => el.start());
       }
     }
   }
@@ -141,9 +220,12 @@ const SoftGrayFreeze = (() => {
   function tick() {
     queued = false;
     if (!on) return;
-    for (const [key, entry] of frozen) {
-      if (key instanceof Element && !key.isConnected) release(key);
+    for (const [el, entry] of frozen) {
+      if (!el.isConnected) release(el);
       else entry.sync?.();
+    }
+    if (!bannerTimer && !skip(document.documentElement) && isBannerFrame() && document.readyState !== "loading") {
+      bannerTimer = setTimeout(freezeBanner, BANNER_DELAY_MS);
     }
     scan();
   }
@@ -154,14 +236,31 @@ const SoftGrayFreeze = (() => {
     setTimeout(tick, 200);
   }
 
-  function set(value) {
+  function set(value, host) {
+    topHost = host;
+    // Changing the setting cancels "unfreeze this page".
+    if (wanted !== undefined && value !== wanted) pageAllowed = false;
+    wanted = value;
+    apply();
+  }
+
+  function apply() {
+    const value = !!wanted && !pageAllowed;
     if (value === on) return;
     on = value;
     if (!on) {
       observer.disconnect();
       clearInterval(timer);
-      for (const key of [...frozen.keys()]) release(key);
+      clearTimeout(bannerTimer);
+      bannerTimer = null;
+      for (const el of [...frozen.keys()]) release(el);
+      closeMenu();
       return;
+    }
+    // A frame added after "unfreeze this page" follows it.
+    if (window !== top && !asked) {
+      asked = true;
+      tell({ type: "pageAllowed" }).then((allow) => allow === true && allowPage());
     }
     observer = new MutationObserver(queueScan);
     observer.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["src", "srcset"] });
@@ -182,39 +281,204 @@ const SoftGrayFreeze = (() => {
     release(video);
   }
 
-  // The frozen image or video under the pointer, if a click there should play it.
+  function allowPage() {
+    pageAllowed = true;
+    apply();
+  }
+
+  function unfreeze(el) {
+    if (frozen.get(el)?.kind === "banner") {
+      // Ads nest frames of the same size, and a grayed outer frame would hide the change.
+      if (window !== top) parent.postMessage({ softGrayUnfreeze: true }, "*");
+      return allowPage();
+    }
+    allowed.add(el);
+    release(el, true);
+  }
+
+  // ---- What was clicked ---------------------------------------------------
+
+  const parentOf = (node) => node.parentElement || node.getRootNode().host || null;
+
+  // Whether `top` is the media itself or part of the same player or picture box,
+  // as opposed to something unrelated lying over it (a dialog, a sticky header).
+  function partOf(top, media) {
+    const size = media.getBoundingClientRect();
+    for (let box = media; box && box !== document.body && box !== document.documentElement; box = parentOf(box)) {
+      const around = box.getBoundingClientRect();
+      if (around.width * around.height > size.width * size.height * 2) return false;
+      for (let node = top; node; node = parentOf(node)) if (node === box) return true;
+    }
+    return false;
+  }
+
+  function clickable(el, target, rightClick) {
+    const { kind } = frozen.get(el);
+    const box = el.getBoundingClientRect();
+    if (box.width < 24 || box.height < 24) return false;
+    // Always the menu for video: a player's own buttons would otherwise start it at once.
+    if (kind === "video") return true;
+    // Animated decorations must not swallow clicks meant for the page.
+    if (kind !== "image" && kind !== "banner" && box.width * box.height > innerWidth * innerHeight * 0.6) return false;
+    if (rightClick) return true;
+    // A button keeps its left click. Right-click still offers the menu.
+    if (target.closest("button, input, select, textarea, summary, [role=button]")) return false;
+    if (kind === "image" || kind === "banner") return true;
+    const control = target.closest(CONTROLS);
+    return !(control && el.contains(control)) && getComputedStyle(el).cursor !== "pointer";
+  }
+
+  // The frozen thing under the pointer, if a click there should open the menu.
   function frozenAt(event) {
+    const rightClick = event.type === "contextmenu" || event.button === 2;
     const target = event.composedPath()[0];
-    if (!(target instanceof Element) || target.closest("button, input, select, textarea, summary, [role=button]")) return null;
+    if (!(target instanceof Element)) return null;
+    // A frozen banner is one thing: any click in it is about the whole ad.
+    const root = document.documentElement;
+    if (frozen.get(root)?.kind === "banner") return clickable(root, target, rightClick) ? root : null;
+    const top = overlays.get(target) || target;
+    for (const [el, entry] of frozen) {
+      if (entry.kind !== "image" && entry.kind !== "video") continue;
+      const box = el.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) continue;
+      if (partOf(top, el)) return clickable(el, target, rightClick) ? el : null;
+    }
     for (const hit of [target, ...document.elementsFromPoint(event.clientX, event.clientY)]) {
       const el = overlays.get(hit) || hit;
-      if (frozen.get(el)?.clickable) {
-        return el.offsetWidth >= 24 && el.offsetHeight >= 24 ? el : null;
+      for (let node = el; node; node = node.parentElement) {
+        if (frozen.has(node)) return clickable(node, target, rightClick) ? node : null;
       }
       // Look through see-through layers only.
       const style = getComputedStyle(hit);
-      if (hit.matches(CONTROLS) || style.backgroundColor !== "rgba(0, 0, 0, 0)" || style.backgroundImage !== "none") break;
+      if (hit.matches(CONTROLS + ", img, video, canvas, iframe") ||
+          style.backgroundColor !== "rgba(0, 0, 0, 0)" || style.backgroundImage !== "none") break;
     }
     return null;
   }
 
-  for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
+  // ---- Click menu ---------------------------------------------------------
+
+  const tell = (message) => {
+    // Throws if the extension was reloaded or removed while this page stayed open.
+    try { return chrome.runtime.sendMessage(message).catch(() => {}); } catch { return Promise.resolve(); }
+  };
+
+  function closeMenu() {
+    menu?.remove();
+    menu = null;
+  }
+
+  function drawMenu(x, y, link, unfreezeOne) {
+    closeMenu();
+    const t = (key, sub) => chrome.i18n.getMessage(key, sub);
+    menu = document.createElement("div");
+    menu.style.cssText = "all:initial;position:fixed;z-index:2147483647;left:0;top:0;";
+    const shadow = menu.attachShadow({ mode: "closed" });
+    const style = document.createElement("style");
+    style.textContent =
+      "div{font:13px system-ui,sans-serif;background:#fff;color:#1d1d1f;border:1px solid #c8c8cc;border-radius:8px;" +
+      "box-shadow:0 6px 24px rgba(0,0,0,.2);padding:4px;width:max-content;min-width:200px;max-width:300px}" +
+      "button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;" +
+      "border-radius:5px;padding:7px 10px;cursor:pointer}" +
+      "button:hover,button:focus-visible{background:#e5e7eb}" +
+      "p{margin:4px 10px;font-size:11px;color:#6e6e73}" +
+      "@media(prefers-color-scheme:dark){div{background:#2b2b2e;color:#f2f2f4;border-color:#48484c}" +
+      "button:hover,button:focus-visible{background:#45454a}p{color:#a1a1a6}}";
+    const panel = document.createElement("div");
+    panel.setAttribute("role", "menu");
+    const item = (label, action) => {
+      const button = document.createElement("button");
+      button.setAttribute("role", "menuitem");
+      button.textContent = label;
+      button.addEventListener("click", (e) => {
+        if (!e.isTrusted) return;
+        closeMenu();
+        action();
+      });
+      panel.append(button);
+    };
+    item("▶ " + t("menuUnfreeze"), unfreezeOne);
+    item(t("menuPage"), () => tell({ type: "allowPage" }));
+    if (topHost) item(t("menuSite", siteDomain(topHost)), () => tell({ type: "allowSite" }));
+    if (link) item(t("menuLink"), () => window.open(link, "_blank", "noopener"));
+    const hint = document.createElement("p");
+    hint.textContent = t("menuHint");
+    panel.append(hint);
+    shadow.append(style, panel);
+    (document.fullscreenElement || document.documentElement).append(menu);
+    const box = panel.getBoundingClientRect();
+    menu.style.left = Math.max(4, Math.min(x, innerWidth - box.width - 4)) + "px";
+    menu.style.top = Math.max(4, Math.min(y, innerHeight - box.height - 4)) + "px";
+    panel.querySelector("button").focus({ preventScroll: true });
+  }
+
+  // A menu does not fit in a small frame such as a banner, so the parent page draws it.
+  const cramped = () => window !== top && (innerWidth < 320 || innerHeight < 220);
+
+  function openMenu(el, x, y) {
+    let node = el === document.documentElement ? null : el;
+    while (node && !node.matches("a[href]")) node = parentOf(node);
+    const link = node && /^https?:/i.test(node.href) ? node.href : "";
+    if (!cramped()) return drawMenu(x, y, link, () => unfreeze(el));
+    chosen = el;
+    parent.postMessage({ softGrayMenu: { x, y, link, token } }, "*");
+  }
+
+  // The <iframe> in this document that a message came from.
+  function frameOf(source, scope = document) {
+    for (const el of scope.querySelectorAll("*")) {
+      if (el.contentWindow === source) return el;
+      const inner = el.shadowRoot && frameOf(source, el.shadowRoot);
+      if (inner) return inner;
+    }
+    return null;
+  }
+
+  addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || typeof data !== "object" || (!data.softGrayMenu && !data.softGrayUnfreeze)) return;
+    const frame = frameOf(event.source);
+    if (!frame) return;
+    if (data.softGrayUnfreeze) {
+      if (frozen.get(document.documentElement)?.kind === "banner") unfreeze(document.documentElement);
+      return;
+    }
+    const { x, y, link, token: from } = data.softGrayMenu;
+    const box = frame.getBoundingClientRect();
+    const at = { x: box.left + frame.clientLeft + Number(x), y: box.top + frame.clientTop + Number(y) };
+    if (!Number.isFinite(at.x + at.y)) return;
+    const url = /^https?:/i.test(link) ? String(link) : "";
+    if (cramped()) return parent.postMessage({ softGrayMenu: { ...at, link: url, token: from } }, "*");
+    drawMenu(at.x, at.y, url, () => tell({ type: "unfreezeOne", token: String(from) }));
+  });
+
+  for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "contextmenu"]) {
     addEventListener(type, (event) => {
-      if (!on || !event.isTrusted) return;
-      // Modified, middle and right clicks keep their usual meaning.
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!event.isTrusted || (menu && event.target === menu)) return;
+      if (type === "pointerdown" || type === "contextmenu") closeMenu();
+      if (!on) return;
+      // Modified and middle clicks keep their usual meaning.
+      if (event.metaKey || (event.ctrlKey && type !== "contextmenu") || event.shiftKey || event.altKey || event.button === 1) return;
       const el = frozenAt(event);
       if (!el) {
-        gesture = { at: performance.now(), x: event.clientX, y: event.clientY };
+        if (event.button === 0) gesture = { at: performance.now(), x: event.clientX, y: event.clientY };
         return;
       }
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (type !== "click") return;
-      allowed.add(el);
-      release(el);
+      if (type === "click" || type === "contextmenu") openMenu(el, event.clientX, event.clientY);
     }, true);
   }
+  addEventListener("keydown", (e) => e.key === "Escape" && closeMenu(), true);
+  addEventListener("scroll", closeMenu, { capture: true, passive: true });
+
+  chrome.runtime.onMessage.addListener((message, sender, reply) => {
+    if (message?.type === "allowPage") allowPage();
+    // background.js asks the top page on behalf of a frame added later.
+    if (message?.type === "isPageAllowed") reply(pageAllowed);
+    if (message?.type === "unfreezeOne" && message.token === token && chosen) unfreeze(chosen);
+  });
   addEventListener("keydown", (e) => {
     const focused = e.composedPath()[0];
     if (!e.isTrusted || ![" ", "Enter", "k"].includes(e.key) || !(focused instanceof Element) || focused === document.body) return;

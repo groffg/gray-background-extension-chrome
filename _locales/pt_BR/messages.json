@@ -75,6 +75,21 @@
     "message": "Congelar animações neste site"
   },
   "freezeHelp": {
-    "message": "Pausa GIFs, animações e vídeos sem som. Clique em uma imagem ou um vídeo acinzentado para reproduzir."
+    "message": "Pausa GIFs, animações, vídeos sem som e banners de anúncios e os deixa acinzentados. Clique em um item acinzentado para ver as opções."
+  },
+  "menuUnfreeze": {
+    "message": "Descongelar este item"
+  },
+  "menuPage": {
+    "message": "Descongelar esta página até recarregar"
+  },
+  "menuSite": {
+    "message": "Sempre permitir animações em $1"
+  },
+  "menuLink": {
+    "message": "Abrir link"
+  },
+  "menuHint": {
+    "message": "Shift + clique com o botão direito para o menu do navegador"
   }
 }

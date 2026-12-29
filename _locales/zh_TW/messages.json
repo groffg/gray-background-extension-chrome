@@ -75,6 +75,21 @@
     "message": "在此網站上凍結動畫"
   },
   "freezeHelp": {
-    "message": "暫停 GIF、動畫和靜音影片。點按變灰的圖片或影片即可播放。"
+    "message": "暫停 GIF、動畫、靜音影片和橫幅廣告，並將其變灰。點按變灰的項目即可查看選項。"
+  },
+  "menuUnfreeze": {
+    "message": "解除凍結此項目"
+  },
+  "menuPage": {
+    "message": "解除凍結此頁面（重新載入前有效）"
+  },
+  "menuSite": {
+    "message": "一律允許 $1 上的動畫"
+  },
+  "menuLink": {
+    "message": "開啟連結"
+  },
+  "menuHint": {
+    "message": "按 Shift + 右鍵可開啟瀏覽器選單"
   }
 }

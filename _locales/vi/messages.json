@@ -75,6 +75,21 @@
     "message": "Đóng băng hoạt ảnh trên trang này"
   },
   "freezeHelp": {
-    "message": "Tạm dừng ảnh GIF, hoạt ảnh và video không tiếng. Nhấp vào ảnh hoặc video đã chuyển xám để phát."
+    "message": "Tạm dừng ảnh GIF, hoạt ảnh, video không tiếng và biểu ngữ quảng cáo, đồng thời chuyển chúng sang màu xám. Nhấp vào mục đã chuyển xám để xem tùy chọn."
+  },
+  "menuUnfreeze": {
+    "message": "Bỏ đóng băng mục này"
+  },
+  "menuPage": {
+    "message": "Bỏ đóng băng trang này đến khi tải lại"
+  },
+  "menuSite": {
+    "message": "Luôn cho phép hoạt ảnh trên $1"
+  },
+  "menuLink": {
+    "message": "Mở liên kết"
+  },
+  "menuHint": {
+    "message": "Shift + nhấp chuột phải để mở menu của trình duyệt"
   }
 }

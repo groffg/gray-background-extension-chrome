@@ -126,7 +126,7 @@
     if (effective("enabled") === false) stop();
     else if (!enabled) start();
     else if (changed) apply();
-    SoftGrayFreeze.set(effective("freeze"));
+    SoftGrayFreeze.set(effective("freeze"), labels.join("."));
     reportBadge();
   }
 

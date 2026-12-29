@@ -75,6 +75,21 @@
     "message": "在此网站上冻结动画"
   },
   "freezeHelp": {
-    "message": "暂停 GIF、动画和静音视频。点击变灰的图片或视频即可播放。"
+    "message": "暂停 GIF、动画、静音视频和横幅广告，并将其变灰。点击变灰的项目即可查看选项。"
+  },
+  "menuUnfreeze": {
+    "message": "解冻此项"
+  },
+  "menuPage": {
+    "message": "解冻此页面（重新加载前有效）"
+  },
+  "menuSite": {
+    "message": "始终允许 $1 上的动画"
+  },
+  "menuLink": {
+    "message": "打开链接"
+  },
+  "menuHint": {
+    "message": "按 Shift + 右键可打开浏览器菜单"
   }
 }
