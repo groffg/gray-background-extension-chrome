@@ -75,7 +75,7 @@
     "message": "Congelar animações neste site"
   },
   "freezeHelp": {
-    "message": "Coloca em pausa GIF, animações, vídeos sem som e banners publicitários e torna-os acinzentados. Clique num item acinzentado para ver as opções."
+    "message": "Coloca em pausa animações de sites normalmente associadas a anúncios e outros incómodos semelhantes. Congela as animações e mostra-as a cinzento até clicar."
   },
   "menuUnfreeze": {
     "message": "Descongelar este item"

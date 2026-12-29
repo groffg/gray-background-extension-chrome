@@ -75,7 +75,7 @@
     "message": "Figer les animations sur ce site"
   },
   "freezeHelp": {
-    "message": "Met en pause les GIF, les animations, les vidéos muettes et les bannières publicitaires, et les grise. Cliquez sur un élément grisé pour afficher les options."
+    "message": "Met en pause les animations web généralement associées aux publicités et autres nuisances. Fige et grise les animations jusqu’à ce que vous cliquiez."
   },
   "menuUnfreeze": {
     "message": "Défiger cet élément"

@@ -75,7 +75,7 @@
     "message": "Freeze animations on this site"
   },
   "freezeHelp": {
-    "message": "Pauses GIFs, animations, silent videos and banner ads, and grays them out. Click a grayed item for options."
+    "message": "Pauses website animations typically associated with ads or similar annoyances. Freezes and grays out animations until clicked."
   },
   "menuUnfreeze": {
     "message": "Unfreeze this",

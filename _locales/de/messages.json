@@ -75,7 +75,7 @@
     "message": "Animationen auf dieser Website anhalten"
   },
   "freezeHelp": {
-    "message": "Hält GIFs, Animationen, stumme Videos und Werbebanner an und graut sie aus. Klicke auf ein ausgegrautes Element, um Optionen zu sehen."
+    "message": "Hält Website-Animationen an, wie sie typisch für Werbung und ähnliche Störungen sind. Friert Animationen ein und graut sie aus, bis du darauf klickst."
   },
   "menuUnfreeze": {
     "message": "Dieses Element nicht mehr anhalten"

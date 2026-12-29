@@ -75,7 +75,7 @@
     "message": "Congelar animaciones en este sitio"
   },
   "freezeHelp": {
-    "message": "Pausa los GIF, las animaciones, los vídeos sin sonido y los banners publicitarios, y los pone en gris. Haz clic en un elemento en gris para ver las opciones."
+    "message": "Pausa las animaciones web típicas de los anuncios y otras molestias similares. Congela las animaciones y las muestra en gris hasta que hagas clic."
   },
   "menuUnfreeze": {
     "message": "Descongelar esto"
