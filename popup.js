@@ -93,7 +93,7 @@ select($("tab-global"));
 $("version").textContent = "v" + chrome.runtime.getManifest().version;
 
 async function currentDomain() {
-  // activeTab gives us the URL of the tab the popup was opened on.
+  // The all-sites host permission lets us read the current tab's address.
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let url;
   try { url = new URL(tab.url); } catch { return ""; }

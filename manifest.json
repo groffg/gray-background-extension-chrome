@@ -4,7 +4,7 @@
   "version": "1.0.4",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
-  "permissions": ["storage", "activeTab", "scripting"],
+  "permissions": ["storage", "scripting"],
   "host_permissions": ["<all_urls>"],
   "icons": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"},
   "action": { "default_title": "__MSG_extName__", "default_popup": "popup.html" },
