@@ -3,13 +3,13 @@
     "message": "pt-PT"
   },
   "extName": {
-    "message": "Fundo cinzento suave: menos brilho em páginas brancas"
+    "message": "Cinzento suave: menos brilho e animações"
   },
   "extDescription": {
-    "message": "Troca o branco intenso dos sites por um cinzento suave. Escolha a cor. Funciona em qualquer site. Não recolhe dados."
+    "message": "Suaviza páginas brancas para cinzento e congela animações que distraem até clicar. Não recolhe dados."
   },
   "enabled": {
-    "message": "Ativado"
+    "message": "Tornar cinzentos os fundos brancos"
   },
   "replacementColor": {
     "message": "Cor de substituição"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "Repor predefinições"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "Este site"
+  },
+  "globalScope": {
+    "message": "Aplica-se a todos os sites, exceto se um site tiver a sua própria definição."
+  },
+  "siteScope": {
+    "message": "Aplica-se a $1 e a todos os subdomínios. Substitui as definições globais."
+  },
+  "siteUnavailable": {
+    "message": "As definições por site não estão disponíveis nesta página."
+  },
+  "enabledOnSite": {
+    "message": "Fundos cinzentos neste site"
+  },
+  "usingGlobal": {
+    "message": "A usar a definição global"
+  },
+  "setForSite": {
+    "message": "Definido para este site"
+  },
+  "useGlobal": {
+    "message": "Usar a global"
+  },
+  "clearSite": {
+    "message": "Remover todas as definições deste site"
+  },
+  "siteOverrides": {
+    "message": "$1 tem definições próprias, que substituem algumas destas."
+  },
+  "tabAbout": {
+    "message": "Acerca"
+  },
+  "homepage": {
+    "message": "Página do projeto"
+  },
+  "privacyPolicy": {
+    "message": "Política de privacidade"
+  },
+  "support": {
+    "message": "Apoio e problemas"
+  },
+  "freeze": {
+    "message": "Congelar animações"
+  },
+  "freezeOnSite": {
+    "message": "Congelar animações neste site"
+  },
+  "freezeHelp": {
+    "message": "Coloca em pausa animações de sites normalmente associadas a anúncios e outros incómodos semelhantes. Congela as animações e mostra-as a cinzento até clicar."
+  },
+  "menuUnfreeze": {
+    "message": "Descongelar este item"
+  },
+  "menuPage": {
+    "message": "Descongelar esta página até a recarregar"
+  },
+  "menuSite": {
+    "message": "Permitir sempre animações em $1"
+  },
+  "menuLink": {
+    "message": "Abrir ligação"
+  },
+  "menuHint": {
+    "message": "Shift + clique com o botão direito para o menu do navegador"
   }
 }

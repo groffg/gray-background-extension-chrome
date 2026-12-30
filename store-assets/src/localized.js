@@ -18,16 +18,16 @@ const L = {
   zh_TW: ['清晨慢讀', '長文 · 閱讀約 6 分鐘', '刺眼的白色螢幕容易讓人不舒服，尤其是在明亮的房間裡或一天將盡的時候。柔和一點的背景能減少眩光，文字依然清晰。', '摘錄：', '對比度的小小改變，就能讓長時間閱讀舒適許多。', '白色的表格、面板和卡片也會一併變色，不會留下刺眼的亮塊。', [['事項', '狀態', '負責人'], ['草稿', '已完成', '小王'], ['審閱', '進行中', '小李'], ['發布', '待處理', '小張']]],
 };
 
-const chromeStub = (messages) => `<script>window.chrome={i18n:{getMessage:(k)=>(${JSON.stringify(messages)}[k]||{}).message||''},storage:{sync:{get:async(d)=>d},onChanged:{addListener(){}}},runtime:{sendMessage(){}}};</script>`;
+const chromeStub = (messages) => `<script>window.chrome={i18n:{getMessage:(k,s)=>((${JSON.stringify(messages)}[k]||{}).message||'').replace('$1',s)},tabs:{query:async()=>[]},storage:{sync:{get:async()=>({})},onChanged:{addListener(){}}},runtime:{sendMessage(){},getManifest:()=>(${read('manifest.json')})}};</script>`;
 for (const [locale, [title, meta, p1, label, quote, p2, rows]] of Object.entries(L)) {
   const messages = JSON.parse(read(`_locales/${locale}/messages.json`));
-  const popup = read('popup.html').replace('<script src="popup.js"></script>', () => chromeStub(messages) + '<script>' + read('popup.js') + '</script>');
+  const popup = read('popup.html').replace('<script src="site.js"></script>', '').replace('<script src="popup.js"></script>', () => chromeStub(messages) + '<script>' + read('popup.js') + '</script>');
   const lang = messages.langCode.message;
   const html = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;width:1280px;height:800px;overflow:hidden;position:relative;background:#e5e7eb;color:#1f2328;font-family:-apple-system,system-ui,sans-serif}
 article{width:680px;padding:56px 0 0 60px;line-height:1.6;font-size:18px}h1{font-size:38px;line-height:1.25;margin:0 0 6px}.meta{color:#666;font-size:15px}
 .card{border:1px solid #c5cad1;border-radius:8px;padding:14px 16px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #c5cad1;padding:8px 12px;text-align:left}
-iframe{position:absolute;right:60px;top:56px;width:284px;height:420px;border:0;border-radius:10px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.28);zoom:1.5}:lang(ko){word-break:keep-all}</style>
+iframe{position:absolute;right:60px;top:44px;width:284px;height:420px;border:0;border-radius:10px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.28);zoom:1.3}:lang(ko){word-break:keep-all}</style>
 <article><h1>${title}</h1><div class="meta">${meta}</div><p>${p1}</p><p class="card"><b>${label}</b> ${quote}</p><p>${p2}</p>
 <table>${rows.map((r, i) => '<tr>' + r.map((c) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join('') + '</tr>').join('')}</table></article>
 <iframe srcdoc="${popup.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" onload="this.style.height=this.contentDocument.documentElement.getBoundingClientRect().height+14+'px'"></iframe>`;

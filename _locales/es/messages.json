@@ -3,13 +3,13 @@
     "message": "es"
   },
   "extName": {
-    "message": "Fondo gris suave: menos brillo en páginas blancas"
+    "message": "Gris suave: menos brillo y animaciones"
   },
   "extDescription": {
-    "message": "Cambia los fondos blancos de las webs por un gris suave. Elige el color. Funciona en cualquier sitio. No recopila datos."
+    "message": "Suaviza las páginas blancas a gris y congela las animaciones molestas hasta que hagas clic. No recopila datos."
   },
   "enabled": {
-    "message": "Activado"
+    "message": "Poner en gris los fondos blancos"
   },
   "replacementColor": {
     "message": "Color de reemplazo"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "Restablecer valores"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "Este sitio"
+  },
+  "globalScope": {
+    "message": "Se aplica a todos los sitios web, salvo que un sitio tenga su propio ajuste."
+  },
+  "siteScope": {
+    "message": "Se aplica a $1 y a todos sus subdominios. Sustituye a los ajustes globales."
+  },
+  "siteUnavailable": {
+    "message": "Los ajustes por sitio no están disponibles en esta página."
+  },
+  "enabledOnSite": {
+    "message": "Fondos en gris en este sitio"
+  },
+  "usingGlobal": {
+    "message": "Usa el ajuste global"
+  },
+  "setForSite": {
+    "message": "Definido para este sitio"
+  },
+  "useGlobal": {
+    "message": "Usar el global"
+  },
+  "clearSite": {
+    "message": "Quitar todos los ajustes de este sitio"
+  },
+  "siteOverrides": {
+    "message": "$1 tiene ajustes propios que sustituyen a algunos de estos."
+  },
+  "tabAbout": {
+    "message": "Acerca de"
+  },
+  "homepage": {
+    "message": "Página del proyecto"
+  },
+  "privacyPolicy": {
+    "message": "Política de privacidad"
+  },
+  "support": {
+    "message": "Ayuda e incidencias"
+  },
+  "freeze": {
+    "message": "Congelar animaciones"
+  },
+  "freezeOnSite": {
+    "message": "Congelar animaciones en este sitio"
+  },
+  "freezeHelp": {
+    "message": "Pausa las animaciones web típicas de los anuncios y otras molestias similares. Congela las animaciones y las muestra en gris hasta que hagas clic."
+  },
+  "menuUnfreeze": {
+    "message": "Descongelar esto"
+  },
+  "menuPage": {
+    "message": "Descongelar esta página hasta recargarla"
+  },
+  "menuSite": {
+    "message": "Permitir siempre las animaciones en $1"
+  },
+  "menuLink": {
+    "message": "Abrir enlace"
+  },
+  "menuHint": {
+    "message": "Mayús + clic derecho para el menú del navegador"
   }
 }

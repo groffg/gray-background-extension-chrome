@@ -3,13 +3,13 @@
     "message": "en"
   },
   "extName": {
-    "message": "Soft Gray Background: Reduce White Screen Glare"
+    "message": "Soft Gray: Reduce Glare and Animations"
   },
   "extDescription": {
-    "message": "Turns harsh white web page backgrounds a softer gray. Pick your own color. Works on any website. No data collected."
+    "message": "Softens harsh white pages to gray and freezes distracting animations until you click. No data collected."
   },
   "enabled": {
-    "message": "Enabled"
+    "message": "Gray white backgrounds"
   },
   "replacementColor": {
     "message": "Replacement color"
@@ -22,5 +22,79 @@
   },
   "reset": {
     "message": "Reset to defaults"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "This site"
+  },
+  "globalScope": {
+    "message": "Applies to every website, unless a site has its own setting."
+  },
+  "siteScope": {
+    "message": "Applies to $1 and all its subdomains. Overrides the global settings."
+  },
+  "siteUnavailable": {
+    "message": "Site settings are not available on this page."
+  },
+  "enabledOnSite": {
+    "message": "Gray white backgrounds on this site"
+  },
+  "usingGlobal": {
+    "message": "Using global setting"
+  },
+  "setForSite": {
+    "message": "Set for this site"
+  },
+  "useGlobal": {
+    "message": "Use global"
+  },
+  "clearSite": {
+    "message": "Remove all settings for this site"
+  },
+  "siteOverrides": {
+    "message": "$1 has its own settings, which override some of these."
+  },
+  "tabAbout": {
+    "message": "About"
+  },
+  "homepage": {
+    "message": "Project homepage"
+  },
+  "privacyPolicy": {
+    "message": "Privacy policy"
+  },
+  "support": {
+    "message": "Support and issues"
+  },
+  "freeze": {
+    "message": "Freeze animations"
+  },
+  "freezeOnSite": {
+    "message": "Freeze animations on this site"
+  },
+  "freezeHelp": {
+    "message": "Pauses website animations typically associated with ads or similar annoyances. Freezes and grays out animations until clicked."
+  },
+  "menuUnfreeze": {
+    "message": "Unfreeze this",
+    "description": "Menu item: let the one clicked image, video or ad move again"
+  },
+  "menuPage": {
+    "message": "Unfreeze this page until reload",
+    "description": "Menu item"
+  },
+  "menuSite": {
+    "message": "Always allow animations on $1",
+    "description": "Menu item; $1 is a domain such as example.com"
+  },
+  "menuLink": {
+    "message": "Open link",
+    "description": "Menu item"
+  },
+  "menuHint": {
+    "message": "Shift + right-click for the browser menu",
+    "description": "Small hint under the menu"
   }
 }

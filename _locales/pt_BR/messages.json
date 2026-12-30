@@ -3,13 +3,13 @@
     "message": "pt-BR"
   },
   "extName": {
-    "message": "Fundo cinza suave: menos brilho em páginas brancas"
+    "message": "Cinza suave: menos brilho e animações"
   },
   "extDescription": {
-    "message": "Troca o branco intenso dos sites por um cinza suave. Escolha a cor. Funciona em qualquer site. Não coleta dados."
+    "message": "Suaviza páginas brancas para cinza e congela animações que distraem até você clicar. Não coleta dados."
   },
   "enabled": {
-    "message": "Ativado"
+    "message": "Deixar fundos brancos cinza"
   },
   "replacementColor": {
     "message": "Cor de substituição"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "Restaurar padrões"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "Este site"
+  },
+  "globalScope": {
+    "message": "Vale para todos os sites, a menos que um site tenha a própria configuração."
+  },
+  "siteScope": {
+    "message": "Vale para $1 e todos os subdomínios. Substitui as configurações globais."
+  },
+  "siteUnavailable": {
+    "message": "As configurações por site não estão disponíveis nesta página."
+  },
+  "enabledOnSite": {
+    "message": "Fundos cinza neste site"
+  },
+  "usingGlobal": {
+    "message": "Usando a configuração global"
+  },
+  "setForSite": {
+    "message": "Definido para este site"
+  },
+  "useGlobal": {
+    "message": "Usar a global"
+  },
+  "clearSite": {
+    "message": "Remover todas as configurações deste site"
+  },
+  "siteOverrides": {
+    "message": "$1 tem configurações próprias, que substituem algumas destas."
+  },
+  "tabAbout": {
+    "message": "Sobre"
+  },
+  "homepage": {
+    "message": "Página do projeto"
+  },
+  "privacyPolicy": {
+    "message": "Política de privacidade"
+  },
+  "support": {
+    "message": "Suporte e problemas"
+  },
+  "freeze": {
+    "message": "Congelar animações"
+  },
+  "freezeOnSite": {
+    "message": "Congelar animações neste site"
+  },
+  "freezeHelp": {
+    "message": "Pausa animações de sites normalmente associadas a anúncios e outros incômodos semelhantes. Congela as animações e as deixa em cinza até você clicar."
+  },
+  "menuUnfreeze": {
+    "message": "Descongelar este item"
+  },
+  "menuPage": {
+    "message": "Descongelar esta página até recarregar"
+  },
+  "menuSite": {
+    "message": "Sempre permitir animações em $1"
+  },
+  "menuLink": {
+    "message": "Abrir link"
+  },
+  "menuHint": {
+    "message": "Shift + clique com o botão direito para o menu do navegador"
   }
 }

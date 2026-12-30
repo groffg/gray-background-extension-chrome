@@ -3,13 +3,13 @@
     "message": "ko"
   },
   "extName": {
-    "message": "부드러운 회색 배경: 흰 화면의 눈부심 줄이기"
+    "message": "부드러운 회색: 눈부심과 애니메이션 줄이기"
   },
   "extDescription": {
-    "message": "눈부신 흰색 웹페이지 배경을 부드러운 회색으로 바꿉니다. 색상은 자유롭게, 모든 사이트에서. 데이터 수집 없음."
+    "message": "눈부신 흰 페이지는 부드러운 회색으로, 거슬리는 애니메이션은 클릭할 때까지 멈춥니다. 데이터 수집 없음."
   },
   "enabled": {
-    "message": "사용"
+    "message": "흰색 배경을 회색으로"
   },
   "replacementColor": {
     "message": "대체 색상"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "기본값으로 재설정"
+  },
+  "tabGlobal": {
+    "message": "전체"
+  },
+  "tabSite": {
+    "message": "이 사이트"
+  },
+  "globalScope": {
+    "message": "사이트별 설정이 없는 모든 웹사이트에 적용됩니다."
+  },
+  "siteScope": {
+    "message": "$1 및 모든 하위 도메인에 적용됩니다. 전체 설정보다 우선합니다."
+  },
+  "siteUnavailable": {
+    "message": "이 페이지에서는 사이트 설정을 사용할 수 없습니다."
+  },
+  "enabledOnSite": {
+    "message": "이 사이트의 흰색 배경을 회색으로"
+  },
+  "usingGlobal": {
+    "message": "전체 설정 사용 중"
+  },
+  "setForSite": {
+    "message": "이 사이트에 따로 설정됨"
+  },
+  "useGlobal": {
+    "message": "전체 설정 사용"
+  },
+  "clearSite": {
+    "message": "이 사이트의 설정 모두 삭제"
+  },
+  "siteOverrides": {
+    "message": "$1에는 자체 설정이 있어 일부 항목을 대신합니다."
+  },
+  "tabAbout": {
+    "message": "정보"
+  },
+  "homepage": {
+    "message": "프로젝트 홈페이지"
+  },
+  "privacyPolicy": {
+    "message": "개인정보처리방침"
+  },
+  "support": {
+    "message": "지원 및 문제 신고"
+  },
+  "freeze": {
+    "message": "애니메이션 정지"
+  },
+  "freezeOnSite": {
+    "message": "이 사이트에서 애니메이션 정지"
+  },
+  "freezeHelp": {
+    "message": "광고나 이와 비슷한 방해 요소에 흔히 쓰이는 웹사이트 애니메이션을 일시정지합니다. 클릭할 때까지 애니메이션을 멈추고 회색으로 표시합니다."
+  },
+  "menuUnfreeze": {
+    "message": "이 항목 정지 해제"
+  },
+  "menuPage": {
+    "message": "새로고침할 때까지 이 페이지 정지 해제"
+  },
+  "menuSite": {
+    "message": "$1에서 애니메이션 항상 허용"
+  },
+  "menuLink": {
+    "message": "링크 열기"
+  },
+  "menuHint": {
+    "message": "브라우저 메뉴는 Shift + 마우스 오른쪽 버튼 클릭"
   }
 }

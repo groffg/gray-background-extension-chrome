@@ -3,13 +3,13 @@
     "message": "de"
   },
   "extName": {
-    "message": "Sanftes Grau: weniger Blendung durch weiße Seiten"
+    "message": "Sanftes Grau: weniger Blendung und Animationen"
   },
   "extDescription": {
-    "message": "Macht grellweiße Webseiten sanft grau. Farbe frei wählbar, funktioniert auf jeder Website. Keine Datenerhebung."
+    "message": "Macht grellweiße Seiten sanft grau und friert störende Animationen ein, bis du klickst. Keine Datenerhebung."
   },
   "enabled": {
-    "message": "Aktiviert"
+    "message": "Weiße Hintergründe grau färben"
   },
   "replacementColor": {
     "message": "Ersatzfarbe"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "Auf Standard zurücksetzen"
+  },
+  "tabGlobal": {
+    "message": "Global"
+  },
+  "tabSite": {
+    "message": "Diese Website"
+  },
+  "globalScope": {
+    "message": "Gilt für alle Websites, sofern eine Website keine eigene Einstellung hat."
+  },
+  "siteScope": {
+    "message": "Gilt für $1 und alle Subdomains. Hat Vorrang vor den globalen Einstellungen."
+  },
+  "siteUnavailable": {
+    "message": "Für diese Seite sind keine Website-Einstellungen verfügbar."
+  },
+  "enabledOnSite": {
+    "message": "Graue Hintergründe auf dieser Website"
+  },
+  "usingGlobal": {
+    "message": "Globale Einstellung"
+  },
+  "setForSite": {
+    "message": "Für diese Website festgelegt"
+  },
+  "useGlobal": {
+    "message": "Global verwenden"
+  },
+  "clearSite": {
+    "message": "Alle Einstellungen dieser Website entfernen"
+  },
+  "siteOverrides": {
+    "message": "$1 hat eigene Einstellungen, die einige von diesen ersetzen."
+  },
+  "tabAbout": {
+    "message": "Info"
+  },
+  "homepage": {
+    "message": "Projektseite"
+  },
+  "privacyPolicy": {
+    "message": "Datenschutzerklärung"
+  },
+  "support": {
+    "message": "Hilfe und Fehlermeldungen"
+  },
+  "freeze": {
+    "message": "Animationen anhalten"
+  },
+  "freezeOnSite": {
+    "message": "Animationen auf dieser Website anhalten"
+  },
+  "freezeHelp": {
+    "message": "Hält Website-Animationen an, wie sie typisch für Werbung und ähnliche Störungen sind. Friert Animationen ein und graut sie aus, bis du darauf klickst."
+  },
+  "menuUnfreeze": {
+    "message": "Dieses Element nicht mehr anhalten"
+  },
+  "menuPage": {
+    "message": "Diese Seite bis zum Neuladen nicht anhalten"
+  },
+  "menuSite": {
+    "message": "Animationen auf $1 immer zulassen"
+  },
+  "menuLink": {
+    "message": "Link öffnen"
+  },
+  "menuHint": {
+    "message": "Umschalt + Rechtsklick für das Browsermenü"
   }
 }

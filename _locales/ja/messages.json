@@ -3,13 +3,13 @@
     "message": "ja"
   },
   "extName": {
-    "message": "やさしいグレー背景：白い画面のまぶしさを軽減"
+    "message": "やさしいグレー：まぶしさとアニメーションを軽減"
   },
   "extDescription": {
-    "message": "まぶしい白いウェブページの背景を、目にやさしいグレーに。色は自由に選べて、どのサイトでも使えます。データ収集なし。"
+    "message": "まぶしい白いページをやさしいグレーにし、気が散るアニメーションはクリックするまで停止します。データ収集なし。"
   },
   "enabled": {
-    "message": "有効"
+    "message": "白い背景をグレーにする"
   },
   "replacementColor": {
     "message": "置き換える色"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "初期設定に戻す"
+  },
+  "tabGlobal": {
+    "message": "全体"
+  },
+  "tabSite": {
+    "message": "このサイト"
+  },
+  "globalScope": {
+    "message": "サイトごとの設定がないすべてのウェブサイトに適用されます。"
+  },
+  "siteScope": {
+    "message": "$1 とそのすべてのサブドメインに適用されます。全体の設定より優先されます。"
+  },
+  "siteUnavailable": {
+    "message": "このページではサイトごとの設定を利用できません。"
+  },
+  "enabledOnSite": {
+    "message": "このサイトの白い背景をグレーにする"
+  },
+  "usingGlobal": {
+    "message": "全体の設定を使用中"
+  },
+  "setForSite": {
+    "message": "このサイト用に設定済み"
+  },
+  "useGlobal": {
+    "message": "全体の設定を使う"
+  },
+  "clearSite": {
+    "message": "このサイトの設定をすべて削除"
+  },
+  "siteOverrides": {
+    "message": "$1 には独自の設定があり、一部はそちらが優先されます。"
+  },
+  "tabAbout": {
+    "message": "概要"
+  },
+  "homepage": {
+    "message": "プロジェクトのホームページ"
+  },
+  "privacyPolicy": {
+    "message": "プライバシーポリシー"
+  },
+  "support": {
+    "message": "サポートと不具合の報告"
+  },
+  "freeze": {
+    "message": "アニメーションを停止"
+  },
+  "freezeOnSite": {
+    "message": "このサイトのアニメーションを停止"
+  },
+  "freezeHelp": {
+    "message": "広告などの煩わしいものによく使われるウェブサイトのアニメーションを一時停止します。クリックするまで、アニメーションを停止してグレー表示にします。"
+  },
+  "menuUnfreeze": {
+    "message": "これの停止を解除"
+  },
+  "menuPage": {
+    "message": "再読み込みまでこのページの停止を解除"
+  },
+  "menuSite": {
+    "message": "$1 ではアニメーションを常に許可"
+  },
+  "menuLink": {
+    "message": "リンクを開く"
+  },
+  "menuHint": {
+    "message": "Shift + 右クリックでブラウザのメニューを表示"
   }
 }

@@ -3,13 +3,13 @@
     "message": "zh-TW"
   },
   "extName": {
-    "message": "柔和灰色背景：減輕白色網頁刺眼感"
+    "message": "柔和灰色：減少刺眼白光和動畫"
   },
   "extDescription": {
-    "message": "將刺眼的白色網頁背景換成柔和的灰色。顏色自選，適用於任何網站。不收集任何資料。"
+    "message": "將刺眼的白色網頁變成柔和的灰色，並凍結令人分心的動畫，直到點按為止。不收集任何資料。"
   },
   "enabled": {
-    "message": "啟用"
+    "message": "將白色背景變灰"
   },
   "replacementColor": {
     "message": "替換顏色"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "還原預設值"
+  },
+  "tabGlobal": {
+    "message": "全域"
+  },
+  "tabSite": {
+    "message": "此網站"
+  },
+  "globalScope": {
+    "message": "適用於所有網站，但網站有個別設定時除外。"
+  },
+  "siteScope": {
+    "message": "適用於 $1 及其所有子網域，優先於全域設定。"
+  },
+  "siteUnavailable": {
+    "message": "此頁面無法使用網站設定。"
+  },
+  "enabledOnSite": {
+    "message": "在此網站上將白色背景變灰"
+  },
+  "usingGlobal": {
+    "message": "使用全域設定"
+  },
+  "setForSite": {
+    "message": "已為此網站個別設定"
+  },
+  "useGlobal": {
+    "message": "改用全域"
+  },
+  "clearSite": {
+    "message": "移除此網站的所有設定"
+  },
+  "siteOverrides": {
+    "message": "$1 有個別設定，會覆寫此處的部分設定。"
+  },
+  "tabAbout": {
+    "message": "關於"
+  },
+  "homepage": {
+    "message": "專案首頁"
+  },
+  "privacyPolicy": {
+    "message": "隱私權政策"
+  },
+  "support": {
+    "message": "支援與問題回報"
+  },
+  "freeze": {
+    "message": "凍結動畫"
+  },
+  "freezeOnSite": {
+    "message": "在此網站上凍結動畫"
+  },
+  "freezeHelp": {
+    "message": "暫停網站上常見於廣告或類似干擾內容的動畫。凍結動畫並以灰色顯示，直到點按為止。"
+  },
+  "menuUnfreeze": {
+    "message": "解除凍結此項目"
+  },
+  "menuPage": {
+    "message": "解除凍結此頁面（重新載入前有效）"
+  },
+  "menuSite": {
+    "message": "一律允許 $1 上的動畫"
+  },
+  "menuLink": {
+    "message": "開啟連結"
+  },
+  "menuHint": {
+    "message": "按 Shift + 右鍵可開啟瀏覽器選單"
   }
 }

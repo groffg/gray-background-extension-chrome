@@ -3,13 +3,13 @@
     "message": "vi"
   },
   "extName": {
-    "message": "Nền xám dịu: giảm chói từ trang web trắng"
+    "message": "Xám dịu: giảm chói và hoạt ảnh"
   },
   "extDescription": {
-    "message": "Đổi nền trắng chói của trang web thành màu xám dịu. Tự chọn màu, dùng trên mọi trang. Không thu thập dữ liệu."
+    "message": "Làm dịu trang trắng thành màu xám và đóng băng hoạt ảnh gây xao nhãng cho đến khi bạn nhấp. Không thu thập dữ liệu."
   },
   "enabled": {
-    "message": "Bật"
+    "message": "Làm xám nền trắng"
   },
   "replacementColor": {
     "message": "Màu thay thế"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "Đặt lại mặc định"
+  },
+  "tabGlobal": {
+    "message": "Chung"
+  },
+  "tabSite": {
+    "message": "Trang này"
+  },
+  "globalScope": {
+    "message": "Áp dụng cho mọi trang web, trừ khi một trang có cài đặt riêng."
+  },
+  "siteScope": {
+    "message": "Áp dụng cho $1 và mọi tên miền phụ. Được ưu tiên hơn cài đặt chung."
+  },
+  "siteUnavailable": {
+    "message": "Không thể cài đặt riêng cho trang này."
+  },
+  "enabledOnSite": {
+    "message": "Làm xám nền trắng trên trang này"
+  },
+  "usingGlobal": {
+    "message": "Đang dùng cài đặt chung"
+  },
+  "setForSite": {
+    "message": "Đã đặt riêng cho trang này"
+  },
+  "useGlobal": {
+    "message": "Dùng cài đặt chung"
+  },
+  "clearSite": {
+    "message": "Xóa mọi cài đặt của trang này"
+  },
+  "siteOverrides": {
+    "message": "$1 có cài đặt riêng, thay thế một số cài đặt ở đây."
+  },
+  "tabAbout": {
+    "message": "Giới thiệu"
+  },
+  "homepage": {
+    "message": "Trang dự án"
+  },
+  "privacyPolicy": {
+    "message": "Chính sách quyền riêng tư"
+  },
+  "support": {
+    "message": "Hỗ trợ và báo lỗi"
+  },
+  "freeze": {
+    "message": "Đóng băng hoạt ảnh"
+  },
+  "freezeOnSite": {
+    "message": "Đóng băng hoạt ảnh trên trang này"
+  },
+  "freezeHelp": {
+    "message": "Tạm dừng các hoạt ảnh trên trang web thường gắn với quảng cáo hoặc những phiền toái tương tự. Đóng băng và chuyển hoạt ảnh sang màu xám cho đến khi bạn nhấp vào."
+  },
+  "menuUnfreeze": {
+    "message": "Bỏ đóng băng mục này"
+  },
+  "menuPage": {
+    "message": "Bỏ đóng băng trang này đến khi tải lại"
+  },
+  "menuSite": {
+    "message": "Luôn cho phép hoạt ảnh trên $1"
+  },
+  "menuLink": {
+    "message": "Mở liên kết"
+  },
+  "menuHint": {
+    "message": "Shift + nhấp chuột phải để mở menu của trình duyệt"
   }
 }

@@ -3,13 +3,13 @@
     "message": "zh-CN"
   },
   "extName": {
-    "message": "柔和灰色背景：减轻白色网页刺眼感"
+    "message": "柔和灰色：减少刺眼白光和动画"
   },
   "extDescription": {
-    "message": "将刺眼的白色网页背景变为柔和的灰色。颜色自选，适用于任何网站。不收集任何数据。"
+    "message": "将刺眼的白色网页变为柔和的灰色，并冻结分散注意力的动画，直到点击为止。不收集任何数据。"
   },
   "enabled": {
-    "message": "启用"
+    "message": "将白色背景变灰"
   },
   "replacementColor": {
     "message": "替换颜色"
@@ -22,5 +22,74 @@
   },
   "reset": {
     "message": "恢复默认设置"
+  },
+  "tabGlobal": {
+    "message": "全局"
+  },
+  "tabSite": {
+    "message": "此网站"
+  },
+  "globalScope": {
+    "message": "适用于所有网站，但网站有单独设置时除外。"
+  },
+  "siteScope": {
+    "message": "适用于 $1 及其所有子域名，优先于全局设置。"
+  },
+  "siteUnavailable": {
+    "message": "此页面无法使用网站设置。"
+  },
+  "enabledOnSite": {
+    "message": "在此网站上将白色背景变灰"
+  },
+  "usingGlobal": {
+    "message": "使用全局设置"
+  },
+  "setForSite": {
+    "message": "已为此网站单独设置"
+  },
+  "useGlobal": {
+    "message": "改用全局"
+  },
+  "clearSite": {
+    "message": "移除此网站的所有设置"
+  },
+  "siteOverrides": {
+    "message": "$1 有单独设置，会覆盖此处的部分设置。"
+  },
+  "tabAbout": {
+    "message": "关于"
+  },
+  "homepage": {
+    "message": "项目主页"
+  },
+  "privacyPolicy": {
+    "message": "隐私权政策"
+  },
+  "support": {
+    "message": "支持与问题反馈"
+  },
+  "freeze": {
+    "message": "冻结动画"
+  },
+  "freezeOnSite": {
+    "message": "在此网站上冻结动画"
+  },
+  "freezeHelp": {
+    "message": "暂停网站上常见于广告或类似干扰内容的动画。冻结动画并以灰色显示，直到点击为止。"
+  },
+  "menuUnfreeze": {
+    "message": "解冻此项"
+  },
+  "menuPage": {
+    "message": "解冻此页面（重新加载前有效）"
+  },
+  "menuSite": {
+    "message": "始终允许 $1 上的动画"
+  },
+  "menuLink": {
+    "message": "打开链接"
+  },
+  "menuHint": {
+    "message": "按 Shift + 右键可打开浏览器菜单"
   }
 }
